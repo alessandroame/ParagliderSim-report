@@ -1,0 +1,303 @@
+{
+ "manovra": "pendolo-beccheggio-risonanza",
+ "id": "2026-12-12_fd0f458_S2",
+ "versione": {
+  "commit": "fd0f458",
+  "data": "2026-12-12",
+  "branch": "claude/surge-reference2d",
+  "worktree": "ParagliderSim-ref",
+  "modifiche": false,
+  "label": "surge-freno",
+  "nota": "Azione del freno: freno di prima contro freno nuovo, tarato sui punti fermi EN-A (mani alte 37-38, speedbar ~48, caduta minima con poco freno, stallo vicino al fondo) e su una vela che va indietro di circa 30 gradi in una frenata decisa.",
+  "lotto": "S2"
+ },
+ "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "freno-vecchio": "freno di prima (soprattutto resistenza)",
+    "freno-nuovo": "freno nuovo (più portanza, resistenza tardiva)",
+    "freno-nuovo-portanza": "freno nuovo + portanza piena con l'incidenza"
+   }
+  },
+  {
+   "key": "prova",
+   "label": "Prova",
+   "valori": {
+    "attivo-60": "pilota attivo, freni al 60%",
+    "attivo-80": "pilota attivo, freni all'80%",
+    "registrato": "comandi registrati dal pilota"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-freno-vecchio-prova-attivo-60",
+   "file": "S2_pompata_attivo60_freno_vecchio",
+   "param": {
+    "motore": "freno-vecchio",
+    "prova": "attivo-60"
+   },
+   "misure": {
+    "pitchMax": 34.51,
+    "pitchMin": -30.566,
+    "pitchSwing": 65.076,
+    "gammaMax": 21.539,
+    "gammaMin": -37.148,
+    "altGain": 0.0,
+    "tasMin": 15.894,
+    "tasMax": 53.007,
+    "vzMin": -6.542,
+    "gMin": 0.707,
+    "gMax": 1.576,
+    "stallMax": 0.004,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 53.95,
+   "dati": "passate/motore-freno-vecchio-prova-attivo-60.json.gz",
+   "mesh": "passate/motore-freno-vecchio-prova-attivo-60.mesh.gz"
+  },
+  {
+   "id": "motore-freno-nuovo-prova-attivo-60",
+   "file": "S2_pompata_attivo60_freno_nuovo",
+   "param": {
+    "motore": "freno-nuovo",
+    "prova": "attivo-60"
+   },
+   "misure": {
+    "pitchMax": 50.011,
+    "pitchMin": -54.288,
+    "pitchSwing": 104.299,
+    "gammaMax": 37.361,
+    "gammaMin": -52.006,
+    "altGain": 0.0,
+    "tasMin": 8.48,
+    "tasMax": 60.595,
+    "vzMin": -9.56,
+    "gMin": 0.462,
+    "gMax": 1.99,
+    "stallMax": 0.002,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 53.95,
+   "dati": "passate/motore-freno-nuovo-prova-attivo-60.json.gz",
+   "mesh": "passate/motore-freno-nuovo-prova-attivo-60.mesh.gz"
+  },
+  {
+   "id": "motore-freno-nuovo-portanza-prova-attivo-60",
+   "file": "S2_pompata_attivo60_freno_nuovo_portanza",
+   "param": {
+    "motore": "freno-nuovo-portanza",
+    "prova": "attivo-60"
+   },
+   "misure": {
+    "pitchMax": 65.571,
+    "pitchMin": -89.942,
+    "pitchSwing": 155.514,
+    "gammaMax": 54.165,
+    "gammaMin": -89.912,
+    "altGain": 0.0,
+    "tasMin": 4.226,
+    "tasMax": 68.345,
+    "vzMin": -13.58,
+    "gMin": 0.0,
+    "gMax": 3.885,
+    "stallMax": 0.065,
+    "rollMax": 180.0,
+    "headingAbs": 360.0,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 53.95,
+   "dati": "passate/motore-freno-nuovo-portanza-prova-attivo-60.json.gz",
+   "mesh": "passate/motore-freno-nuovo-portanza-prova-attivo-60.mesh.gz"
+  },
+  {
+   "id": "motore-freno-vecchio-prova-attivo-80",
+   "file": "S2_pompata_attivo80_freno_vecchio",
+   "param": {
+    "motore": "freno-vecchio",
+    "prova": "attivo-80"
+   },
+   "misure": {
+    "pitchMax": 49.005,
+    "pitchMin": -43.639,
+    "pitchSwing": 92.644,
+    "gammaMax": 19.653,
+    "gammaMin": -46.357,
+    "altGain": 0.0,
+    "tasMin": 12.698,
+    "tasMax": 57.376,
+    "vzMin": -8.223,
+    "gMin": 0.526,
+    "gMax": 1.801,
+    "stallMax": 0.867,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 53.95,
+   "dati": "passate/motore-freno-vecchio-prova-attivo-80.json.gz",
+   "mesh": "passate/motore-freno-vecchio-prova-attivo-80.mesh.gz"
+  },
+  {
+   "id": "motore-freno-nuovo-prova-attivo-80",
+   "file": "S2_pompata_attivo80_freno_nuovo",
+   "param": {
+    "motore": "freno-nuovo",
+    "prova": "attivo-80"
+   },
+   "misure": {
+    "pitchMax": 55.747,
+    "pitchMin": -61.179,
+    "pitchSwing": 116.925,
+    "gammaMax": 38.359,
+    "gammaMin": -55.367,
+    "altGain": 0.0,
+    "tasMin": 7.268,
+    "tasMax": 62.521,
+    "vzMin": -10.383,
+    "gMin": 0.383,
+    "gMax": 2.207,
+    "stallMax": 0.228,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 53.95,
+   "dati": "passate/motore-freno-nuovo-prova-attivo-80.json.gz",
+   "mesh": "passate/motore-freno-nuovo-prova-attivo-80.mesh.gz"
+  },
+  {
+   "id": "motore-freno-nuovo-portanza-prova-attivo-80",
+   "file": "S2_pompata_attivo80_freno_nuovo_portanza",
+   "param": {
+    "motore": "freno-nuovo-portanza",
+    "prova": "attivo-80"
+   },
+   "misure": {
+    "pitchMax": 68.723,
+    "pitchMin": -89.914,
+    "pitchSwing": 158.636,
+    "gammaMax": 48.827,
+    "gammaMin": -89.94,
+    "altGain": 0.0,
+    "tasMin": 4.56,
+    "tasMax": 68.553,
+    "vzMin": -13.58,
+    "gMin": 0.0,
+    "gMax": 3.601,
+    "stallMax": 1.0,
+    "rollMax": 180.0,
+    "headingAbs": 360.0,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 53.95,
+   "dati": "passate/motore-freno-nuovo-portanza-prova-attivo-80.json.gz",
+   "mesh": "passate/motore-freno-nuovo-portanza-prova-attivo-80.mesh.gz"
+  },
+  {
+   "id": "motore-freno-vecchio-prova-registrato",
+   "file": "S2_pompata_registrato_freno_vecchio",
+   "param": {
+    "motore": "freno-vecchio",
+    "prova": "registrato"
+   },
+   "misure": {
+    "pitchMax": 40.437,
+    "pitchMin": -47.243,
+    "pitchSwing": 87.68,
+    "gammaMax": 25.316,
+    "gammaMin": -47.788,
+    "altGain": 0.0,
+    "tasMin": 11.498,
+    "tasMax": 58.115,
+    "vzMin": -8.596,
+    "gMin": 0.505,
+    "gMax": 1.716,
+    "stallMax": 0.931,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 64.99,
+   "dati": "passate/motore-freno-vecchio-prova-registrato.json.gz",
+   "mesh": "passate/motore-freno-vecchio-prova-registrato.mesh.gz"
+  },
+  {
+   "id": "motore-freno-nuovo-prova-registrato",
+   "file": "S2_pompata_registrato_freno_nuovo",
+   "param": {
+    "motore": "freno-nuovo",
+    "prova": "registrato"
+   },
+   "misure": {
+    "pitchMax": 52.735,
+    "pitchMin": -66.91,
+    "pitchSwing": 119.645,
+    "gammaMax": 37.111,
+    "gammaMin": -66.6,
+    "altGain": 0.269,
+    "tasMin": 7.242,
+    "tasMax": 62.422,
+    "vzMin": -11.849,
+    "gMin": 0.312,
+    "gMax": 1.998,
+    "stallMax": 0.865,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 64.99,
+   "dati": "passate/motore-freno-nuovo-prova-registrato.json.gz",
+   "mesh": "passate/motore-freno-nuovo-prova-registrato.mesh.gz"
+  },
+  {
+   "id": "motore-freno-nuovo-portanza-prova-registrato",
+   "file": "S2_pompata_registrato_freno_nuovo_portanza",
+   "param": {
+    "motore": "freno-nuovo-portanza",
+    "prova": "registrato"
+   },
+   "misure": {
+    "pitchMax": 65.341,
+    "pitchMin": -89.903,
+    "pitchSwing": 155.243,
+    "gammaMax": 50.363,
+    "gammaMin": -89.975,
+    "altGain": 0.739,
+    "tasMin": 4.351,
+    "tasMax": 68.448,
+    "vzMin": -13.714,
+    "gMin": 0.0,
+    "gMax": 5.436,
+    "stallMax": 1.0,
+    "rollMax": 180.0,
+    "headingAbs": 360.0,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 64.99,
+   "dati": "passate/motore-freno-nuovo-portanza-prova-registrato.json.gz",
+   "mesh": "passate/motore-freno-nuovo-portanza-prova-registrato.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "S2_abbattimento": "# S2 — Pendolo di beccheggio in risonanza: pompate in sequenza: quanto si abbatte la vela\n\nVela scuola, 85 kg, motore Hybrid al passo del server. Il *pilota attivo* frena e rilascia guardando la vela (rilascio quando la vela smette di andare indietro; nella sequenza frena di nuovo quando la vela è tornata sopra la testa); *comandi registrati* sono i freni del pilota nel simulatore, ripetuti tali e quali: su un motore diverso arrivano fuori tempo, quindi dicono meno delle prove col pilota attivo.\n\n| Prova | Motore | Pitch max ° | Pitch min ° | Escursione ° | Rotazione in avanti max °/s | G min | G max | Velocità min km/h | Velocità max km/h | Chiusura max |\n| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| pilota attivo, freni al 60% | freno-vecchio | 34.5 | -30.6 | 65.1 | -41 | 0.71 | 1.58 | 15.9 | 53.0 | 0.00 |\n| pilota attivo, freni al 60% | freno-nuovo | 50.0 | -54.3 | 104.3 | -77 | 0.46 | 1.99 | 8.5 | 60.6 | 0.00 |\n| pilota attivo, freni al 60% | freno-nuovo-portanza | 65.6 | -89.9 | 155.5 | -121 | 0.00 | 3.88 | 4.2 | 68.3 | 1.00 |\n| pilota attivo, freni all'80% | freno-vecchio | 49.0 | -43.6 | 92.6 | -72 | 0.52 | 1.80 | 12.7 | 57.4 | 0.00 |\n| pilota attivo, freni all'80% | freno-nuovo | 55.7 | -61.2 | 116.9 | -89 | 0.38 | 2.21 | 7.3 | 62.5 | 0.00 |\n| pilota attivo, freni all'80% | freno-nuovo-portanza | 68.7 | -90.0 | 158.7 | -122 | 0.00 | 3.78 | 4.6 | 68.6 | 1.00 |\n| comandi registrati dal pilota | freno-vecchio | 40.4 | -47.2 | 87.7 | -72 | 0.50 | 1.72 | 11.5 | 58.1 | 0.00 |\n| comandi registrati dal pilota | freno-nuovo | 52.7 | -66.9 | 119.6 | -103 | 0.31 | 2.00 | 7.2 | 62.4 | 1.00 |\n| comandi registrati dal pilota | freno-nuovo-portanza | 65.3 | -89.9 | 155.2 | -135 | 0.00 | 5.70 | 4.4 | 68.4 | 1.00 |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-12T14:38:29"
+}
