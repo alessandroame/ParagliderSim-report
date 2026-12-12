@@ -54,9 +54,7 @@
     "collapseMax": 1.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid collapseGesture=on decimation=2",
-   "durata": 16.42,
-   "dati": "passate/chiusura-dx75-1-5s-comando-gesto.json.gz",
-   "mesh": "passate/chiusura-dx75-1-5s-comando-gesto.mesh.gz"
+   "durata": 16.42
   },
   {
    "id": "chiusura-dx75-1-5s-comando-gradino",
@@ -83,9 +81,7 @@
     "collapseMax": 1.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 16.42,
-   "dati": "passate/chiusura-dx75-1-5s-comando-gradino.json.gz",
-   "mesh": "passate/chiusura-dx75-1-5s-comando-gradino.mesh.gz"
+   "durata": 16.42
   },
   {
    "id": "chiusura-sx40-3s-comando-gesto",
@@ -112,9 +108,7 @@
     "collapseMax": 1.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid collapseGesture=on decimation=2",
-   "durata": 14.93,
-   "dati": "passate/chiusura-sx40-3s-comando-gesto.json.gz",
-   "mesh": "passate/chiusura-sx40-3s-comando-gesto.mesh.gz"
+   "durata": 14.93
   },
   {
    "id": "chiusura-sx40-3s-comando-gradino",
@@ -141,14 +135,12 @@
     "collapseMax": 1.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 14.93,
-   "dati": "passate/chiusura-sx40-3s-comando-gradino.json.gz",
-   "mesh": "passate/chiusura-sx40-3s-comando-gradino.mesh.gz"
+   "durata": 14.93
   }
  ],
  "rapporti": {
   "H4_gesto_chiusura": "# H4: chiusura come gesto del pilota (Hybrid 125 Hz)\n\nGradino: la chiusura dell'istruttore passa da 0 al valore in un passo e torna a 0 al rilascio (come fino a H3). Gesto: InstructorCollapseGesture, presa 0.12 s, tirata 0.45 s fino a +15 %, assestamento 0.35 s, rilascio 0.3 s.\nConfigurazione: Hybrid 125 Hz, school_ena_m, 88,5 kg, mani alzate. Tempi dall'inizio della chiusura; \"1° s\" = primo secondo dall'inizio.\n10→90%: tempo per passare dal 10% al 90% del massimo raggiunto durante la chiusura. Velocità di chiusura: massima, media su 40 ms.\n\n## Chiusura\n\n| Caso | Comando | Comando 10→90% s | Celle 10→90% s | Tessuto 10→90% s | Velocità chiusura celle /s | Velocità chiusura tessuto /s | Salto max comando per passo | Rilascio comando s |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| SX 40% tenuta 3 s | gradino | 0.00 | 0.25 | 1.22 | 3.93 | 1.40 | 0.400 | 0.00 |\n| SX 40% tenuta 3 s | gesto | 0.23 | 0.28 | 0.47 | 3.40 | 1.48 | 0.020 | 0.30 |\n| DX 75% tenuta 1,5 s | gradino | 0.00 | 0.66 | 1.06 | 3.89 | 1.63 | 0.750 | 0.00 |\n| DX 75% tenuta 1,5 s | gesto | 0.23 | 0.28 | 0.30 | 3.72 | 1.78 | 0.037 | 0.30 |\n\n## Volo\n\n| Caso | Comando | Rollio max 1° s °/s | Imbardata max 1° s °/s | G max 1° s | Rotta in chiusura ° | Rotta in uscita ° | |Roll| max ° | Vz min m/s |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| SX 40% tenuta 3 s | gradino | 2.1 | 4.6 | 1.00 | -29 | -181 | 39.5 | -4.59 |\n| SX 40% tenuta 3 s | gesto | 4.4 | 10.0 | 1.00 | -30 | -303 | 39.5 | -4.75 |\n| DX 75% tenuta 1,5 s | gradino | 2.3 | 4.6 | 1.00 | 6 | 114 | 34.8 | -4.38 |\n| DX 75% tenuta 1,5 s | gesto | 8.9 | 13.9 | 1.00 | 10 | 120 | 37.2 | -4.51 |\n"
  },
- "dati": true,
+ "dati": false,
  "importato": "2026-12-12T05:55:54"
 }

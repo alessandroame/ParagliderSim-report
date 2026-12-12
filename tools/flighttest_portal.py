@@ -310,7 +310,7 @@ def cmd_build():
         by_man.setdefault(m["manovra"], []).append((path, m))
     # Retention: data files only for the last KEEP_LAST versions, named milestones and the first Hybrid version.
     for man, items in by_man.items():
-        items.sort(key=lambda pm: (pm[1]["versione"]["data"], pm[1]["id"]))
+        items.sort(key=lambda pm: (pm[1]["versione"]["data"], pm[1].get("importato") or "", pm[1]["id"]))
         hybrid = [pm for pm in items if "engine=Hybrid" in (pm[1].get("config") or "")]
         keep = {pm[0] for pm in items[-KEEP_LAST:]} | {pm[0] for pm in items if pm[1]["versione"].get("tappa")}
         if hybrid:

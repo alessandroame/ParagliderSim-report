@@ -60,9 +60,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 13.92,
-   "dati": "passate/motore-attuale-prova-attivo-60.json.gz",
-   "mesh": "passate/motore-attuale-prova-attivo-60.mesh.gz"
+   "durata": 13.92
   },
   {
    "id": "motore-vivo-prova-attivo-60",
@@ -89,9 +87,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 13.92,
-   "dati": "passate/motore-vivo-prova-attivo-60.json.gz",
-   "mesh": "passate/motore-vivo-prova-attivo-60.mesh.gz"
+   "durata": 13.92
   },
   {
    "id": "motore-molto-vivo-prova-attivo-60",
@@ -118,9 +114,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 13.92,
-   "dati": "passate/motore-molto-vivo-prova-attivo-60.json.gz",
-   "mesh": "passate/motore-molto-vivo-prova-attivo-60.mesh.gz"
+   "durata": 13.92
   },
   {
    "id": "motore-vivo-portanza-prova-attivo-60",
@@ -147,9 +141,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 13.92,
-   "dati": "passate/motore-vivo-portanza-prova-attivo-60.json.gz",
-   "mesh": "passate/motore-vivo-portanza-prova-attivo-60.mesh.gz"
+   "durata": 13.92
   },
   {
    "id": "motore-attuale-prova-attivo-80",
@@ -176,9 +168,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 13.92,
-   "dati": "passate/motore-attuale-prova-attivo-80.json.gz",
-   "mesh": "passate/motore-attuale-prova-attivo-80.mesh.gz"
+   "durata": 13.92
   },
   {
    "id": "motore-vivo-prova-attivo-80",
@@ -205,9 +195,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 13.92,
-   "dati": "passate/motore-vivo-prova-attivo-80.json.gz",
-   "mesh": "passate/motore-vivo-prova-attivo-80.mesh.gz"
+   "durata": 13.92
   },
   {
    "id": "motore-molto-vivo-prova-attivo-80",
@@ -234,9 +222,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 13.92,
-   "dati": "passate/motore-molto-vivo-prova-attivo-80.json.gz",
-   "mesh": "passate/motore-molto-vivo-prova-attivo-80.mesh.gz"
+   "durata": 13.92
   },
   {
    "id": "motore-vivo-portanza-prova-attivo-80",
@@ -263,9 +249,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 13.92,
-   "dati": "passate/motore-vivo-portanza-prova-attivo-80.json.gz",
-   "mesh": "passate/motore-vivo-portanza-prova-attivo-80.mesh.gz"
+   "durata": 13.92
   },
   {
    "id": "motore-attuale-prova-attivo-100",
@@ -292,9 +276,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 13.92,
-   "dati": "passate/motore-attuale-prova-attivo-100.json.gz",
-   "mesh": "passate/motore-attuale-prova-attivo-100.mesh.gz"
+   "durata": 13.92
   },
   {
    "id": "motore-vivo-prova-attivo-100",
@@ -321,9 +303,7 @@
     "collapseMax": 0.046
    },
    "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 13.92,
-   "dati": "passate/motore-vivo-prova-attivo-100.json.gz",
-   "mesh": "passate/motore-vivo-prova-attivo-100.mesh.gz"
+   "durata": 13.92
   },
   {
    "id": "motore-molto-vivo-prova-attivo-100",
@@ -350,9 +330,7 @@
     "collapseMax": 1.0
    },
    "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 13.92,
-   "dati": "passate/motore-molto-vivo-prova-attivo-100.json.gz",
-   "mesh": "passate/motore-molto-vivo-prova-attivo-100.mesh.gz"
+   "durata": 13.92
   },
   {
    "id": "motore-vivo-portanza-prova-attivo-100",
@@ -379,9 +357,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 13.92,
-   "dati": "passate/motore-vivo-portanza-prova-attivo-100.json.gz",
-   "mesh": "passate/motore-vivo-portanza-prova-attivo-100.mesh.gz"
+   "durata": 13.92
   },
   {
    "id": "motore-attuale-prova-registrato",
@@ -408,9 +384,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=3",
-   "durata": 22.99,
-   "dati": "passate/motore-attuale-prova-registrato.json.gz",
-   "mesh": "passate/motore-attuale-prova-registrato.mesh.gz"
+   "durata": 22.99
   },
   {
    "id": "motore-vivo-prova-registrato",
@@ -437,9 +411,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=3",
-   "durata": 22.99,
-   "dati": "passate/motore-vivo-prova-registrato.json.gz",
-   "mesh": "passate/motore-vivo-prova-registrato.mesh.gz"
+   "durata": 22.99
   },
   {
    "id": "motore-molto-vivo-prova-registrato",
@@ -466,9 +438,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=3",
-   "durata": 22.99,
-   "dati": "passate/motore-molto-vivo-prova-registrato.json.gz",
-   "mesh": "passate/motore-molto-vivo-prova-registrato.mesh.gz"
+   "durata": 22.99
   },
   {
    "id": "motore-vivo-portanza-prova-registrato",
@@ -495,14 +465,12 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=3",
-   "durata": 22.99,
-   "dati": "passate/motore-vivo-portanza-prova-registrato.json.gz",
-   "mesh": "passate/motore-vivo-portanza-prova-registrato.mesh.gz"
+   "durata": 22.99
   }
  ],
  "rapporti": {
   "S1_abbattimento": "# S1 — Pendolo di beccheggio: una pompata: quanto si abbatte la vela\n\nVela scuola, 85 kg, motore Hybrid al passo del server. Il *pilota attivo* frena e rilascia guardando la vela (rilascio quando la vela smette di andare indietro; nella sequenza frena di nuovo quando la vela è tornata sopra la testa); *comandi registrati* sono i freni del pilota nel simulatore, ripetuti tali e quali: su un motore diverso arrivano fuori tempo, quindi dicono meno delle prove col pilota attivo.\n\n| Prova | Motore | Pitch max ° | Pitch min ° | Escursione ° | Rotazione in avanti max °/s | G min | G max | Velocità min km/h | Velocità max km/h | Chiusura max |\n| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| pilota attivo, freni al 60% | attuale | 14.5 | -14.8 | 29.3 | -23 | 0.78 | 1.23 | 25.7 | 45.5 | 0.00 |\n| pilota attivo, freni al 60% | vivo | 14.5 | -14.8 | 29.3 | -23 | 0.78 | 1.23 | 25.7 | 45.5 | 0.00 |\n| pilota attivo, freni al 60% | molto-vivo | 14.5 | -14.8 | 29.3 | -23 | 0.78 | 1.23 | 25.7 | 45.5 | 0.00 |\n| pilota attivo, freni al 60% | vivo-portanza | 17.2 | -19.1 | 36.2 | -26 | 0.77 | 1.29 | 22.6 | 46.9 | 0.00 |\n| pilota attivo, freni all'80% | attuale | 18.5 | -17.4 | 35.9 | -28 | 0.76 | 1.28 | 23.8 | 46.9 | 0.00 |\n| pilota attivo, freni all'80% | vivo | 19.4 | -17.2 | 36.7 | -31 | 0.74 | 1.27 | 23.9 | 46.8 | 0.00 |\n| pilota attivo, freni all'80% | molto-vivo | 20.3 | -18.0 | 38.3 | -38 | 0.72 | 1.29 | 23.4 | 47.3 | 0.00 |\n| pilota attivo, freni all'80% | vivo-portanza | 21.3 | -21.7 | 43.0 | -30 | 0.76 | 1.34 | 20.9 | 48.1 | 0.00 |\n| pilota attivo, freni al 100% | attuale | 36.2 | -41.7 | 77.9 | -54 | 0.70 | 1.69 | 22.0 | 57.7 | 0.00 |\n| pilota attivo, freni al 100% | vivo | 41.0 | -55.8 | 96.8 | -86 | 0.47 | 1.99 | 20.5 | 60.6 | 0.05 |\n| pilota attivo, freni al 100% | molto-vivo | 42.8 | -59.9 | 102.8 | -99 | 0.40 | 2.28 | 21.6 | 56.1 | 1.00 |\n| pilota attivo, freni al 100% | vivo-portanza | 40.7 | -58.5 | 99.2 | -89 | 0.31 | 2.19 | 19.2 | 63.1 | 0.00 |\n| comandi registrati dal pilota | attuale | 14.1 | -21.7 | 35.8 | -35 | 0.76 | 1.34 | 21.8 | 48.8 | 0.00 |\n| comandi registrati dal pilota | vivo | 14.3 | -22.7 | 37.0 | -40 | 0.72 | 1.35 | 21.9 | 48.9 | 0.00 |\n| comandi registrati dal pilota | molto-vivo | 14.3 | -23.1 | 37.4 | -43 | 0.71 | 1.35 | 21.9 | 48.9 | 0.00 |\n| comandi registrati dal pilota | vivo-portanza | 15.7 | -26.3 | 42.1 | -34 | 0.74 | 1.40 | 18.5 | 50.0 | 0.00 |\n"
  },
- "dati": true,
+ "dati": false,
  "importato": "2026-12-12T07:15:34"
 }

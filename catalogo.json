@@ -58,7 +58,7 @@
      "descrizione": "Chiusura su un lato tenuta chiusa almeno 5 s (il pilota tiene le A esterne), a mani alzate oppure tenendo la rotta con peso e freno dal lato aperto; poi rilascio e uscita: rotta, rollio, carico, riapertura.",
      "variabile": "% di ala chiusa", "misure": ["headingAbs", "rollMax", "collapseMax"]},
     {"id": "chiusura-frontale", "gruppo": "Chiusure", "titolo": "Chiusura frontale", "en": "4.4.10",
-     "descrizione": "Chiusura simmetrica tirando le A: picchiata e riapertura.",
+     "descrizione": "Chiusura simmetrica con una trazione cortissima e impulsiva delle A, subito rilasciate: picchiata e riapertura.",
      "variabile": "% di corda chiusa", "misure": ["pitchMin", "collapseMax", "vzMin"]},
 
     {"id": "stallo-completo", "gruppo": "Stalli e vite", "titolo": "Stallo completo", "en": "4.4.13",
