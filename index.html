@@ -232,7 +232,27 @@ function decodeMesh(buf) {
     frames.push(cur); prev = cur;
   }
   const used = Array.from(new Set(tri));
-  return { n, tri, times, frames, s: q / 1000, used };
+  return { n, tri, times, frames, s: q / 1000, used, lower: surfaceOf(frames[0], tri, used) };
+}
+// The cloth is a closed pillow: lower surface (intrados) and upper surface (extrados) are separate triangles.
+// Classify every triangle once, on the open wing of the first frame: outward normal towards the pilot = intrados.
+// Winding may be inward or outward: the sign of the enclosed volume says which.
+function surfaceOf(p, tri, used) {
+  const P = k => [p[3 * k], p[3 * k + 1], p[3 * k + 2]];
+  const c = [0, 0, 0]; for (const k of used) { const q = P(k); c[0] += q[0]; c[1] += q[1]; c[2] += q[2]; }
+  for (let j = 0; j < 3; j++) c[j] /= used.length;
+  const L = Math.hypot(...c) || 1, up = c.map(v => v / L);
+  const nt = tri.length / 3, d = new Float32Array(nt); let vol = 0;
+  for (let t = 0; t < nt; t++) {
+    const a = P(tri[3 * t]).map((v, j) => v - c[j]), b = P(tri[3 * t + 1]).map((v, j) => v - c[j]), e = P(tri[3 * t + 2]).map((v, j) => v - c[j]);
+    const u = b.map((v, j) => v - a[j]), w = e.map((v, j) => v - a[j]);
+    const nr = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+    vol += a[0] * (b[1] * e[2] - b[2] * e[1]) - a[1] * (b[0] * e[2] - b[2] * e[0]) + a[2] * (b[0] * e[1] - b[1] * e[0]);
+    d[t] = (nr[0] * up[0] + nr[1] * up[1] + nr[2] * up[2]) / (Math.hypot(...nr) || 1);
+  }
+  const out = vol >= 0 ? 1 : -1, lower = new Uint8Array(nt);
+  for (let t = 0; t < nt; t++) lower[t] = out * d[t] < 0 ? 1 : 0;
+  return lower;
 }
 function nearest(arr, v) {
   let lo = 0, hi = arr.length - 1;
@@ -410,16 +430,15 @@ function drawMesh(canvas, W, H, r, view) {
   for (const k of order) {
     const a = tri[k], b = tri[k + 1], c2 = tri[k + 2];
     const ax = proj[3 * a], ay = proj[3 * a + 1], bx = proj[3 * b], by = proj[3 * b + 1], qx = proj[3 * c2], qy = proj[3 * c2 + 1];
-    const area = (bx - ax) * (qy - ay) - (by - ay) * (qx - ax);
     const qa = P(a), nr = norm(cross(P(b).map((v, j) => v - qa[j]), P(c2).map((v, j) => v - qa[j])));
     const lit = 0.55 + 0.45 * Math.abs(dot(nr, ez));
-    g.fillStyle = area > 0 ? `rgb(${40 * lit | 0},${110 * lit | 0},${200 * lit | 0})` : `rgb(${235 * lit | 0},${140 * lit | 0},${50 * lit | 0})`;
+    g.fillStyle = m.lower[k / 3] ? `rgb(${40 * lit | 0},${110 * lit | 0},${200 * lit | 0})` : `rgb(${235 * lit | 0},${140 * lit | 0},${50 * lit | 0})`;
     g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.lineTo(qx, qy); g.closePath(); g.fill();
   }
   g.fillStyle = '#333'; g.font = '10px system-ui';
   const bits = [`becch. ${fmt(d.pitchDeg && d.pitchDeg[i])}°`, `rollio ${fmt(d.rollDeg && d.rollDeg[i])}°`];
   if (view === 'side' && d.gammaDeg) bits.push(`dir. volo ${fmt(d.gammaDeg[i])}° (freccia)`);
-  if (view === 'up') bits.push('blu = intradosso');
+  if (view !== 'side') bits.push('blu intradosso · arancio estradosso');
   g.fillText(bits.join('  '), 6, H - 6);
 }
 
