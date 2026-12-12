@@ -1,0 +1,83 @@
+{
+ "manovra": "orecchie",
+ "id": "2026-12-12_7fd6e36",
+ "versione": {
+  "commit": "7fd6e36",
+  "data": "2026-12-12",
+  "branch": "claude/orecchie-a-esterna",
+  "worktree": "ParagliderSim-orecchie",
+  "modifiche": false,
+  "label": "orecchie-dopo"
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+ "parametri": [
+  {
+   "key": "tenuta",
+   "label": "Tenuta",
+   "unit": "s"
+  }
+ ],
+ "passate": [
+  {
+   "id": "tenuta-5",
+   "file": "orecchie_tenuta-5s",
+   "param": {
+    "tenuta": "5"
+   },
+   "misure": {
+    "pitchMax": 7.361,
+    "pitchMin": -3.795,
+    "pitchSwing": 11.156,
+    "gammaMax": -2.756,
+    "gammaMin": -16.992,
+    "altGain": 0.0,
+    "tasMin": 36.11,
+    "tasMax": 41.494,
+    "vzMin": -3.155,
+    "gMin": 0.796,
+    "gMax": 1.151,
+    "stallMax": 0.0,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 19.92,
+   "dati": "passate/tenuta-5.json.gz",
+   "mesh": "passate/tenuta-5.mesh.gz"
+  },
+  {
+   "id": "tenuta-10",
+   "file": "orecchie_tenuta-10s",
+   "param": {
+    "tenuta": "10"
+   },
+   "misure": {
+    "pitchMax": 7.361,
+    "pitchMin": -3.795,
+    "pitchSwing": 11.156,
+    "gammaMax": -3.387,
+    "gammaMin": -16.992,
+    "altGain": 0.0,
+    "tasMin": 36.324,
+    "tasMax": 40.985,
+    "vzMin": -3.155,
+    "gMin": 0.796,
+    "gMax": 1.075,
+    "stallMax": 0.0,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 24.91,
+   "dati": "passate/tenuta-10.json.gz",
+   "mesh": "passate/tenuta-10.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "orecchie_grandi": "# H6: grandi orecchie su Hybrid 125 Hz\n\nGrandi orecchie (Instructor.BigEarsActive): per lato si tirano insieme il cordino delle orecchie e la A più esterna delle due. Tenute 5 e 10 s a mani alzate, poi rilascio e 15 s a mani alzate.\n- tenuta 5 s: wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid\n- tenuta 10 s: wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid\n\nValori \"orecchie\": media della seconda metà della tenuta. Apertura aperta: frazione dei 10 tratti di apertura con chiusura media delle celle < 0.15. Riapertura 90%: dal rilascio, finché l'apertura aperta resta ≥ 90% di quella in trim. Riapertura completa: tutte le celle sotto 0.1 fino alla fine.\n\n## Orecchie tenute\n\n| Tenuta s | Vz trim m/s | TAS trim km/h | Vz orecchie m/s | TAS orecchie km/h | Vz min m/s | Apertura aperta | Chiusura media | |Roll| max ° |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| 5 | -1.25 | 38.3 | -2.82 | 37.3 | -3.16 | 0.60 | 0.288 | 0.0 |\n| 10 | -1.25 | 38.3 | -2.46 | 39.4 | -3.16 | 0.60 | 0.249 | 0.0 |\n\n## Rilascio\n\n| Tenuta s | Pitch min ° | Pitch max ° | G max | Vz min m/s | Riapertura 90% s | Riapertura completa s | Vz a fine m/s |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| 5 | -3.3 | 3.9 | 1.15 | -3.15 | 1.70 | 1.74 | -1.34 |\n| 10 | -3.3 | 3.2 | 1.08 | -2.53 | 2.61 | 2.70 | -1.05 |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-12T12:58:12"
+}

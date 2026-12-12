@@ -75,7 +75,7 @@
      "variabile": "velocità d'ingresso", "misure": ["headingAbs", "rollMax", "stallMax"]},
 
     {"id": "orecchie", "gruppo": "Discesa rapida", "titolo": "Orecchie", "en": "4.4.20",
-     "descrizione": "A esterne tirate: tasso di caduta, stabilità, riapertura spontanea.",
+     "descrizione": "Per lato si tirano insieme il cordino delle orecchie e la A più esterna delle due: tasso di caduta, stabilità, riapertura spontanea.",
      "variabile": "ampiezza %", "misure": ["vzMin", "tasMin", "collapseMax"]},
     {"id": "orecchie-speedbar", "gruppo": "Discesa rapida", "titolo": "Orecchie con speedbar", "en": "4.4.21",
      "descrizione": "Orecchie più speedbar.",
