@@ -178,7 +178,7 @@ function verLabel(ex) {
 function paramText(ex, p) {
   return ex.parametri.map(q => {
     const v = p.param[q.key] ?? '';
-    return q.valori ? (q.valori[v] ?? v) : (v + (q.unit || ''));
+    return q.valori ? (q.valori[v] ?? v) : (v === '' ? '' : v + (q.unit || ''));
   }).filter(Boolean).join(' · ');
 }
 function mainParam(ex) { return ex.parametri.find(q => !q.valori) || ex.parametri[0]; }
@@ -482,7 +482,7 @@ function renderBody() {
   const rowKey = p => others.map(q => p.param[q.key] ?? '').join('|');
   const rows = [...new Set(exA.passate.map(rowKey))].sort();
   const tbl = el('table');
-  tbl.append(el('tr', null, el('th', null, others.map(q => q.label).join(' · ')), ...vals.map(v => el('th', { class: 'col' }, mp.label + ' ' + (mp.valori ? mp.valori[v] ?? v : v + (mp.unit || ''))))));
+  tbl.append(el('tr', null, el('th', null, others.map(q => q.label).join(' · ')), ...vals.map(v => el('th', { class: 'col' }, mp.valori ? mp.valori[v] ?? v : (v === '' ? '–' : mp.label + ' ' + v + (mp.unit || ''))))));
   const keyM = (CAT[S.man].misure || [])[0];
   const bPass = S.cmp === 'passata' ? S.pB : (S.cmp === 'versione' ? S.pA : null);
   for (const rk of rows) {
@@ -494,7 +494,7 @@ function renderBody() {
       const cls = 'cell' + (p.id === S.pA ? ' A' : '') + (S.cmp === 'passata' && p.id === bPass ? ' B' : '');
       const mv = keyM && p.misure[keyM];
       tr.append(el('td', null, el('button', { class: cls, title: paramText(exA, p), onclick: () => pickPass(p.id) },
-        (p.id === S.pA ? 'A ' : '') + (S.cmp === 'passata' && p.id === bPass ? 'B ' : '') + (mp.valori ? mp.valori[v] ?? v : v + (mp.unit || '')),
+        (p.id === S.pA ? 'A ' : '') + (S.cmp === 'passata' && p.id === bPass ? 'B ' : '') + (mp.valori ? mp.valori[v] ?? v : (v === '' ? '–' : v + (mp.unit || ''))),
         keyM ? el('small', null, fmt(mv) + ' ' + (IDX.misure[keyM].unit || '')) : null)));
     }
     tbl.append(tr);

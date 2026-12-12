@@ -1,0 +1,180 @@
+{
+ "manovra": "orecchie",
+ "id": "2026-12-11_6c9ab81",
+ "versione": {
+  "commit": "6c9ab81",
+  "data": "2026-12-11",
+  "branch": "claude/ears-depth",
+  "worktree": "ParagliderSim-ears",
+  "modifiche": false,
+  "nota": "Lotto H5: orecchie con ampiezza regolabile (gesto) contro il vecchio interruttore. Orecchie tenute 12 s, poi rilasciate."
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid earsGesture=on depth=1.00 decimation=2",
+ "parametri": [
+  {
+   "key": "ampiezza",
+   "label": "Ampiezza",
+   "unit": "%"
+  },
+  {
+   "key": "comando",
+   "label": "Comando",
+   "valori": {
+    "": "gesto",
+    "interruttore": "interruttore (vecchio)"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "ampiezza-100",
+   "file": "H5_orecchie_gesto100",
+   "param": {
+    "ampiezza": "100",
+    "comando": ""
+   },
+   "misure": {
+    "pitchMax": 7.353,
+    "pitchMin": -5.02,
+    "pitchSwing": 12.373,
+    "gammaMax": -2.938,
+    "gammaMin": -18.252,
+    "altGain": 0.0,
+    "tasMin": 36.186,
+    "tasMax": 41.362,
+    "vzMin": -3.294,
+    "gMin": 0.79,
+    "gMax": 1.137,
+    "stallMax": 0.0,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid earsGesture=on depth=1.00 decimation=2",
+   "durata": 23.95,
+   "dati": "passate/ampiezza-100.json.gz",
+   "mesh": "passate/ampiezza-100.mesh.gz"
+  },
+  {
+   "id": "ampiezza-30",
+   "file": "H5_orecchie_gesto30",
+   "param": {
+    "ampiezza": "30",
+    "comando": ""
+   },
+   "misure": {
+    "pitchMax": 0.228,
+    "pitchMin": -0.155,
+    "pitchSwing": 0.383,
+    "gammaMax": -6.48,
+    "gammaMin": -6.874,
+    "altGain": 0.0,
+    "tasMin": 38.303,
+    "tasMax": 38.539,
+    "vzMin": -1.277,
+    "gMin": 0.997,
+    "gMax": 1.002,
+    "stallMax": 0.0,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid earsGesture=on depth=0.30 decimation=2",
+   "durata": 23.95,
+   "dati": "passate/ampiezza-30.json.gz",
+   "mesh": "passate/ampiezza-30.mesh.gz"
+  },
+  {
+   "id": "ampiezza-50",
+   "file": "H5_orecchie_gesto50",
+   "param": {
+    "ampiezza": "50",
+    "comando": ""
+   },
+   "misure": {
+    "pitchMax": 0.228,
+    "pitchMin": -0.155,
+    "pitchSwing": 0.383,
+    "gammaMax": -6.48,
+    "gammaMin": -6.874,
+    "altGain": 0.0,
+    "tasMin": 38.303,
+    "tasMax": 38.539,
+    "vzMin": -1.277,
+    "gMin": 0.997,
+    "gMax": 1.002,
+    "stallMax": 0.0,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid earsGesture=on depth=0.50 decimation=2",
+   "durata": 23.95,
+   "dati": "passate/ampiezza-50.json.gz",
+   "mesh": "passate/ampiezza-50.mesh.gz"
+  },
+  {
+   "id": "ampiezza-70",
+   "file": "H5_orecchie_gesto70",
+   "param": {
+    "ampiezza": "70",
+    "comando": ""
+   },
+   "misure": {
+    "pitchMax": 0.228,
+    "pitchMin": -0.155,
+    "pitchSwing": 0.383,
+    "gammaMax": -6.48,
+    "gammaMin": -6.874,
+    "altGain": 0.0,
+    "tasMin": 38.303,
+    "tasMax": 38.539,
+    "vzMin": -1.277,
+    "gMin": 0.997,
+    "gMax": 1.002,
+    "stallMax": 0.0,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid earsGesture=on depth=0.70 decimation=2",
+   "durata": 23.95,
+   "dati": "passate/ampiezza-70.json.gz",
+   "mesh": "passate/ampiezza-70.mesh.gz"
+  },
+  {
+   "id": "comando-interruttore",
+   "file": "H5_orecchie_interruttore",
+   "param": {
+    "ampiezza": "",
+    "comando": "interruttore"
+   },
+   "misure": {
+    "pitchMax": 7.349,
+    "pitchMin": -3.091,
+    "pitchSwing": 10.44,
+    "gammaMax": -4.089,
+    "gammaMin": -19.22,
+    "altGain": 0.0,
+    "tasMin": 36.31,
+    "tasMax": 40.911,
+    "vzMin": -3.592,
+    "gMin": 0.795,
+    "gMax": 1.102,
+    "stallMax": 0.0,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 23.95,
+   "dati": "passate/comando-interruttore.json.gz",
+   "mesh": "passate/comando-interruttore.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "H5_orecchie": "# H5: orecchie con ampiezza regolabile (Hybrid 125 Hz)\n\nInterruttore: Instructor.BigEarsActive come fino a H4 (il motore tira le A esterne a fondo, il tessuto 0,165 m). Gesto: BigEarsGesture, presa 0.25 s, tirata 0.5 s, rilascio 0.4 s; profondità = corsa delle A esterne (100% = 0,34 m) data a motore e tessuto.\nConfigurazione: Hybrid 125 Hz, school_ena_m, 88,5 kg, mani alzate. Orecchie tenute 12 s, poi rilasciate per 12 s.\nValori in tenuta: media degli ultimi 6 s. Celle chiuse: chiusura media sull'apertura (motore). Tessuto chiuso: media sx/dx del tessuto. Entrata: tempo per arrivare al 90% della chiusura massima. Riapertura: tempo dal rilascio a quando la chiusura scende sotto il 10% di quella in tenuta.\n\n## In tenuta\n\n| Caso | TAS trim km/h | Vz trim m/s | TAS orecchie km/h | Vz orecchie m/s | Efficienza | Celle chiuse % | Tessuto chiuso % |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| interruttore (prima) | 38.3 | -1.22 | 39.7 | -2.79 | 3.9 | 29.0 | 29.6 |\n| gesto 100% | 38.3 | -1.22 | 38.9 | -2.38 | 4.5 | 24.9 | 25.0 |\n| gesto 70% | 38.3 | -1.22 | 38.4 | -1.24 | 8.6 | 0.0 | 0.0 |\n| gesto 50% | 38.3 | -1.22 | 38.4 | -1.24 | 8.6 | 0.0 | 0.0 |\n| gesto 30% | 38.3 | -1.22 | 38.4 | -1.24 | 8.6 | 0.0 | 0.0 |\n\n## Entrata, assetto e uscita\n\n| Caso | Rotta in tenuta ° | |Roll| max ° | Entrata 90% s | Riapertura s | Beccheggio all'uscita ° | G max |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: |\n| interruttore (prima) | 0 | 0.0 | 1.89 | 1.11 | 5.4 | 1.10 |\n| gesto 100% | 0 | 0.0 | 1.93 | 0.91 | 8.4 | 1.14 |\n| gesto 70% | 0 | 0.0 | -5.02 | 0.00 | 0.1 | 1.00 |\n| gesto 50% | 0 | 0.0 | -5.02 | 0.00 | 0.1 | 1.00 |\n| gesto 30% | 0 | 0.0 | -5.02 | 0.00 | 0.1 | 1.00 |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-12T05:55:58"
+}

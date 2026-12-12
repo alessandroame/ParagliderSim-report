@@ -1,0 +1,14 @@
+{
+  "sorgente": "C:/github/ParagliderSim-hands/out/flighttest/h3_hands",
+  "versione": {"commit": "59c5418", "data": "2026-12-11", "branch": "claude/f1-pilot-hands", "worktree": "ParagliderSim-hands", "modifiche": false,
+    "nota": "Lotto H3: mani del pilota durante una chiusura sinistra del 40% per 3 s, con e senza modello delle mani."},
+  "manovre": [{
+    "id": "chiusura-asimmetrica-trattenuta",
+    "file": "^H3_(?P<azione>neutro|freno_sx_100|controfreno_dx_30|freno_sx_50_tenuto)(?P<mani>_senza_mani)?$",
+    "parametri": [
+      {"key": "azione", "label": "Cosa fa il pilota", "valori": {"neutro": "mani alzate", "freno_sx_100": "freno sx 100% (lato chiuso)", "controfreno_dx_30": "controfreno dx 30% (lato aperto)", "freno_sx_50_tenuto": "freno sx 50% tenuto dopo il rilascio"}},
+      {"key": "mani", "label": "Modello delle mani", "valori": {"": "con mani", "_senza_mani": "senza mani"}}
+    ],
+    "rapporti": ["H3_mani_chiusura.md"]
+  }]
+}

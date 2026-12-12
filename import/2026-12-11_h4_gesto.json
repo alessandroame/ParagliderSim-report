@@ -1,0 +1,14 @@
+{
+  "sorgente": "C:/github/ParagliderSim-gesture/out/flighttest/h4_gesto",
+  "versione": {"commit": "979dd6e", "data": "2026-12-11", "branch": "claude/collapse-gesture", "worktree": "ParagliderSim-gesture", "modifiche": false,
+    "nota": "Lotto H4: chiusura comandata come gesto del pilota (presa, tirata, assestamento, rilascio) contro il vecchio gradino."},
+  "manovre": [{
+    "id": "chiusura-asimmetrica-non-trattenuta",
+    "file": "^H4_(?P<chiusura>sx40_3s|dx75_1\\.5s)_(?P<comando>gesto|gradino)$",
+    "parametri": [
+      {"key": "comando", "label": "Comando della chiusura", "valori": {"gesto": "gesto del pilota", "gradino": "gradino (vecchio)"}},
+      {"key": "chiusura", "label": "Chiusura", "valori": {"sx40_3s": "sinistra 40% per 3 s", "dx75_1.5s": "destra 75% per 1,5 s"}}
+    ],
+    "rapporti": ["H4_gesto_chiusura.md"]
+  }]
+}

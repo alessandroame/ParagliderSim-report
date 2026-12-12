@@ -1,0 +1,14 @@
+{
+  "sorgente": "C:/github/ParagliderSim-ears/out/flighttest/h5_orecchie",
+  "versione": {"commit": "6c9ab81", "data": "2026-12-11", "branch": "claude/ears-depth", "worktree": "ParagliderSim-ears", "modifiche": false,
+    "nota": "Lotto H5: orecchie con ampiezza regolabile (gesto) contro il vecchio interruttore. Orecchie tenute 12 s, poi rilasciate."},
+  "manovre": [{
+    "id": "orecchie",
+    "file": "^H5_orecchie_(?:gesto(?P<ampiezza>\\d+)|(?P<comando>interruttore))$",
+    "parametri": [
+      {"key": "ampiezza", "label": "Ampiezza", "unit": "%"},
+      {"key": "comando", "label": "Comando", "valori": {"": "gesto", "interruttore": "interruttore (vecchio)"}}
+    ],
+    "rapporti": ["H5_orecchie.md"]
+  }]
+}

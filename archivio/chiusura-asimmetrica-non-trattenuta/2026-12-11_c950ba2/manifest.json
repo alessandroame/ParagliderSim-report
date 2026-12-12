@@ -1,0 +1,211 @@
+{
+ "manovra": "chiusura-asimmetrica-non-trattenuta",
+ "id": "2026-12-11_c950ba2",
+ "versione": {
+  "commit": "c950ba2",
+  "data": "2026-12-11",
+  "branch": "main",
+  "worktree": "ParagliderSim",
+  "modifiche": false,
+  "nota": "Lotto H1 (cartella h_prof). Commit ricavato dall'ora dei file (11 dic, 16:50): era la punta di main in quel momento."
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "hybrid_125Hz": "Hybrid 125 Hz",
+    "hybrid_500Hz": "Hybrid 500 Hz",
+    "multistrip_500Hz": "MultiStrip 500 Hz"
+   }
+  },
+  {
+   "key": "lato",
+   "label": "Lato chiuso",
+   "valori": {
+    "": "destra 75%",
+    "_mirror": "sinistra 75%"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-hybrid-125hz",
+   "file": "H1_hybrid_125Hz",
+   "param": {
+    "motore": "hybrid_125Hz",
+    "lato": ""
+   },
+   "misure": {
+    "pitchMax": 15.004,
+    "pitchMin": -11.307,
+    "pitchSwing": 26.311,
+    "gammaMax": 8.87,
+    "gammaMin": -20.907,
+    "altGain": 0.0,
+    "tasMin": 29.277,
+    "tasMax": 51.586,
+    "vzMin": -4.379,
+    "gMin": 0.823,
+    "gMax": 1.388,
+    "stallMax": 0.0,
+    "rollMax": 34.79,
+    "headingAbs": 119.892,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 26.45,
+   "dati": "passate/motore-hybrid-125hz.json.gz",
+   "mesh": "passate/motore-hybrid-125hz.mesh.gz"
+  },
+  {
+   "id": "motore-hybrid-125hz-lato-mirror",
+   "file": "H1_hybrid_125Hz_mirror",
+   "param": {
+    "motore": "hybrid_125Hz",
+    "lato": "_mirror"
+   },
+   "misure": {
+    "pitchMax": 3.642,
+    "pitchMin": -10.065,
+    "pitchSwing": 13.707,
+    "gammaMax": -6.862,
+    "gammaMin": -20.775,
+    "altGain": 0.0,
+    "tasMin": 37.427,
+    "tasMax": 50.964,
+    "vzMin": -4.47,
+    "gMin": 0.88,
+    "gMax": 1.306,
+    "stallMax": 0.0,
+    "rollMax": 39.627,
+    "headingAbs": 561.102,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 26.45,
+   "dati": "passate/motore-hybrid-125hz-lato-mirror.json.gz",
+   "mesh": "passate/motore-hybrid-125hz-lato-mirror.mesh.gz"
+  },
+  {
+   "id": "motore-hybrid-500hz",
+   "file": "H1_hybrid_500Hz",
+   "param": {
+    "motore": "hybrid_500Hz",
+    "lato": ""
+   },
+   "misure": {
+    "pitchMax": 3.713,
+    "pitchMin": -10.592,
+    "pitchSwing": 14.305,
+    "gammaMax": -6.85,
+    "gammaMin": -20.898,
+    "altGain": 0.0,
+    "tasMin": 37.413,
+    "tasMax": 50.685,
+    "vzMin": -4.464,
+    "gMin": 0.87,
+    "gMax": 1.269,
+    "stallMax": 0.0,
+    "rollMax": 40.598,
+    "headingAbs": 595.55,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=10",
+   "durata": 26.48,
+   "dati": "passate/motore-hybrid-500hz.json.gz",
+   "mesh": "passate/motore-hybrid-500hz.mesh.gz"
+  },
+  {
+   "id": "motore-hybrid-500hz-lato-mirror",
+   "file": "H1_hybrid_500Hz_mirror",
+   "param": {
+    "motore": "hybrid_500Hz",
+    "lato": "_mirror"
+   },
+   "misure": {
+    "pitchMax": 12.703,
+    "pitchMin": -10.287,
+    "pitchSwing": 22.99,
+    "gammaMax": 6.403,
+    "gammaMin": -20.771,
+    "altGain": 0.0,
+    "tasMin": 30.721,
+    "tasMax": 49.991,
+    "vzMin": -4.372,
+    "gMin": 0.845,
+    "gMax": 1.298,
+    "stallMax": 0.0,
+    "rollMax": 38.012,
+    "headingAbs": 144.539,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=10",
+   "durata": 26.48,
+   "dati": "passate/motore-hybrid-500hz-lato-mirror.json.gz",
+   "mesh": "passate/motore-hybrid-500hz-lato-mirror.mesh.gz"
+  },
+  {
+   "id": "motore-multistrip-500hz",
+   "file": "H1_multistrip_500Hz",
+   "param": {
+    "motore": "multistrip_500Hz",
+    "lato": ""
+   },
+   "misure": {
+    "pitchMax": 27.775,
+    "pitchMin": -29.455,
+    "pitchSwing": 57.23,
+    "gammaMax": 22.056,
+    "gammaMin": -49.84,
+    "altGain": 0.0,
+    "tasMin": 21.624,
+    "tasMax": 63.378,
+    "vzMin": -9.658,
+    "gMin": 0.392,
+    "gMax": 1.81,
+    "stallMax": 0.338,
+    "rollMax": 43.847,
+    "headingAbs": 108.613,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=2.0s engine=MultiStrip decimation=10",
+   "durata": 26.48,
+   "dati": "passate/motore-multistrip-500hz.json.gz"
+  },
+  {
+   "id": "motore-multistrip-500hz-lato-mirror",
+   "file": "H1_multistrip_500Hz_mirror",
+   "param": {
+    "motore": "multistrip_500Hz",
+    "lato": "_mirror"
+   },
+   "misure": {
+    "pitchMax": 27.775,
+    "pitchMin": -29.455,
+    "pitchSwing": 57.23,
+    "gammaMax": 22.056,
+    "gammaMin": -49.84,
+    "altGain": 0.0,
+    "tasMin": 21.624,
+    "tasMax": 63.378,
+    "vzMin": -9.658,
+    "gMin": 0.392,
+    "gMax": 1.81,
+    "stallMax": 0.338,
+    "rollMax": 43.847,
+    "headingAbs": 108.613,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=2.0s engine=MultiStrip decimation=10",
+   "durata": 26.48,
+   "dati": "passate/motore-multistrip-500hz-lato-mirror.json.gz"
+  }
+ ],
+ "rapporti": {
+  "H1_asimm_75": "# H1: chiusura asimmetrica 75% su Hybrid\n\nChiusura asimmetrica destra 75 % (Instructor.RightCollapseRatio) per 1.5 s, poi 25 s a mani alzate.\n- hybrid_125Hz: wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid\n- hybrid_125Hz (sinistra): wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid\n- hybrid_500Hz: wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid\n- hybrid_500Hz (sinistra): wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid\n- multistrip_500Hz: wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=2.0s engine=MultiStrip\n- multistrip_500Hz (sinistra): wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=2.0s engine=MultiStrip\n\nApertura aperta: frazione dei 10 tratti di apertura con chiusura media delle celle < 0.15. 90% e completa (tratti): dal primo istante in cui l'apertura aperta resta ≥ 90% (o 100%) di quella in trim fino alla fine. Completa (celle): tutte le celle sotto 0.1 fino alla fine (definizione L6). Picco: istante di minima apertura aperta, dall'inizio della chiusura. Tessuto lato chiuso: ClothWorldFlightAdapter.CurrentRight/LeftCollapseRatio (media del semiala) a +2, +5, +11 s dal rilascio.\n\n## Riapertura\n\n| Variante | Aperto in trim | Chiusura max | Apertura aperta min | Picco s | 90% dal rilascio s | 90% dal picco s | Completa (tratti) s | Completa (celle < 0,10) s | Tratti centro→estremità s | Ordine | Tessuto lato chiuso a +2/+5/+11 s | Chiusura max a fine |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| hybrid_125Hz | 1.00 | 1.00 | 0.70 | 1.08 | 3.59 | 4.02 | 4.46 | 4.50 | 0.00 · 0.00 · 1.42 · 3.59 · 4.46 | centro → estremità | 0.38/0.00/0.00 | 0.00 |\n| hybrid_125Hz (sinistra) | 1.00 | 1.00 | 0.70 | 1.08 | mai | mai | mai | mai | 0.00 · 0.00 · 1.41 · mai · mai | incompleta | 0.32/0.25/0.18 | 1.00 |\n| hybrid_500Hz | 1.00 | 1.00 | 0.70 | 1.06 | mai | mai | mai | mai | 0.00 · 0.00 · 0.41 · mai · mai | incompleta | 0.26/0.24/0.25 | 1.00 |\n| hybrid_500Hz (sinistra) | 1.00 | 1.00 | 0.70 | 1.06 | 4.29 | 4.74 | 5.80 | 5.86 | 0.00 · 0.00 · 0.75 · 4.29 · 5.80 | centro → estremità | 0.25/0.12/0.00 | 0.00 |\n| multistrip_500Hz | 1.00 | 1.00 | 0.20 | 0.16 | 1.61 | 2.95 | 1.65 | 1.67 | 1.32 · 1.44 · 1.53 · 1.61 · 1.65 | centro → estremità | mai/mai/mai | 0.00 |\n| multistrip_500Hz (sinistra) | 1.00 | 1.00 | 0.20 | 0.16 | 1.61 | 2.95 | 1.65 | 1.67 | 1.33 · 1.44 · 1.53 · 1.61 · 1.65 | centro → estremità | mai/mai/mai | 0.00 |\n\n## Volo\n\n| Variante | Rotta induzione ° | Rotta fino ad assest. ° | Rotta uscita 25 s ° | |Roll| max ° | Pitch min ° | Pitch max ° | G max induzione | G max uscita | Vz min | Assest. lat. s | Mirror |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| hybrid_125Hz | 6 | 110 | 114 | 34.8 | -11.3 | 15.0 | 1.00 | 1.39 | -4.38 | 6.9 | 3.8E+001 |\n| hybrid_125Hz (sinistra) | 6 | 555 | 555 | 39.6 | -10.1 | 3.6 | 1.00 | 1.31 | -4.47 | mai | 3.8E+001 |\n| hybrid_500Hz | 6 | 590 | 590 | 40.6 | -10.6 | 3.7 | 1.00 | 1.27 | -4.46 | mai | 3.6E+001 |\n| hybrid_500Hz (sinistra) | 6 | 135 | 139 | 38.0 | -10.3 | 12.7 | 1.00 | 1.30 | -4.37 | 7.9 | 3.6E+001 |\n| multistrip_500Hz | 26 | 79 | 83 | 43.8 | -29.5 | 27.8 | 1.00 | 1.81 | -9.66 | 6.9 | 1.1E-013 |\n| multistrip_500Hz (sinistra) | 26 | 79 | 83 | 43.8 | -29.5 | 27.8 | 1.00 | 1.81 | -9.66 | 6.9 | 1.1E-013 |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-12T05:55:47"
+}

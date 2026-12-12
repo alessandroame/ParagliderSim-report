@@ -1,0 +1,214 @@
+{
+ "manovra": "chiusura-asimmetrica-trattenuta",
+ "id": "2026-12-11_59c5418",
+ "versione": {
+  "commit": "59c5418",
+  "data": "2026-12-11",
+  "branch": "claude/f1-pilot-hands",
+  "worktree": "ParagliderSim-hands",
+  "modifiche": false,
+  "nota": "Lotto H3: mani del pilota durante una chiusura sinistra del 40% per 3 s, con e senza modello delle mani."
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+ "parametri": [
+  {
+   "key": "azione",
+   "label": "Cosa fa il pilota",
+   "valori": {
+    "neutro": "mani alzate",
+    "freno_sx_100": "freno sx 100% (lato chiuso)",
+    "controfreno_dx_30": "controfreno dx 30% (lato aperto)",
+    "freno_sx_50_tenuto": "freno sx 50% tenuto dopo il rilascio"
+   }
+  },
+  {
+   "key": "mani",
+   "label": "Modello delle mani",
+   "valori": {
+    "": "con mani",
+    "_senza_mani": "senza mani"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "azione-controfreno-dx-30",
+   "file": "H3_controfreno_dx_30",
+   "param": {
+    "azione": "controfreno_dx_30",
+    "mani": ""
+   },
+   "misure": {
+    "pitchMax": 7.282,
+    "pitchMin": -10.745,
+    "pitchSwing": 18.027,
+    "gammaMax": -6.858,
+    "gammaMin": -24.479,
+    "altGain": 0.0,
+    "tasMin": 35.261,
+    "tasMax": 51.262,
+    "vzMin": -5.325,
+    "gMin": 0.851,
+    "gMax": 1.266,
+    "stallMax": 0.0,
+    "rollMax": 38.246,
+    "headingAbs": 251.373,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 14.93,
+   "dati": "passate/azione-controfreno-dx-30.json.gz",
+   "mesh": "passate/azione-controfreno-dx-30.mesh.gz"
+  },
+  {
+   "id": "azione-controfreno-dx-30-mani-senza-mani",
+   "file": "H3_controfreno_dx_30_senza_mani",
+   "param": {
+    "azione": "controfreno_dx_30",
+    "mani": "_senza_mani"
+   },
+   "misure": {
+    "pitchMax": 7.282,
+    "pitchMin": -10.745,
+    "pitchSwing": 18.027,
+    "gammaMax": -6.858,
+    "gammaMin": -24.479,
+    "altGain": 0.0,
+    "tasMin": 35.261,
+    "tasMax": 51.262,
+    "vzMin": -5.325,
+    "gMin": 0.851,
+    "gMax": 1.266,
+    "stallMax": 0.0,
+    "rollMax": 38.246,
+    "headingAbs": 251.373,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid pilotHands=off decimation=2",
+   "durata": 14.93,
+   "dati": "passate/azione-controfreno-dx-30-mani-senza-mani.json.gz",
+   "mesh": "passate/azione-controfreno-dx-30-mani-senza-mani.mesh.gz"
+  },
+  {
+   "id": "azione-freno-sx-100",
+   "file": "H3_freno_sx_100",
+   "param": {
+    "azione": "freno_sx_100",
+    "mani": ""
+   },
+   "misure": {
+    "pitchMax": 3.77,
+    "pitchMin": -8.123,
+    "pitchSwing": 11.893,
+    "gammaMax": -6.871,
+    "gammaMin": -20.921,
+    "altGain": 0.0,
+    "tasMin": 37.837,
+    "tasMax": 51.241,
+    "vzMin": -4.405,
+    "gMin": 0.836,
+    "gMax": 1.303,
+    "stallMax": 0.0,
+    "rollMax": 38.364,
+    "headingAbs": 297.08,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 14.93,
+   "dati": "passate/azione-freno-sx-100.json.gz",
+   "mesh": "passate/azione-freno-sx-100.mesh.gz"
+  },
+  {
+   "id": "azione-freno-sx-100-mani-senza-mani",
+   "file": "H3_freno_sx_100_senza_mani",
+   "param": {
+    "azione": "freno_sx_100",
+    "mani": "_senza_mani"
+   },
+   "misure": {
+    "pitchMax": 42.121,
+    "pitchMin": -41.469,
+    "pitchSwing": 83.59,
+    "gammaMax": 37.099,
+    "gammaMin": -49.127,
+    "altGain": 0.0,
+    "tasMin": 13.51,
+    "tasMax": 76.611,
+    "vzMin": -12.85,
+    "gMin": 0.593,
+    "gMax": 2.407,
+    "stallMax": 0.798,
+    "rollMax": 57.914,
+    "headingAbs": 298.494,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid pilotHands=off decimation=2",
+   "durata": 14.93,
+   "dati": "passate/azione-freno-sx-100-mani-senza-mani.json.gz",
+   "mesh": "passate/azione-freno-sx-100-mani-senza-mani.mesh.gz"
+  },
+  {
+   "id": "azione-freno-sx-50-tenuto",
+   "file": "H3_freno_sx_50_tenuto",
+   "param": {
+    "azione": "freno_sx_50_tenuto",
+    "mani": ""
+   },
+   "misure": {
+    "pitchMax": 23.965,
+    "pitchMin": -20.753,
+    "pitchSwing": 44.718,
+    "gammaMax": 18.099,
+    "gammaMin": -26.196,
+    "altGain": 0.0,
+    "tasMin": 23.836,
+    "tasMax": 59.252,
+    "vzMin": -6.439,
+    "gMin": 0.751,
+    "gMax": 1.709,
+    "stallMax": 0.117,
+    "rollMax": 45.478,
+    "headingAbs": 177.994,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 14.93,
+   "dati": "passate/azione-freno-sx-50-tenuto.json.gz",
+   "mesh": "passate/azione-freno-sx-50-tenuto.mesh.gz"
+  },
+  {
+   "id": "azione-neutro",
+   "file": "H3_neutro",
+   "param": {
+    "azione": "neutro",
+    "mani": ""
+   },
+   "misure": {
+    "pitchMax": 3.77,
+    "pitchMin": -8.123,
+    "pitchSwing": 11.893,
+    "gammaMax": -6.871,
+    "gammaMin": -20.921,
+    "altGain": 0.0,
+    "tasMin": 37.837,
+    "tasMax": 51.241,
+    "vzMin": -4.405,
+    "gMin": 0.836,
+    "gMax": 1.303,
+    "stallMax": 0.0,
+    "rollMax": 38.364,
+    "headingAbs": 297.08,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 14.93,
+   "dati": "passate/azione-neutro.json.gz",
+   "mesh": "passate/azione-neutro.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "H3_mani_chiusura": "# H3: mani del pilota durante la chiusura (Hybrid 125 Hz)\n\nChiusura istruttore a sinistra 40 % (Instructor.LeftCollapseRatio) per 3 s, poi 12 s di uscita a mani alzate (il caso \"tenuto\" tiene il freno SX al 50% per i primi 4 s dell'uscita).\nConfigurazione: wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid\n\nRotta con segno: positiva verso destra. Diff. da mani alzate: scarto massimo di rotta, rollio e beccheggio rispetto al caso a mani alzate durante la chiusura. Tempi dal rilascio della chiusura.\n\n## Mani e freni\n\n| Caso | Mano SX sulle A esterne | Mano DX sul freno | Freno SX che arriva (max) | Freno DX che arriva (min) | Tensione freno SX max N | Tensione freno DX max N | Diff. da mani alzate ° | Mano SX torna al freno s | Freno SX pieno s |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| Mani alzate | 100% | 100% | 0.00 | 1.00 | 1.9 | 2.7 | — | 0.00 | 0.75 |\n| Freno SX 100% (lato chiuso) | 100% | 100% | 0.00 | 1.00 | 1.9 | 2.7 | 0.00 | 0.00 | 0.75 |\n| Freno SX 100%, senza modello mani | 0% | 100% | 1.00 | 1.00 | 92.4 | 3.5 | 92.01 | 0.00 | 0.00 |\n| Controfreno DX 30% (lato aperto) | 100% | 100% | 0.00 | 1.00 | 2.0 | 23.3 | 41.34 | 0.00 | 0.75 |\n| Controfreno DX 30%, senza modello mani | 0% | 100% | 1.00 | 1.00 | 2.0 | 23.3 | 41.34 | 0.00 | 0.00 |\n| Freno SX 50% tenuto anche 4 s dopo il rilascio | 100% | 100% | 0.00 | 1.00 | 1.9 | 2.7 | 0.00 | 0.00 | 0.75 |\n\n## Volo\n\n| Caso | Rotta in chiusura ° | Rotta in uscita ° | |Roll| max ° | Vz min m/s | G max |\n| :--- | ---: | ---: | ---: | ---: | ---: |\n| Mani alzate | -23 | -274 | 38.4 | -4.41 | 1.30 |\n| Freno SX 100% (lato chiuso) | -23 | -274 | 38.4 | -4.41 | 1.30 |\n| Freno SX 100%, senza modello mani | -115 | -183 | 57.9 | -12.85 | 2.41 |\n| Controfreno DX 30% (lato aperto) | 18 | -270 | 38.2 | -5.32 | 1.27 |\n| Controfreno DX 30%, senza modello mani | 18 | -270 | 38.2 | -5.32 | 1.27 |\n| Freno SX 50% tenuto anche 4 s dopo il rilascio | -23 | -154 | 45.5 | -6.44 | 1.71 |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-12T05:55:51"
+}

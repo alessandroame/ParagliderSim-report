@@ -1,0 +1,14 @@
+{
+  "sorgente": "C:/github/ParagliderSim/out/flighttest/h_prof",
+  "versione": {"commit": "c950ba2", "data": "2026-12-11", "branch": "main", "worktree": "ParagliderSim", "modifiche": false,
+    "nota": "Lotto H1 (cartella h_prof). Commit ricavato dall'ora dei file (11 dic, 16:50): era la punta di main in quel momento."},
+  "manovre": [{
+    "id": "chiusura-asimmetrica-non-trattenuta",
+    "file": "^H1_(?P<motore>hybrid_125Hz|hybrid_500Hz|multistrip_500Hz)(?P<lato>_mirror)?$",
+    "parametri": [
+      {"key": "motore", "label": "Motore", "valori": {"hybrid_125Hz": "Hybrid 125 Hz", "hybrid_500Hz": "Hybrid 500 Hz", "multistrip_500Hz": "MultiStrip 500 Hz"}},
+      {"key": "lato", "label": "Lato chiuso", "valori": {"": "destra 75%", "_mirror": "sinistra 75%"}}
+    ],
+    "rapporti": ["H1_asimm_75.md"]
+  }]
+}
