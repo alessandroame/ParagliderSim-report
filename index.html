@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prove di volo · ParagliderSim</title>
+<style>
+  :root { --bg:#fafaf8; --fg:#1d1d1b; --mut:#6b6b66; --line:#d9d8d2; --soft:#efeee9; --A:#2f5d8a; --B:#c8641f; --ok:#3d7a35; --ko:#b23a2e; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; }
+  body { font:13px/1.45 system-ui, sans-serif; color:var(--fg); background:var(--bg); display:grid; grid-template-columns:290px 1fr; min-height:100vh; align-items:start; }
+  #side { border-right:1px solid var(--line); overflow:auto; padding:12px; height:100vh; position:sticky; top:0; }
+  #main { min-width:0; padding:0 16px 40px; }
+  h1 { font-size:15px; margin:0 0 8px; }
+  h2 { font-size:17px; margin:0; }
+  h3 { font-size:13px; margin:22px 0 6px; text-transform:uppercase; letter-spacing:.04em; color:var(--mut); }
+  .mut { color:var(--mut); }
+  .small { font-size:11px; }
+  button { font:inherit; cursor:pointer; border:1px solid var(--line); background:#fff; border-radius:5px; padding:3px 9px; }
+  button.on { background:var(--fg); color:#fff; border-color:var(--fg); }
+  select { font:inherit; padding:2px 4px; border:1px solid var(--line); border-radius:4px; background:#fff; max-width:100%; }
+  .seg { display:inline-flex; gap:0; margin:4px 0 8px; }
+  .seg button { border-radius:0; margin-left:-1px; }
+  .seg button:first-child { border-radius:5px 0 0 5px; margin-left:0; }
+  .seg button:last-child { border-radius:0 5px 5px 0; }
+  input[type=search] { width:100%; padding:5px 7px; border:1px solid var(--line); border-radius:5px; margin-bottom:8px; }
+  .grp { font-weight:600; margin:12px 0 3px; font-size:12px; color:var(--mut); text-transform:uppercase; letter-spacing:.04em; }
+  .item { padding:4px 7px; border-radius:4px; cursor:pointer; display:flex; justify-content:space-between; gap:6px; }
+  .item:hover { background:var(--soft); }
+  .item.sel { background:var(--A); color:#fff; }
+  .item.none { color:#aaa; cursor:default; }
+  .item.none:hover { background:none; }
+  .item .n { font-size:11px; opacity:.75; white-space:nowrap; }
+  /* sticky block: header, comparison and orthogonal views stay visible while scrolling */
+  #top { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 0 6px; }
+  #title { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  #slots { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 6px; align-items:stretch; }
+  .slot { border:1px solid var(--line); border-radius:6px; padding:5px 8px; background:#fff; display:flex; gap:8px; align-items:center; flex-wrap:wrap; min-width:0; }
+  .slot.pick { box-shadow:0 0 0 2px currentColor; }
+  .slot .tag { font-weight:700; font-size:14px; width:22px; height:22px; border-radius:50%; color:#fff; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+  .slot.A { color:var(--A); } .slot.A .tag { background:var(--A); }
+  .slot.B { color:var(--B); } .slot.B .tag { background:var(--B); }
+  .slot .txt { color:var(--fg); }
+  .slot .ln { width:28px; height:0; border-top:3px solid; flex:none; }
+  .slot.B .ln { border-top-style:dashed; }
+  #views { display:flex; gap:8px; flex-wrap:wrap; }
+  #views figure { margin:0; position:relative; }
+  #views canvas { display:block; background:#eef3f8; border:2px solid var(--line); border-radius:4px; }
+  #views figure.A canvas { border-color:var(--A); }
+  #views figure.B canvas { border-color:var(--B); border-style:dashed; }
+  #views figcaption { position:absolute; left:6px; top:3px; font-size:11px; font-weight:700; }
+  #views figure.A figcaption { color:var(--A); } #views figure.B figcaption { color:var(--B); }
+  #timebar { display:flex; gap:8px; align-items:center; margin-top:6px; flex-wrap:wrap; }
+  #timebar input[type=range] { flex:1; min-width:160px; }
+  #readout { font:11px/1.35 ui-monospace, monospace; white-space:pre; overflow:auto; margin-top:4px; }
+  #readout .A { color:var(--A); } #readout .B { color:var(--B); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin-top:12px; }
+  table.m { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+  table.m th, table.m td { border-bottom:1px solid var(--line); padding:4px 8px; text-align:right; white-space:nowrap; }
+  table.m th:first-child, table.m td:first-child { text-align:left; white-space:normal; }
+  table.m th { font-weight:600; background:var(--soft); }
+  table.m th.A { color:var(--A); } table.m th.B { color:var(--B); }
+  .ok { color:var(--ok); font-weight:600; } .ko { color:var(--ko); font-weight:600; }
+  #grid table { border-collapse:collapse; }
+  #grid td, #grid th { padding:3px; text-align:center; }
+  #grid th { font-weight:500; color:var(--mut); font-size:12px; text-align:right; padding-right:8px; }
+  #grid th.col { text-align:center; padding-right:3px; }
+  .cell { min-width:58px; padding:5px 6px; border:2px solid var(--line); border-radius:5px; background:#fff; line-height:1.15; }
+  .cell small { display:block; color:var(--mut); font-size:10px; }
+  .cell.A { background:var(--A); border-color:var(--A); color:#fff; } .cell.A small { color:#dde6f0; }
+  .cell.B { border-color:var(--B); border-style:dashed; background:#fbeee4; }
+  .cell.A.B { box-shadow:0 0 0 2px var(--B); }
+  .plot { margin:10px 0 0; }
+  .plot .t { font-weight:600; font-size:12px; }
+  .plot canvas { display:block; width:100%; touch-action:pan-y; }
+  .trend { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:10px; }
+  .trend canvas { width:100%; display:block; }
+  details summary { cursor:pointer; font-weight:600; }
+  .rep { overflow:auto; font-size:12px; }
+  .rep table { border-collapse:collapse; margin:6px 0; }
+  .rep td, .rep th { border:1px solid var(--line); padding:2px 5px; white-space:nowrap; }
+  .rep th { background:var(--soft); }
+  .note { background:#fff8e6; border:1px solid #ecd9a6; border-radius:5px; padding:5px 8px; margin-top:6px; font-size:12px; }
+  #menu { display:none; }
+  @media (max-width: 820px) {
+    body { grid-template-columns:1fr; }
+    #side { position:fixed; inset:0 25% 0 0; z-index:20; background:var(--bg); display:none; box-shadow:0 0 30px #0004; }
+    body.nav #side { display:block; }
+    #menu { display:inline-block; }
+    #main { padding:0 8px 40px; }
+    /* on a phone only the views and the time bar stay fixed */
+    #top { display:contents; }
+    #title, #cmpmode, #slots { padding-top:6px; }
+    #stick { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding:4px 0; }
+    #readout { font-size:10px; }
+  }
+</style>
+</head>
+<body>
+<aside id="side">
+  <h1>Prove di volo · ParagliderSim</h1>
+  <div class="mut small">Raggruppa per</div>
+  <div class="seg" id="grouping"><button data-g="manovra">manovra</button><button data-g="data">data</button><button data-g="versione">versione del motore</button></div>
+  <input type="search" id="filter" placeholder="cerca manovra…">
+  <div id="nav"></div>
+  <p class="mut small" id="gen"></p>
+</aside>
+<div id="main">
+  <section id="top">
+    <div id="title"><button id="menu">☰ manovre</button><h2 id="mtitle">Scegli una manovra</h2><span class="mut" id="msub"></span></div>
+    <div id="cmpmode" style="margin-top:6px"></div>
+    <div id="slots"></div>
+    <div id="stick">
+    <div id="views"></div>
+    <div id="timebar">
+      <button id="play">▶</button>
+      <input type="range" id="slider" min="0" max="1000" value="0">
+      <span id="tlab" class="mut">t = –</span>
+      <span class="seg" id="viewsel"><button data-v="side">di lato</button><button data-v="up">da sotto</button><button data-v="back">da dietro</button></span>
+    </div>
+    <div id="readout"></div>
+    </div>
+  </section>
+  <section id="info"></section>
+  <section id="body"></section>
+</div>
+<script>
+'use strict';
+const COL = { A: '#2f5d8a', B: '#c8641f' };
+const SERIES = ['#2f5d8a', '#c0582b', '#4f8a3a', '#8a3f8a'];
+const PLOTS = [
+  { t: 'Beccheggio (°, positivo = vela dietro al pilota)', s: [['pitchDeg', 'beccheggio']] },
+  { t: 'Direzione di volo (° sopra l\'orizzonte)', s: [['gammaDeg', 'direzione di volo']] },
+  { t: 'Rollio (°)', s: [['rollDeg', 'rollio']] },
+  { t: 'Rotta girata da t = 0 (°)', s: [['_heading', 'rotta']] },
+  { t: 'TAS (km/h)', s: [['tasKmh', 'TAS']] },
+  { t: 'Vz (m/s)', s: [['vz', 'Vz']] },
+  { t: 'Quota relativa da t = 0 (m)', s: [['_alt', 'quota']] },
+  { t: 'Fattore di carico (G)', s: [['loadG', 'G']] },
+  { t: 'Velocità angolari (°/s)', s: [['pitchRate', 'beccheggio'], ['rollRate', 'rollio'], ['yawRate', 'imbardata']] },
+  { t: 'Comandi (freni e speedbar 0–1, peso −1…+1)', s: [['cmdBrakeL', 'freno sx'], ['cmdBrakeR', 'freno dx'], ['cmdWs', 'peso'], ['cmdSb', 'speedbar']] },
+  { t: 'Stallo (0–1)', s: [['stallL', 'sx'], ['stallR', 'dx']] },
+  { t: 'Chiusura (0 aperto, 1 chiuso)', s: [['collapseMax', 'max celle'], ['clothCollapseL', 'tessuto sx'], ['clothCollapseR', 'tessuto dx']] },
+  { t: 'Freno che arriva alla vela (0–1)', s: [['brakeEngL', 'sx'], ['brakeEngR', 'dx']] },
+  { t: 'Tensione freni (N)', s: [['brakeL', 'sx'], ['brakeR', 'dx']] },
+];
+const VIEW_IT = { side: 'di lato', up: 'da sotto', back: 'da dietro' };
+
+let IDX = null, CAT = {}, EXEC = {};
+const S = { man: null, vA: null, pA: null, cmp: 'off', vB: null, pB: null, pick: 'A', t: 0, pinned: false, playing: false,
+            views: { side: true, up: false, back: !matchMedia('(max-width: 820px)').matches }, group: 'manovra' };
+const RUN = {};   // key "folder/passId" -> {status, data, mesh}
+
+const $ = id => document.getElementById(id);
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); }
+  for (const k of kids) if (k != null) e.append(k);
+  return e;
+}
+const fmt = (v, d = 1) => v == null || !isFinite(v) ? '–' : v.toFixed(d).replace('.', ',').replace(/^-/, '−');
+const dateIt = d => new Date(d + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
+
+// ---------- data access ----------
+async function gunzip(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(r.status + ' ' + url);
+  return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+}
+function execOf(id) { return id ? EXEC[S.man + '/' + id] : null; }
+function passOf(ex, pid) { return ex ? ex.passate.find(p => p.id === pid) : null; }
+function versionsOf(man) { return IDX.esecuzioni.filter(e => e.manovra === man).sort((a, b) => (b.versione.data + b.id).localeCompare(a.versione.data + a.id)); }
+function verLabel(ex) {
+  const v = ex.versione;
+  return dateIt(v.data) + ' · ' + v.commit + (v.suffisso ? ' ' + v.suffisso : '') + (v.tappa ? ' · «' + v.tappa + '»' : '') +
+    (v.modifiche ? ' · con modifiche non registrate' : '') + (ex.dati ? '' : ' · solo misure');
+}
+function paramText(ex, p) {
+  return ex.parametri.map(q => {
+    const v = p.param[q.key] ?? '';
+    return q.valori ? (q.valori[v] ?? v) : (v + (q.unit || ''));
+  }).filter(Boolean).join(' · ');
+}
+function mainParam(ex) { return ex.parametri.find(q => !q.valori) || ex.parametri[0]; }
+
+async function loadRun(ex, p) {
+  const key = ex.cartella + '/' + p.id;
+  if (RUN[key]) return RUN[key];
+  const r = RUN[key] = { status: 'loading' };
+  if (!p.dati) { r.status = 'nodata'; return r; }
+  try {
+    const d = JSON.parse(new TextDecoder().decode(await gunzip(ex.cartella + '/' + p.dati)));
+    prepData(d); r.data = d; r.status = 'ok';
+  } catch (e) { r.status = 'error'; r.error = String(e); }
+  redrawAll();
+  if (p.mesh) {
+    r.meshStatus = 'loading';
+    gunzip(ex.cartella + '/' + p.mesh).then(buf => { r.mesh = decodeMesh(buf); r.meshStatus = 'ok'; drawViews(); })
+      .catch(e => { r.meshStatus = 'error'; r.meshError = String(e); drawViews(); });
+  }
+  return r;
+}
+function prepData(d) {
+  const n = d.t.length; d.x = d.t.map(t => +(t - d.t0).toFixed(3));
+  d.phase = new Array(n); d.phases.forEach(([ph, i], k) => { const end = k + 1 < d.phases.length ? d.phases[k + 1][1] : n; for (let j = i; j < end; j++) d.phase[j] = ph; });
+  let acc = 0; const h = new Array(n), alt = new Array(n);
+  for (let i = 0; i < n; i++) {
+    if (i && d.headingDeg && d.headingDeg[i] != null && d.headingDeg[i - 1] != null) acc += ((d.headingDeg[i] - d.headingDeg[i - 1] + 540) % 360) - 180;
+    h[i] = acc;
+  }
+  let z = 0; for (let i = 0; i < n; i++) { if (i && d.vz && d.vz[i] != null) z += d.vz[i] * (d.t[i] - d.t[i - 1]); alt[i] = z; }
+  const i0 = Math.max(0, d.x.findIndex(x => x >= 0));
+  d._heading = h.map(v => v - h[i0]); d._alt = alt.map(v => +(v - alt[i0]).toFixed(3));
+}
+function decodeMesh(buf) {
+  const dv = new DataView(buf);
+  if (String.fromCharCode(...new Uint8Array(buf, 0, 4)) !== 'FTM2') throw new Error('formato mesh');
+  const n = dv.getInt32(4, true), ni = dv.getInt32(8, true), nf = dv.getInt32(12, true), q = dv.getInt32(16, true);
+  let o = 20; const tri = new Int32Array(buf.slice(o, o + ni * 4)); o += ni * 4;
+  const times = new Float32Array(buf.slice(o, o + nf * 4)); o += nf * 4;
+  const frames = []; let prev = null;
+  for (let f = 0; f < nf; f++) {
+    const d = new Int16Array(buf.slice(o, o + n * 6)); o += n * 6;
+    const cur = new Int16Array(n * 3);
+    for (let i = 0; i < n * 3; i++) cur[i] = prev ? prev[i] + d[i] : d[i];
+    frames.push(cur); prev = cur;
+  }
+  const used = Array.from(new Set(tri));
+  return { n, tri, times, frames, s: q / 1000, used };
+}
+function nearest(arr, v) {
+  let lo = 0, hi = arr.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (arr[m] <= v) lo = m; else hi = m; }
+  return Math.abs(arr[hi] - v) < Math.abs(arr[lo] - v) ? hi : lo;
+}
+
+// ---------- selection ----------
+function slots() {
+  const out = [];
+  const exA = execOf(S.vA), pA = passOf(exA, S.pA);
+  if (exA && pA) out.push({ k: 'A', ex: exA, p: pA });
+  if (S.cmp !== 'off') {
+    const exB = S.cmp === 'versione' ? execOf(S.vB) : exA;
+    const pB = S.cmp === 'versione' ? passOf(exB, S.pA) : passOf(exB, S.pB);
+    out.push({ k: 'B', ex: exB, p: pB, missing: !pB });
+  }
+  return out;
+}
+function selectMan(man, vid) {
+  S.man = man; const vs = versionsOf(man);
+  const ex = vid ? EXEC[man + '/' + vid] : (vs.find(e => e.dati) || vs[0]);
+  S.vA = ex ? ex.id : null;
+  S.pA = ex && ex.passate.length ? defaultPass(ex) : null;
+  S.cmp = 'off'; S.pB = null; S.vB = null; S.pick = 'A'; S.t = 0; S.pinned = false;
+  document.body.classList.remove('nav');
+  renderAll();
+}
+function defaultPass(ex) { const mp = mainParam(ex); const ps = ex.passate.slice().sort((a, b) => passOrder(ex, a, b)); return (ps.find(p => p.param[mp.key] === '50') || ps[Math.floor(ps.length / 2)] || ps[0]).id; }
+function passOrder(ex, a, b) {
+  for (const q of ex.parametri) { const x = a.param[q.key] ?? '', y = b.param[q.key] ?? ''; if (x !== y) return (isFinite(x) && isFinite(y) && x !== '' && y !== '') ? x - y : x.localeCompare(y); }
+  return 0;
+}
+function writeHash() {
+  const h = new URLSearchParams();
+  if (S.man) h.set('m', S.man); if (S.vA) h.set('a', S.vA); if (S.pA) h.set('p', S.pA);
+  if (S.cmp !== 'off') { h.set('c', S.cmp); if (S.vB) h.set('b', S.vB); if (S.pB) h.set('q', S.pB); }
+  history.replaceState(null, '', '#' + h.toString());
+}
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (!h.get('m') || !CAT[h.get('m')]) return false;
+  S.man = h.get('m'); S.vA = h.get('a'); S.pA = h.get('p'); S.cmp = h.get('c') || 'off'; S.vB = h.get('b'); S.pB = h.get('q');
+  if (!execOf(S.vA)) { selectMan(S.man); return true; }
+  return true;
+}
+
+// ---------- sidebar ----------
+function renderNav() {
+  const q = $('filter').value.toLowerCase(), box = $('nav'); box.innerHTML = '';
+  for (const b of $('grouping').children) b.classList.toggle('on', b.dataset.g === S.group);
+  const match = m => !q || (m.titolo + ' ' + m.id + ' ' + m.gruppo).toLowerCase().includes(q);
+  if (S.group === 'manovra') {
+    for (const g of IDX.catalogo.gruppi) {
+      const ms = IDX.catalogo.manovre.filter(m => m.gruppo === g && match(m)); if (!ms.length) continue;
+      box.append(el('div', { class: 'grp' }, g));
+      for (const m of ms) {
+        const n = versionsOf(m.id).length;
+        box.append(el('div', { class: 'item' + (n ? '' : ' none') + (S.man === m.id ? ' sel' : ''), title: m.descrizione, onclick: n ? () => selectMan(m.id) : null },
+          m.titolo, el('span', { class: 'n' }, n ? n + (n === 1 ? ' versione' : ' versioni') : 'da provare')));
+      }
+    }
+  } else {
+    const key = e => S.group === 'data' ? e.versione.data : e.versione.commit + (e.versione.suffisso ? ' ' + e.versione.suffisso : '');
+    const groups = {};
+    for (const e of IDX.esecuzioni) if (match(CAT[e.manovra])) (groups[key(e)] = groups[key(e)] || []).push(e);
+    const keys = Object.keys(groups).sort((a, b) => {
+      const da = groups[a][0].versione.data, db = groups[b][0].versione.data; return db.localeCompare(da) || b.localeCompare(a);
+    });
+    for (const k of keys) {
+      const v = groups[k][0].versione;
+      box.append(el('div', { class: 'grp' }, S.group === 'data' ? dateIt(k) : k + ' · ' + dateIt(v.data)));
+      if (S.group === 'versione' && (v.nota || v.tappa)) box.append(el('div', { class: 'mut small' }, (v.tappa ? '«' + v.tappa + '» ' : '') + (v.nota || '')));
+      for (const e of groups[k]) {
+        box.append(el('div', { class: 'item' + (S.man === e.manovra && S.vA === e.id ? ' sel' : ''), onclick: () => selectMan(e.manovra, e.id) },
+          CAT[e.manovra].titolo, el('span', { class: 'n' }, S.group === 'data' ? e.versione.commit : e.passate.length + ' passate')));
+      }
+    }
+  }
+}
+
+// ---------- sticky header ----------
+function renderTop() {
+  const m = CAT[S.man];
+  $('mtitle').textContent = m ? m.titolo : 'Scegli una manovra';
+  $('msub').textContent = m ? [m.gruppo, m.en ? 'EN 926-2 ' + m.en : ''].filter(Boolean).join(' · ') : '';
+  const cm = $('cmpmode'); cm.innerHTML = '';
+  const slotBox = $('slots'); slotBox.innerHTML = '';
+  if (!m || !S.vA) return;
+  const vs = versionsOf(S.man);
+  const seg = el('span', { class: 'seg' });
+  for (const [k, lab] of [['off', 'nessun confronto'], ['passata', 'confronta con un\'altra passata'], ['versione', 'confronta con un\'altra versione']]) {
+    seg.append(el('button', { class: S.cmp === k ? 'on' : '', disabled: k === 'versione' && vs.length < 2 ? '' : null,
+      title: k === 'versione' && vs.length < 2 ? 'Per ora c\'è una sola versione di questa manovra' : '',
+      onclick: () => { S.cmp = k; S.pick = k === 'passata' ? 'B' : 'A'; if (k === 'versione') S.vB = S.vB && S.vB !== S.vA ? S.vB : (vs.find(e => e.id !== S.vA) || {}).id; if (k === 'passata' && !S.pB) S.pB = S.pA; renderAll(); } }, lab));
+  }
+  cm.append(el('span', { class: 'mut' }, 'Confronto: '), seg);
+  if (S.cmp === 'passata') cm.append(el('span', { class: 'mut small' }, '  stessa versione del motore, cambia la passata: scegli A e B nella griglia delle passate.'));
+  if (S.cmp === 'versione') cm.append(el('span', { class: 'mut small' }, '  stessa passata, cambia la versione del motore: B segue sempre la passata di A.'));
+  for (const s of slots()) {
+    const sel = el('select', { onchange: ev => { if (s.k === 'A') { S.vA = ev.target.value; const ex = execOf(S.vA); if (!passOf(ex, S.pA)) S.pA = defaultPass(ex); } else S.vB = ev.target.value; renderAll(); } });
+    for (const e of vs) { if (s.k === 'B' && e.id === S.vA) continue; const o = el('option', { value: e.id }, verLabel(e)); if (s.ex && e.id === s.ex.id) o.selected = true; sel.append(o); }
+    const canPick = S.cmp === 'passata';
+    const card = el('div', { class: 'slot ' + s.k + (canPick && S.pick === s.k ? ' pick' : ''), title: canPick ? 'Clic per scegliere nella griglia la passata ' + s.k : '',
+      onclick: canPick ? ev => { if (ev.target.tagName !== 'SELECT') { S.pick = s.k; renderAll(); } } : null },
+      el('span', { class: 'tag' }, s.k), el('span', { class: 'ln' }),
+      el('span', { class: 'txt' }, el('b', null, s.p ? paramText(s.ex, s.p) : (s.missing ? 'questa passata non c\'è in questa versione' : '–'))),
+      (s.k === 'A' || S.cmp === 'versione') ? sel : el('span', { class: 'mut small' }, 'versione di A'));
+    slotBox.append(card);
+  }
+}
+
+function drawViews() {
+  const box = $('views'); box.innerHTML = '';
+  for (const b of $('viewsel').children) b.classList.toggle('on', S.views[b.dataset.v]);
+  const ss = slots().filter(s => s.p); if (!ss.length) return;
+  const vlist = Object.keys(S.views).filter(v => S.views[v]); if (!vlist.length) return;
+  const count = vlist.length * ss.length;
+  const avail = $('views').clientWidth || $('main').clientWidth - 32;
+  const W = Math.max(150, Math.min(330, Math.floor((avail - 8 * (count - 1)) / count))), H = Math.round(W * 0.62);
+  for (const v of vlist) for (const s of ss) {
+    const r = RUN[s.ex.cartella + '/' + s.p.id];
+    const fig = el('figure', { class: s.k }); const c = el('canvas', { width: W, height: H });
+    c.style.width = W + 'px'; c.style.height = H + 'px';
+    fig.append(c, el('figcaption', null, s.k + ' · ' + VIEW_IT[v])); box.append(fig);
+    const g = c.getContext('2d');
+    if (!r || r.status !== 'ok' || !r.mesh) {
+      g.fillStyle = '#777'; g.font = '11px system-ui';
+      g.fillText(!s.p.mesh ? 'nessuna mesh registrata' : (r && r.meshStatus === 'error' ? 'mesh non leggibile' : (s.p.dati ? 'carico…' : 'solo misure')), 10, H / 2);
+      continue;
+    }
+    drawMesh(c, W, H, r, v);
+  }
+}
+
+function drawMesh(canvas, W, H, r, view) {
+  const dpr = window.devicePixelRatio || 1; canvas.width = W * dpr; canvas.height = H * dpr;
+  const g = canvas.getContext('2d'); g.scale(dpr, dpr);
+  const d = r.data, m = r.mesh;
+  const f = nearest(m.times, S.t + d.t0), p = m.frames[f], n = m.n, tri = m.tri, sc = m.s;
+  const i = nearest(d.x, m.times[f] - d.t0);
+  const P = k => [p[3 * k] * sc, p[3 * k + 1] * sc, p[3 * k + 2] * sc];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const norm = a => { const l = Math.hypot(...a) || 1; return a.map(x => x / l); };
+  const h = ((d.headingDeg && d.headingDeg[i]) || 0) * Math.PI / 180, fwdH = [Math.sin(h), 0, Math.cos(h)];
+  const c = [0, 0, 0]; for (const k of m.used) { const q = P(k); c[0] += q[0]; c[1] += q[1]; c[2] += q[2]; }
+  const cen = c.map(v => v / m.used.length);
+  let ex, ey, ez;
+  if (view === 'back') { ex = [Math.cos(h), 0, -Math.sin(h)]; ey = [0, 1, 0]; ez = fwdH; }
+  else if (view === 'side') { ex = fwdH; ey = [0, 1, 0]; ez = [-Math.cos(h), 0, Math.sin(h)]; }
+  else { const up = norm(cen); const fw = norm(fwdH.map((v, k) => v - dot(fwdH, up) * up[k])); ex = cross(fw, up); ey = fw; ez = up.map(v => -v); }
+  const level = view !== 'up';
+  const S_ = level ? H / 10.5 : W / 15, cx = W / 2, cy = level ? H * 0.86 : H / 2;
+  const proj = new Float32Array(n * 3);
+  for (let k = 0; k < n; k++) { const q = P(k); proj[3 * k] = cx + S_ * dot(q, ex); proj[3 * k + 1] = cy - S_ * dot(q, ey); proj[3 * k + 2] = dot(q, ez); }
+  if (level) { g.strokeStyle = '#9db0c4'; g.beginPath(); g.moveTo(0, cy); g.lineTo(W, cy); g.stroke(); g.fillStyle = '#333'; g.beginPath(); g.arc(cx, cy, 3, 0, 7); g.fill(); }
+  if (view === 'side') {
+    g.strokeStyle = '#777'; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + S_ * dot(cen, ex), cy - S_ * dot(cen, ey)); g.stroke();
+    const gam = d.gammaDeg ? d.gammaDeg[i] : null;
+    if (gam != null) {
+      const a = gam * Math.PI / 180, L = W * 0.2, tx = cx + L * Math.cos(a), ty = cy - L * Math.sin(a);
+      g.strokeStyle = g.fillStyle = '#c0182b'; g.lineWidth = 2; g.beginPath(); g.moveTo(cx, cy); g.lineTo(tx, ty); g.stroke();
+      g.beginPath(); g.moveTo(tx, ty); g.lineTo(tx - 8 * Math.cos(a - 0.4), ty + 8 * Math.sin(a - 0.4)); g.lineTo(tx - 8 * Math.cos(a + 0.4), ty + 8 * Math.sin(a + 0.4)); g.closePath(); g.fill(); g.lineWidth = 1;
+    }
+  }
+  const order = []; for (let k = 0; k + 2 < tri.length; k += 3) order.push(k);
+  const depth = k => proj[3 * tri[k] + 2] + proj[3 * tri[k + 1] + 2] + proj[3 * tri[k + 2] + 2];
+  order.sort((a, b) => depth(b) - depth(a));
+  for (const k of order) {
+    const a = tri[k], b = tri[k + 1], c2 = tri[k + 2];
+    const ax = proj[3 * a], ay = proj[3 * a + 1], bx = proj[3 * b], by = proj[3 * b + 1], qx = proj[3 * c2], qy = proj[3 * c2 + 1];
+    const area = (bx - ax) * (qy - ay) - (by - ay) * (qx - ax);
+    const qa = P(a), nr = norm(cross(P(b).map((v, j) => v - qa[j]), P(c2).map((v, j) => v - qa[j])));
+    const lit = 0.55 + 0.45 * Math.abs(dot(nr, ez));
+    g.fillStyle = (view === 'up' ? area <= 0 : area > 0) ? `rgb(${40 * lit | 0},${110 * lit | 0},${200 * lit | 0})` : `rgb(${235 * lit | 0},${140 * lit | 0},${50 * lit | 0})`;
+    g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.lineTo(qx, qy); g.closePath(); g.fill();
+  }
+  g.fillStyle = '#333'; g.font = '10px system-ui';
+  const bits = [`becch. ${fmt(d.pitchDeg && d.pitchDeg[i])}°`, `rollio ${fmt(d.rollDeg && d.rollDeg[i])}°`];
+  if (view === 'side' && d.gammaDeg) bits.push(`dir. volo ${fmt(d.gammaDeg[i])}° (freccia)`);
+  if (view === 'up') bits.push('blu = intradosso');
+  g.fillText(bits.join('  '), 6, H - 6);
+}
+
+// ---------- time ----------
+function timeRange() {
+  let lo = Infinity, hi = -Infinity;
+  for (const s of slots()) { const r = s.p && RUN[s.ex.cartella + '/' + s.p.id]; if (r && r.data) { lo = Math.min(lo, r.data.x[0]); hi = Math.max(hi, r.data.x[r.data.x.length - 1]); } }
+  if (!isFinite(lo)) return [0, 1];
+  return [Math.max(lo, -2), hi];
+}
+function setT(t, pin) {
+  const [lo, hi] = timeRange(); S.t = Math.max(lo, Math.min(hi, t)); if (pin != null) S.pinned = pin;
+  $('slider').value = Math.round((S.t - lo) / (hi - lo || 1) * 1000);
+  $('tlab').textContent = 't = ' + fmt(S.t, 2) + ' s' + (S.pinned ? ' (fissato)' : '');
+  drawViews(); drawPlots(); renderReadout();
+}
+function renderReadout() {
+  const box = $('readout'); box.innerHTML = '';
+  for (const s of slots()) {
+    const r = s.p && RUN[s.ex.cartella + '/' + s.p.id]; if (!r || !r.data) continue;
+    const d = r.data, i = nearest(d.x, S.t), f = (k, n = 1) => fmt(d[k] && d[k][i], n);
+    box.append(el('div', { class: s.k }, `${s.k} [${d.phase[i]}]  becch ${f('pitchDeg')}°  dir.volo ${f('gammaDeg')}°  rollio ${f('rollDeg')}°  TAS ${f('tasKmh')}  Vz ${f('vz', 2)}  quota ${f('_alt', 1)} m  G ${f('loadG', 2)}  freni ${f('cmdBrakeL', 2)}/${f('cmdBrakeR', 2)}`));
+  }
+}
+let playT = null;
+function togglePlay() {
+  S.playing = !S.playing; $('play').textContent = S.playing ? '❚❚' : '▶';
+  if (!S.playing) return;
+  let last = performance.now();
+  const step = now => {
+    if (!S.playing) return;
+    const [lo, hi] = timeRange(); let t = S.t + (now - last) / 1000; last = now;
+    if (t > hi) t = lo; setT(t, true); requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// ---------- body ----------
+function renderInfo() {
+  const box = $('info'); box.innerHTML = '';
+  const m = CAT[S.man]; if (!m) { box.append(el('div', { class: 'card' }, introText())); return; }
+  const exA = execOf(S.vA);
+  const card = el('div', { class: 'card' },
+    el('div', null, el('b', null, 'Come si esegue: '), m.descrizione),
+    el('div', { style: 'margin-top:4px' }, el('b', null, 'Variabile fra le passate: '), m.variabile));
+  if (m.riferimento) card.append(el('div', { style: 'margin-top:4px' }, el('b', null, 'Riferimento: '), m.riferimento));
+  if (exA) {
+    card.append(el('div', { class: 'mut small', style: 'margin-top:6px' }, 'Versione A: ' + verLabel(exA) + (exA.versione.branch ? ' · branch ' + exA.versione.branch : '') + ' · ' + (exA.config || '')));
+    if (exA.versione.nota) card.append(el('div', { class: 'note' }, exA.versione.nota));
+  }
+  box.append(card);
+}
+function introText() {
+  return el('div', null, el('p', null, 'Archivio delle prove di volo simulate. A sinistra le manovre del catalogo standard (in grigio quelle ancora da provare). Scelta una manovra: la griglia mostra le passate (la variabile cambiata da una passata all\'altra), le proiezioni della vela restano in alto mentre scorri, e puoi confrontare due passate o due versioni del motore.'));
+}
+
+function renderBody() {
+  const box = $('body'); box.innerHTML = '';
+  const exA = execOf(S.vA); if (!exA) return;
+  // passes grid
+  box.append(el('h3', null, 'Passate'));
+  const gcard = el('div', { class: 'card', id: 'grid' }); box.append(gcard);
+  const mp = mainParam(exA), others = exA.parametri.filter(q => q !== mp);
+  const vals = [...new Set(exA.passate.map(p => p.param[mp.key] ?? ''))].sort((a, b) => isFinite(a) && isFinite(b) ? a - b : a.localeCompare(b));
+  const rowKey = p => others.map(q => p.param[q.key] ?? '').join('|');
+  const rows = [...new Set(exA.passate.map(rowKey))].sort();
+  const tbl = el('table');
+  tbl.append(el('tr', null, el('th', null, others.map(q => q.label).join(' · ')), ...vals.map(v => el('th', { class: 'col' }, mp.label + ' ' + (mp.valori ? mp.valori[v] ?? v : v + (mp.unit || ''))))));
+  const keyM = (CAT[S.man].misure || [])[0];
+  const bPass = S.cmp === 'passata' ? S.pB : (S.cmp === 'versione' ? S.pA : null);
+  for (const rk of rows) {
+    const parts = rk.split('|');
+    const tr = el('tr', null, el('th', null, others.map((q, i) => q.valori ? (q.valori[parts[i]] ?? parts[i]) : parts[i] + (q.unit || '')).join(' · ') || '–'));
+    for (const v of vals) {
+      const p = exA.passate.find(p => rowKey(p) === rk && (p.param[mp.key] ?? '') === v);
+      if (!p) { tr.append(el('td', null, el('span', { class: 'mut' }, '·'))); continue; }
+      const cls = 'cell' + (p.id === S.pA ? ' A' : '') + (S.cmp === 'passata' && p.id === bPass ? ' B' : '');
+      const mv = keyM && p.misure[keyM];
+      tr.append(el('td', null, el('button', { class: cls, title: paramText(exA, p), onclick: () => pickPass(p.id) },
+        (p.id === S.pA ? 'A ' : '') + (S.cmp === 'passata' && p.id === bPass ? 'B ' : '') + (mp.valori ? mp.valori[v] ?? v : v + (mp.unit || '')),
+        keyM ? el('small', null, fmt(mv) + ' ' + (IDX.misure[keyM].unit || '')) : null)));
+    }
+    tbl.append(tr);
+  }
+  gcard.append(tbl);
+  if (keyM) gcard.append(el('div', { class: 'mut small', style: 'margin-top:4px' }, 'Numero piccolo nelle caselle: ' + IDX.misure[keyM].label.toLowerCase() + '.' + (S.cmp === 'passata' ? ' Il clic sceglie la passata ' + S.pick + ' (cambia con i riquadri A/B in alto).' : '')));
+
+  // metrics table
+  box.append(el('h3', null, 'Misure'));
+  box.append(el('div', { class: 'card' }, metricsTable()));
+  // trend
+  box.append(el('h3', null, 'Andamento nelle versioni del motore'));
+  const tc = el('div', { class: 'card' }); box.append(tc); renderTrend(tc);
+  // plots
+  box.append(el('h3', null, 'Grafici nel tempo'));
+  const pl = el('div', { class: 'card', id: 'plots' }); box.append(pl);
+  // reports
+  const reps = Object.entries(exA.rapporti || {});
+  if (reps.length) {
+    box.append(el('h3', null, 'Rapporti della versione A'));
+    for (const [name, text] of reps) {
+      const d = el('details', { class: 'card' }, el('summary', null, name)); const div = el('div', { class: 'rep' }); div.innerHTML = md(text); d.append(div); box.append(d);
+    }
+  }
+}
+function pickPass(id) {
+  if (S.cmp === 'passata' && S.pick === 'B') S.pB = id; else S.pA = id;
+  renderAll();
+}
+function metricsTable() {
+  const ss = slots(); const m = CAT[S.man];
+  const keys = [...(m.misure || [])];
+  for (const s of ss) if (s.p) for (const k of Object.keys(s.p.misure)) if (!keys.includes(k)) keys.push(k);
+  const two = ss.length > 1 && ss[1].p;
+  const t = el('table', { class: 'm' });
+  const head = el('tr', null, el('th', null, 'Misura'), el('th', { class: 'A' }, 'A'));
+  if (two) head.append(el('th', { class: 'B' }, 'B'), el('th', null, 'B − A'));
+  head.append(el('th', null, 'Riferimento'), el('th', null, 'Esito'));
+  t.append(head);
+  for (const k of keys) {
+    const info = IDX.misure[k] || { label: k, unit: '' }, rif = (m.rif || {})[k];
+    const a = ss[0].p && ss[0].p.misure[k], b = two ? ss[1].p.misure[k] : null;
+    const tr = el('tr', null, el('td', null, info.label + (info.unit ? ' (' + info.unit + ')' : '')), el('td', null, fmt(a, 2)));
+    if (two) tr.append(el('td', null, fmt(b, 2)), el('td', null, a != null && b != null ? (b - a >= 0 ? '+' : '') + fmt(b - a, 2) : '–'));
+    tr.append(el('td', null, rif ? fmt(rif[0], 0) + '–' + fmt(rif[1], 0) : ''));
+    let verdict = '';
+    if (rif) {
+      const dist = v => v == null ? Infinity : v < rif[0] ? rif[0] - v : v > rif[1] ? v - rif[1] : 0;
+      const da = dist(a), db = two ? dist(b) : null;
+      const okA = da === 0 ? '<span class="ok">A ✓</span>' : `<span class="ko">A ✗ (manca ${fmt(da, 1)})</span>`;
+      verdict = okA;
+      if (two) verdict += ' · ' + (db === 0 ? '<span class="ok">B ✓</span>' : `<span class="ko">B ✗ (manca ${fmt(db, 1)})</span>`) +
+        (da !== db ? ` · <b>${db < da ? 'B' : 'A'} più vicino</b>` : '');
+    }
+    const td = el('td'); td.innerHTML = verdict; tr.append(td); t.append(tr);
+  }
+  return t;
+}
+function renderTrend(box) {
+  const exA = execOf(S.vA), pA = passOf(exA, S.pA); if (!pA) return;
+  const vs = versionsOf(S.man).slice().reverse();
+  const pts = vs.map(e => ({ e, p: passOf(e, S.pA) })).filter(x => x.p);
+  box.append(el('div', { class: 'mut small' }, 'Passata ' + paramText(exA, pA) + ': una misura per ogni versione del motore, dalla più vecchia alla più recente.' +
+    (pts.length < 2 ? ' Per ora c\'è una sola versione: il confronto nel tempo comparirà dalla prossima pubblicazione.' : '')));
+  const grid = el('div', { class: 'trend', style: 'margin-top:8px' }); box.append(grid);
+  const m = CAT[S.man];
+  for (const k of (m.misure || []).slice(0, 8)) {
+    const c = el('canvas'); const fig = el('div', null, el('div', { class: 'small' }, el('b', null, IDX.misure[k].label), ' ' + (IDX.misure[k].unit || '')), c); grid.append(fig);
+    requestAnimationFrame(() => drawTrend(c, pts, k, (m.rif || {})[k]));
+  }
+}
+function drawTrend(c, pts, k, rif) {
+  const dpr = window.devicePixelRatio || 1, W = c.clientWidth || 260, H = 110; c.width = W * dpr; c.height = H * dpr; c.style.height = H + 'px';
+  const g = c.getContext('2d'); g.scale(dpr, dpr);
+  const ys = pts.map(x => x.p.misure[k]).filter(v => v != null); if (!ys.length) return;
+  let lo = Math.min(...ys, ...(rif || [])), hi = Math.max(...ys, ...(rif || [])); if (hi - lo < 1e-6) { lo -= 1; hi += 1; } const pad = (hi - lo) * 0.15; lo -= pad; hi += pad;
+  const L = 40, R = 10, T = 6, B = 20, X = i => pts.length === 1 ? (L + W - R) / 2 : L + i / (pts.length - 1) * (W - L - R), Y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  if (rif) { g.fillStyle = '#e3f0df'; g.fillRect(L, Y(rif[1]), W - L - R, Y(rif[0]) - Y(rif[1])); }
+  g.strokeStyle = '#ddd'; g.fillStyle = '#888'; g.font = '10px system-ui';
+  for (const v of [lo + pad, hi - pad]) { g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(W - R, Y(v)); g.stroke(); g.fillText(fmt(v, 1), 2, Y(v) + 3); }
+  g.strokeStyle = COL.A; g.lineWidth = 1.5; g.beginPath();
+  pts.forEach((x, i) => { const v = x.p.misure[k]; if (v == null) return; i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v)); }); g.stroke();
+  pts.forEach((x, i) => {
+    const v = x.p.misure[k]; if (v == null) return;
+    g.fillStyle = x.e.id === S.vA ? COL.A : (S.cmp === 'versione' && x.e.id === S.vB ? COL.B : '#888');
+    g.beginPath(); g.arc(X(i), Y(v), x.e.versione.tappa ? 5 : 3.5, 0, 7); g.fill();
+    g.fillStyle = '#666'; g.fillText(x.e.versione.commit, X(i) - 18, H - 5);
+  });
+}
+
+// plots: in comparison every quantity gets its own plot, A blue solid, B orange dashed
+function plotDefs() {
+  const ss = slots().filter(s => s.p), runs = ss.map(s => RUN[s.ex.cartella + '/' + s.p.id]).filter(r => r && r.data);
+  const has = k => runs.some(r => r.data[k] && r.data[k].some(v => v != null && v !== 0));
+  const defs = [];
+  for (const d of PLOTS) {
+    const s = d.s.filter(([k]) => has(k)); if (!s.length) continue;
+    if (ss.length > 1 && s.length > 1) for (const one of s) defs.push({ t: d.t.replace(/\s*\(.*$/, '') + ': ' + one[1], s: [one], unit: d.t });
+    else defs.push({ t: d.t, s });
+  }
+  return defs;
+}
+function drawPlots() {
+  const box = $('plots'); if (!box) return;
+  const defs = plotDefs();
+  if (box._sig !== defs.map(d => d.t).join('|')) {
+    box.innerHTML = ''; box._sig = defs.map(d => d.t).join('|');
+    const two = slots().filter(s => s.p).length > 1;
+    if (two) box.append(el('div', { class: 'small' }, el('b', { style: 'color:' + COL.A }, '━━ A'), '   ', el('b', { style: 'color:' + COL.B }, '┅┅ B'), el('span', { class: 'mut' }, '   Passa sopra un grafico per muovere il tempo, clic per fissarlo.')));
+    else box.append(el('div', { class: 'mut small' }, 'Passa sopra un grafico per muovere il tempo, clic per fissarlo. Tempo 0 = fine del volo di assestamento (trim).'));
+    for (const d of defs) {
+      const c = el('canvas'); const div = el('div', { class: 'plot' }, el('div', { class: 't' }), c); box.append(div); c._def = d; hookPlot(c);
+      const tt = div.firstChild; tt.innerHTML = d.t + (two ? '' : '&nbsp;&nbsp;' + d.s.map(([, l], i) => `<span style="color:${SERIES[i]}">■ ${l}</span>`).join('&nbsp; '));
+    }
+  }
+  for (const c of box.querySelectorAll('canvas')) drawPlot(c, c._def);
+}
+function drawPlot(canvas, def) {
+  const dpr = window.devicePixelRatio || 1, W = canvas.clientWidth, H = 120;
+  canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.height = H + 'px';
+  const g = canvas.getContext('2d'); g.scale(dpr, dpr);
+  const ss = slots().filter(s => s.p).map(s => ({ s, r: RUN[s.ex.cartella + '/' + s.p.id] })).filter(x => x.r && x.r.data);
+  if (!ss.length) { g.fillStyle = '#999'; g.fillText('carico…', 50, 20); return; }
+  const two = ss.length > 1;
+  const [xmin, xmax] = timeRange();
+  let ymin = Infinity, ymax = -Infinity;
+  for (const { r } of ss) for (const [k] of def.s) (r.data[k] || []).forEach((v, i) => { if (v != null && r.data.x[i] >= xmin) { ymin = Math.min(ymin, v); ymax = Math.max(ymax, v); } });
+  if (!isFinite(ymin)) return;
+  if (ymax - ymin < 1e-6) { ymin -= 1; ymax += 1; }
+  const pad = (ymax - ymin) * 0.06; ymin -= pad; ymax += pad;
+  const L = 46, R = 8, T = 6, B = 18;
+  const X = x => L + (x - xmin) / (xmax - xmin) * (W - L - R), Y = y => T + (ymax - y) / (ymax - ymin) * (H - T - B);
+  canvas._map = { xmin, xmax, L, R, W };
+  const d0 = ss[0].r.data, shade = { trim: '#f0efe9', induction: '#e3ecf5', neutral: '#ffffff', damped: '#eef5e8' };
+  d0.phases.forEach(([ph, i], k) => {
+    const j = k + 1 < d0.phases.length ? d0.phases[k + 1][1] : d0.x.length - 1;
+    const x0 = Math.max(X(d0.x[i]), L), x1 = X(d0.x[j]); if (x1 <= L) return;
+    g.fillStyle = shade[ph] || '#f6f1e7'; g.fillRect(x0, T, x1 - x0, H - T - B);
+    g.fillStyle = '#aaa'; g.font = '10px system-ui'; g.fillText(ph, x0 + 3, T + 10);
+  });
+  g.strokeStyle = '#e2e1db'; g.fillStyle = '#6b6b66'; g.font = '10px system-ui'; g.lineWidth = 1;
+  const ticks = (a, b, n) => { const s = Math.pow(10, Math.floor(Math.log10((b - a) / n))); const m = [1, 2, 5, 10].find(m => (b - a) / (m * s) <= n) * s; const o = []; for (let v = Math.ceil(a / m) * m; v <= b; v += m) o.push(+v.toFixed(6)); return o; };
+  for (const v of ticks(ymin, ymax, 4)) { g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(W - R, Y(v)); g.stroke(); g.fillText(fmt(v, Math.abs(v) < 10 && v % 1 ? 1 : 0), 4, Y(v) + 3); }
+  for (const v of ticks(xmin, xmax, 10)) { g.beginPath(); g.moveTo(X(v), T); g.lineTo(X(v), H - B); g.stroke(); g.fillText(v + ' s', X(v) - 8, H - 5); }
+  if (ymin < 0 && ymax > 0) { g.strokeStyle = '#aaa'; g.beginPath(); g.moveTo(L, Y(0)); g.lineTo(W - R, Y(0)); g.stroke(); }
+  for (const { s, r } of ss) def.s.forEach(([k], si) => {
+    const ys = r.data[k]; if (!ys) return;
+    g.strokeStyle = two ? COL[s.k] : SERIES[si]; g.lineWidth = s.k === 'B' ? 1.6 : 1.8; g.setLineDash(s.k === 'B' ? [6, 4] : []);
+    g.beginPath(); let on = false;
+    for (let i = 0; i < ys.length; i++) { const xv = r.data.x[i]; if (ys[i] == null || xv < xmin) { on = false; continue; } const x = X(xv), y = Y(ys[i]); on ? g.lineTo(x, y) : g.moveTo(x, y); on = true; }
+    g.stroke();
+  });
+  g.setLineDash([]);
+  g.strokeStyle = S.pinned ? '#c0182b' : '#000'; g.lineWidth = S.pinned ? 2 : 1; g.beginPath(); g.moveTo(X(S.t), T); g.lineTo(X(S.t), H - B); g.stroke();
+}
+function hookPlot(c) {
+  const toT = e => { const m = c._map; if (!m) return null; const r = c.getBoundingClientRect(); return m.xmin + (e.clientX - r.left - m.L) / (m.W - m.L - m.R) * (m.xmax - m.xmin); };
+  c.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !S.pinned && !S.playing) { const t = toT(e); if (t != null) setT(t); } });
+  c.addEventListener('click', e => { const t = toT(e); if (t == null) return; if (S.pinned && e.pointerType !== 'touch' && !S.playing) setT(t, false); else setT(t, true); });
+}
+
+function md(src) {
+  const out = []; let table = null;
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
+  for (const line of src.split(/\r?\n/)) {
+    if (/^\s*\|/.test(line)) {
+      const cells = line.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      if (cells.every(c => /^:?-{2,}:?$/.test(c))) continue;
+      if (!table) { table = []; out.push(table); table.head = cells; } else table.push(cells);
+      continue;
+    }
+    table = null;
+    if (/^#+\s/.test(line)) out.push('<h4>' + inline(line.replace(/^#+\s/, '')) + '</h4>');
+    else if (/^\s*-\s/.test(line)) out.push('<div>• ' + inline(line.replace(/^\s*-\s/, '')) + '</div>');
+    else if (line.trim()) out.push('<p>' + inline(line) + '</p>');
+  }
+  return out.map(x => typeof x === 'string' ? x : '<table><tr>' + x.head.map(h => '<th>' + inline(h) + '</th>').join('') + '</tr>' +
+    x.map(r => '<tr>' + r.map(c => '<td>' + inline(c) + '</td>').join('') + '</tr>').join('') + '</table>').join('');
+}
+
+// ---------- orchestration ----------
+function renderAll() {
+  renderNav(); renderTop(); renderInfo(); renderBody(); writeHash();
+  for (const s of slots()) if (s.p) loadRun(s.ex, s.p);
+  redrawAll();
+}
+function redrawAll() { setT(S.t); }
+
+async function main() {
+  try { IDX = await (await fetch('archivio/indice.json', { cache: 'no-cache' })).json(); }
+  catch (e) { $('info').append(el('div', { class: 'card' }, 'Indice non leggibile: ' + e + '. Apri la pagina con "python tools/flighttest_portal.py serve" oppure da GitHub Pages.')); return; }
+  for (const m of IDX.catalogo.manovre) CAT[m.id] = m;
+  for (const e of IDX.esecuzioni) EXEC[e.manovra + '/' + e.id] = e;
+  $('gen').textContent = 'Archivio aggiornato il ' + new Date(IDX.generato).toLocaleString('it-IT') + ' · ' + IDX.esecuzioni.length + ' esecuzioni';
+  for (const b of $('grouping').children) b.onclick = () => { S.group = b.dataset.g; renderNav(); };
+  for (const b of $('viewsel').children) b.onclick = () => { S.views[b.dataset.v] = !S.views[b.dataset.v]; drawViews(); };
+  $('filter').oninput = renderNav;
+  $('menu').onclick = () => document.body.classList.toggle('nav');
+  $('play').onclick = togglePlay;
+  $('slider').oninput = e => { const [lo, hi] = timeRange(); setT(lo + e.target.value / 1000 * (hi - lo), true); };
+  window.onresize = () => { drawViews(); drawPlots(); };
+  if (!readHash()) { const first = IDX.catalogo.manovre.find(m => versionsOf(m.id).length); if (first) { selectMan(first.id); return; } }
+  renderAll();
+}
+main();
+</script>
+</body>
+</html>

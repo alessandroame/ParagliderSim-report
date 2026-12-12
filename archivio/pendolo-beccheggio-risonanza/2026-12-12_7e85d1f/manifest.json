@@ -1,0 +1,283 @@
+{
+ "manovra": "pendolo-beccheggio-risonanza",
+ "id": "2026-12-12_7e85d1f",
+ "versione": {
+  "commit": "7e85d1f",
+  "data": "2026-12-12",
+  "branch": "claude/surge-dynamics",
+  "worktree": "ParagliderSim-surge",
+  "modifiche": true,
+  "nota": "Lavori in corso sul surge: legge di base contro portanza sull'incidenza geometrica (GeometricIncidenceLift, di base spenta)."
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+ "parametri": [
+  {
+   "key": "freni",
+   "label": "Freni",
+   "unit": "%"
+  },
+  {
+   "key": "quando",
+   "label": "Quando frena",
+   "valori": {
+    "vela-davanti": "vela davanti",
+    "velocita-max": "velocità max"
+   }
+  },
+  {
+   "key": "legge",
+   "label": "Legge di portanza",
+   "valori": {
+    "": "attuale",
+    "portanza-geometrica": "portanza geometrica"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "quando-vela-davanti-freni-50",
+   "file": "pendolo-beccheggio_ripetuto-vela-davanti-freni-50",
+   "param": {
+    "quando": "vela-davanti",
+    "freni": "50",
+    "legge": ""
+   },
+   "misure": {
+    "pitchMax": 22.551,
+    "pitchMin": -23.699,
+    "pitchSwing": 46.25,
+    "gammaMax": 9.817,
+    "gammaMin": -31.29,
+    "altGain": 0.0,
+    "tasMin": 20.789,
+    "tasMax": 51.549,
+    "vzMin": -5.623,
+    "gMin": 0.729,
+    "gMax": 1.512,
+    "stallMax": 0.001,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 59.95,
+   "dati": "passate/quando-vela-davanti-freni-50.json.gz",
+   "mesh": "passate/quando-vela-davanti-freni-50.mesh.gz"
+  },
+  {
+   "id": "quando-vela-davanti-freni-50-legge-portanza-geometrica",
+   "file": "pendolo-beccheggio_ripetuto-vela-davanti-freni-50_portanza-geometrica",
+   "param": {
+    "quando": "vela-davanti",
+    "freni": "50",
+    "legge": "portanza-geometrica"
+   },
+   "misure": {
+    "pitchMax": 28.054,
+    "pitchMin": -32.848,
+    "pitchSwing": 60.903,
+    "gammaMax": 15.697,
+    "gammaMin": -38.683,
+    "altGain": 0.0,
+    "tasMin": 16.106,
+    "tasMax": 54.459,
+    "vzMin": -6.912,
+    "gMin": 0.671,
+    "gMax": 1.704,
+    "stallMax": 0.002,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid geometricLift=on decimation=2",
+   "durata": 59.95,
+   "dati": "passate/quando-vela-davanti-freni-50-legge-portanza-geometrica.json.gz",
+   "mesh": "passate/quando-vela-davanti-freni-50-legge-portanza-geometrica.mesh.gz"
+  },
+  {
+   "id": "quando-vela-davanti-freni-70",
+   "file": "pendolo-beccheggio_ripetuto-vela-davanti-freni-70",
+   "param": {
+    "quando": "vela-davanti",
+    "freni": "70",
+    "legge": ""
+   },
+   "misure": {
+    "pitchMax": 24.129,
+    "pitchMin": -26.095,
+    "pitchSwing": 50.224,
+    "gammaMax": 10.459,
+    "gammaMin": -33.444,
+    "altGain": 0.0,
+    "tasMin": 19.56,
+    "tasMax": 52.39,
+    "vzMin": -5.916,
+    "gMin": 0.701,
+    "gMax": 1.54,
+    "stallMax": 0.087,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 59.95,
+   "dati": "passate/quando-vela-davanti-freni-70.json.gz",
+   "mesh": "passate/quando-vela-davanti-freni-70.mesh.gz"
+  },
+  {
+   "id": "quando-vela-davanti-freni-70-legge-portanza-geometrica",
+   "file": "pendolo-beccheggio_ripetuto-vela-davanti-freni-70_portanza-geometrica",
+   "param": {
+    "quando": "vela-davanti",
+    "freni": "70",
+    "legge": "portanza-geometrica"
+   },
+   "misure": {
+    "pitchMax": 30.288,
+    "pitchMin": -37.273,
+    "pitchSwing": 67.562,
+    "gammaMax": 15.185,
+    "gammaMin": -42.242,
+    "altGain": 0.0,
+    "tasMin": 14.36,
+    "tasMax": 56.185,
+    "vzMin": -7.564,
+    "gMin": 0.625,
+    "gMax": 1.787,
+    "stallMax": 0.121,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid geometricLift=on decimation=2",
+   "durata": 59.95,
+   "dati": "passate/quando-vela-davanti-freni-70-legge-portanza-geometrica.json.gz",
+   "mesh": "passate/quando-vela-davanti-freni-70-legge-portanza-geometrica.mesh.gz"
+  },
+  {
+   "id": "quando-velocita-max-freni-50",
+   "file": "pendolo-beccheggio_ripetuto-velocita-max-freni-50",
+   "param": {
+    "quando": "velocita-max",
+    "freni": "50",
+    "legge": ""
+   },
+   "misure": {
+    "pitchMax": 37.112,
+    "pitchMin": -39.692,
+    "pitchSwing": 76.805,
+    "gammaMax": 25.01,
+    "gammaMin": -43.369,
+    "altGain": 0.0,
+    "tasMin": 13.485,
+    "tasMax": 57.64,
+    "vzMin": -7.914,
+    "gMin": 0.601,
+    "gMax": 1.617,
+    "stallMax": 0.001,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 59.95,
+   "dati": "passate/quando-velocita-max-freni-50.json.gz",
+   "mesh": "passate/quando-velocita-max-freni-50.mesh.gz"
+  },
+  {
+   "id": "quando-velocita-max-freni-50-legge-portanza-geometrica",
+   "file": "pendolo-beccheggio_ripetuto-velocita-max-freni-50_portanza-geometrica",
+   "param": {
+    "quando": "velocita-max",
+    "freni": "50",
+    "legge": "portanza-geometrica"
+   },
+   "misure": {
+    "pitchMax": 46.019,
+    "pitchMin": -55.502,
+    "pitchSwing": 101.521,
+    "gammaMax": 34.483,
+    "gammaMin": -55.135,
+    "altGain": 0.0,
+    "tasMin": 8.61,
+    "tasMax": 62.856,
+    "vzMin": -10.176,
+    "gMin": 0.421,
+    "gMax": 1.868,
+    "stallMax": 0.001,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid geometricLift=on decimation=2",
+   "durata": 59.95,
+   "dati": "passate/quando-velocita-max-freni-50-legge-portanza-geometrica.json.gz",
+   "mesh": "passate/quando-velocita-max-freni-50-legge-portanza-geometrica.mesh.gz"
+  },
+  {
+   "id": "quando-velocita-max-freni-70",
+   "file": "pendolo-beccheggio_ripetuto-velocita-max-freni-70",
+   "param": {
+    "quando": "velocita-max",
+    "freni": "70",
+    "legge": ""
+   },
+   "misure": {
+    "pitchMax": 45.365,
+    "pitchMin": -51.21,
+    "pitchSwing": 96.575,
+    "gammaMax": 30.534,
+    "gammaMin": -50.336,
+    "altGain": 0.0,
+    "tasMin": 10.233,
+    "tasMax": 61.222,
+    "vzMin": -9.355,
+    "gMin": 0.478,
+    "gMax": 1.806,
+    "stallMax": 0.048,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
+   "durata": 59.95,
+   "dati": "passate/quando-velocita-max-freni-70.json.gz",
+   "mesh": "passate/quando-velocita-max-freni-70.mesh.gz"
+  },
+  {
+   "id": "quando-velocita-max-freni-70-legge-portanza-geometrica",
+   "file": "pendolo-beccheggio_ripetuto-velocita-max-freni-70_portanza-geometrica",
+   "param": {
+    "quando": "velocita-max",
+    "freni": "70",
+    "legge": "portanza-geometrica"
+   },
+   "misure": {
+    "pitchMax": 54.627,
+    "pitchMin": -75.34,
+    "pitchSwing": 129.967,
+    "gammaMax": 40.707,
+    "gammaMin": -68.022,
+    "altGain": 0.0,
+    "tasMin": 6.516,
+    "tasMax": 64.635,
+    "vzMin": -12.597,
+    "gMin": 0.0,
+    "gMax": 2.509,
+    "stallMax": 0.341,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid geometricLift=on decimation=2",
+   "durata": 59.95,
+   "dati": "passate/quando-velocita-max-freni-70-legge-portanza-geometrica.json.gz",
+   "mesh": "passate/quando-velocita-max-freni-70-legge-portanza-geometrica.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "pendolo-beccheggio_ripetuto": "# Pendolo di beccheggio ripetuto: si frena in fondo alla picchiata, si rilascia in cima (Hybrid 125 Hz)\n\nFreni applicati in 1,0 s, tenuti finché sale, rilasciati in 0,10 s; 5 cicli. \"Quando frena\": appena la vela smette di avanzare (vela davanti) oppure quando la velocità smette di crescere (velocità max).\n\n| Motore | Freni | Quando frena | Ciclo | TAS all'inizio frenata km/h | Quota guadagnata m | Direzione di volo max ° | TAS al rilascio km/h | Vela più arretrata ° | Vela più avanzata ° | Vel. beccheggio in avanti max °/s | Direzione di volo min (picchiata) ° | G max | Stallo max |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| attuale | 50% | vela davanti | 1 | 38.3 | 0.0 | 0.7 | 28.8 | 13.6 | -14.8 | -22.8 | -22.0 | 1.41 | 0.00 |\n| attuale | 50% | vela davanti | 2 | 38.0 | 1.5 | 7.7 | 23.0 | 20.4 | -21.6 | -32.1 | -29.5 | 1.49 | 0.00 |\n| attuale | 50% | vela davanti | 3 | 33.4 | 1.9 | 9.2 | 22.1 | 21.9 | -23.1 | -33.8 | -30.7 | 1.51 | 0.00 |\n| attuale | 50% | vela davanti | 4 | 32.8 | 2.0 | 9.6 | 21.8 | 22.4 | -23.5 | -34.3 | -31.1 | 1.51 | 0.00 |\n| attuale | 50% | vela davanti | 5 | 32.7 | 2.0 | 9.8 | 21.7 | 22.6 | -23.7 | -34.6 | -31.3 | 1.51 | 0.00 |\n| attuale | 50% | velocità max | 1 | 38.3 | 0.0 | 0.7 | 28.8 | 13.6 | -14.8 | -22.8 | -22.0 | 1.30 | 0.00 |\n| attuale | 50% | velocità max | 2 | 47.0 | 2.7 | 11.9 | 20.6 | 24.5 | -25.7 | -36.9 | -33.0 | 1.46 | 0.00 |\n| attuale | 50% | velocità max | 3 | 52.5 | 4.8 | 19.2 | 16.9 | 31.5 | -33.2 | -46.3 | -38.8 | 1.56 | 0.00 |\n| attuale | 50% | velocità max | 4 | 55.4 | 5.9 | 23.0 | 15.1 | 35.2 | -37.4 | -52.1 | -41.8 | 1.62 | 0.00 |\n| attuale | 50% | velocità max | 5 | 56.9 | 6.5 | 25.0 | 14.3 | 37.1 | -39.7 | -55.4 | -43.4 | 1.62 | 0.00 |\n| attuale | 70% | vela davanti | 1 | 38.3 | 0.1 | 1.4 | 26.2 | 17.1 | -18.5 | -29.7 | -26.2 | 1.50 | 0.05 |\n| attuale | 70% | vela davanti | 2 | 37.7 | 1.4 | 8.4 | 20.9 | 24.1 | -26.1 | -39.8 | -33.4 | 1.54 | 0.07 |\n| attuale | 70% | vela davanti | 3 | 31.7 | 1.3 | 8.0 | 21.1 | 23.8 | -25.7 | -39.3 | -33.1 | 1.54 | 0.09 |\n| attuale | 70% | vela davanti | 4 | 31.8 | 1.3 | 7.9 | 21.2 | 23.6 | -25.5 | -39.1 | -33.0 | 1.54 | 0.09 |\n| attuale | 70% | vela davanti | 5 | 31.9 | 1.3 | 7.9 | 21.2 | 23.6 | -25.5 | -39.1 | -33.0 | 1.53 | 0.09 |\n| attuale | 70% | velocità max | 1 | 38.3 | 0.1 | 1.4 | 26.2 | 17.1 | -18.5 | -29.7 | -26.2 | 1.40 | 0.03 |\n| attuale | 70% | velocità max | 2 | 49.1 | 3.3 | 15.6 | 17.3 | 30.9 | -33.6 | -49.2 | -39.2 | 1.61 | 0.04 |\n| attuale | 70% | velocità max | 3 | 55.6 | 5.6 | 24.1 | 13.6 | 39.1 | -43.3 | -62.5 | -45.7 | 1.74 | 0.04 |\n| attuale | 70% | velocità max | 4 | 58.8 | 6.8 | 28.4 | 12.0 | 43.3 | -48.5 | -70.4 | -48.8 | 1.81 | 0.05 |\n| attuale | 70% | velocità max | 5 | 60.4 | 7.4 | 30.5 | 11.1 | 45.4 | -51.2 | -74.5 | -50.3 | 1.81 | 0.05 |\n| portanza geometrica | 50% | vela davanti | 1 | 37.9 | 0.4 | 3.2 | 24.3 | 15.9 | -20.4 | -27.5 | -27.7 | 1.53 | 0.00 |\n| portanza geometrica | 50% | vela davanti | 2 | 34.7 | 2.1 | 10.9 | 19.5 | 23.4 | -28.1 | -36.4 | -34.7 | 1.64 | 0.00 |\n| portanza geometrica | 50% | vela davanti | 3 | 32.9 | 2.9 | 13.9 | 17.9 | 26.3 | -31.1 | -40.0 | -37.2 | 1.68 | 0.00 |\n| portanza geometrica | 50% | vela davanti | 4 | 32.4 | 3.2 | 15.2 | 17.3 | 27.6 | -32.3 | -41.6 | -38.2 | 1.70 | 0.00 |\n| portanza geometrica | 50% | vela davanti | 5 | 32.2 | 3.3 | 15.7 | 17.1 | 28.1 | -32.8 | -42.2 | -38.7 | 1.70 | 0.00 |\n| portanza geometrica | 50% | velocità max | 1 | 37.9 | 0.4 | 3.2 | 24.3 | 15.9 | -20.4 | -27.5 | -27.7 | 1.42 | 0.00 |\n| portanza geometrica | 50% | velocità max | 2 | 49.1 | 4.0 | 17.9 | 16.0 | 30.2 | -35.2 | -45.2 | -40.6 | 1.63 | 0.00 |\n| portanza geometrica | 50% | velocità max | 3 | 55.4 | 6.4 | 26.4 | 12.4 | 38.3 | -44.9 | -58.2 | -47.9 | 1.77 | 0.00 |\n| portanza geometrica | 50% | velocità max | 4 | 59.1 | 7.7 | 31.4 | 10.6 | 43.1 | -51.2 | -67.1 | -52.3 | 1.87 | 0.00 |\n| portanza geometrica | 50% | velocità max | 5 | 61.4 | 8.6 | 34.5 | 9.6 | 46.0 | -55.5 | -73.3 | -55.1 | 1.87 | 0.00 |\n| portanza geometrica | 70% | vela davanti | 1 | 37.9 | 0.5 | 4.4 | 21.5 | 19.6 | -25.7 | -34.9 | -32.7 | 1.63 | 0.06 |\n| portanza geometrica | 70% | vela davanti | 2 | 33.3 | 2.0 | 11.7 | 17.3 | 26.8 | -33.5 | -44.4 | -39.2 | 1.74 | 0.08 |\n| portanza geometrica | 70% | vela davanti | 3 | 32.1 | 2.5 | 14.1 | 16.2 | 29.2 | -36.1 | -47.7 | -41.3 | 1.77 | 0.11 |\n| portanza geometrica | 70% | vela davanti | 4 | 31.7 | 2.6 | 14.9 | 15.8 | 30.0 | -37.0 | -48.8 | -42.0 | 1.79 | 0.12 |\n| portanza geometrica | 70% | vela davanti | 5 | 31.7 | 2.7 | 15.2 | 15.7 | 30.3 | -37.3 | -49.2 | -42.2 | 1.79 | 0.12 |\n| portanza geometrica | 70% | velocità max | 1 | 37.9 | 0.5 | 4.4 | 21.5 | 19.6 | -25.7 | -34.9 | -32.7 | 1.56 | 0.03 |\n| portanza geometrica | 70% | velocità max | 2 | 51.6 | 4.7 | 22.9 | 12.6 | 37.5 | -46.0 | -60.8 | -48.6 | 1.87 | 0.05 |\n| portanza geometrica | 70% | velocità max | 3 | 59.5 | 7.5 | 33.7 | 9.1 | 47.9 | -60.3 | -80.9 | -58.2 | 2.10 | 0.06 |\n| portanza geometrica | 70% | velocità max | 4 | 64.6 | 9.2 | 40.7 | 7.2 | 54.6 | -75.3 | -96.5 | -68.1 | 2.51 | 0.16 |\n| portanza geometrica | 70% | velocità max | 5 | 41.6 | 5.3 | 26.7 | 11.1 | 42.1 | -51.4 | -68.4 | -52.4 | 2.51 | 0.34 |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-12T05:38:01"
+}

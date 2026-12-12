@@ -1,0 +1,331 @@
+"""Archive and page for the ParagliderSim flight-test reports.
+
+Commands (stdlib only):
+    python tools/flighttest_portal.py import <spec.json>      add the runs described by an import spec to archivio/
+    python tools/flighttest_portal.py build                    apply retention, rewrite archivio/indice.json
+    python tools/flighttest_portal.py tappa <manovra> <versione> "<nome>"   name a version (kept forever)
+    python tools/flighttest_portal.py serve [--port 8780]      serve the page on 127.0.0.1
+
+An import spec (see import/*.json) says where the raw CSV + mesh files are, which engine version produced them and,
+for every manoeuvre of the catalogue, a regular expression that picks its files and extracts the pass parameters from
+the file name. Later the ParagliderSim test harness will write the same information as a manifest next to the CSVs.
+
+What goes into the archive for one pass:
+- <pass>.json.gz: the time series at 25 Hz (columns as lists, phases as runs);
+- <pass>.mesh.gz: the cloth mesh, format FTM2 (see write_mesh), coordinates quantized to 5 mm, frames delta-coded;
+- its metrics (MISURE) in the version's manifest.json, which is kept forever even when the data files are pruned.
+"""
+import argparse
+import csv
+import datetime
+import glob
+import gzip
+
+import json
+import math
+import os
+import re
+import shutil
+import struct
+
+import sys
+from array import array
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ARCH = os.path.join(ROOT, "archivio")
+HZ = 25.0
+MESH_Q_MM = 5
+KEEP_LAST = 3
+
+COLS = ["cmdBrakeL", "cmdBrakeR", "cmdWs", "cmdSb", "rollDeg", "pitchDeg", "headingDeg", "rollRate", "pitchRate", "yawRate",
+        "tasKmh", "vz", "loadG", "stallL", "stallR", "collapseMax", "clothCollapseL", "clothCollapseR",
+        "brakeL", "brakeR", "handL", "handR", "brakeEngL", "brakeEngR", "instrColL", "instrColR"] + ["span%d" % i for i in range(10)]
+
+# Metric key -> (Italian label, unit). Computed after the trim phase.
+MISURE = {
+    "pitchSwing": ("Escursione beccheggio (da dietro a davanti)", "°"),
+    "pitchMax": ("Vela più arretrata", "°"),
+    "pitchMin": ("Vela più avanzata", "°"),
+    "gammaMax": ("Direzione di volo max (sale)", "°"),
+    "gammaMin": ("Direzione di volo min (picchiata)", "°"),
+    "altGain": ("Quota guadagnata max", "m"),
+    "tasMin": ("TAS min", "km/h"),
+    "tasMax": ("TAS max", "km/h"),
+    "vzMin": ("Vz min (caduta)", "m/s"),
+    "gMin": ("G min", "G"),
+    "gMax": ("G max", "G"),
+    "stallMax": ("Stallo max", ""),
+    "rollMax": ("Rollio max (assoluto)", "°"),
+    "headingAbs": ("Rotta girata (assoluta)", "°"),
+    "collapseMax": ("Chiusura max", ""),
+}
+
+
+def num(v):
+    try:
+        x = float(v)
+    except (TypeError, ValueError):
+        return None
+    return None if math.isnan(x) or math.isinf(x) else x
+
+
+def read_csv(path):
+    with open(path, encoding="utf-8") as f:
+        first = f.readline()
+        desc = first[2:].strip() if first.startswith("#") else ""
+        if not first.startswith("#"):
+            f.seek(0)
+        rows = list(csv.DictReader(f))
+    return desc, rows
+
+
+def series(rows):
+    """Decimate to HZ, return (data dict, metrics dict)."""
+    step = 1.0 / HZ
+    out = {"t": [], "gammaDeg": []}
+    for c in COLS:
+        out[c] = []
+    phases = []
+    last = -1e9
+    for r in rows:
+        t = num(r.get("t"))
+        if t is None or t - last < step - 1e-6:
+            continue
+        last = t
+        out["t"].append(round(t, 3))
+        ph = r.get("phase", "")
+        if not phases or phases[-1][0] != ph:
+            phases.append([ph, len(out["t"]) - 1])
+        for c in COLS:
+            v = num(r.get(c)) if r.get(c, "") != "" else None
+            out[c].append(None if v is None else round(v, 3))
+        vz, tas = num(r.get("vz")), num(r.get("tasKmh"))
+        out["gammaDeg"].append(round(math.degrees(math.asin(max(-1.0, min(1.0, vz / (tas / 3.6))))), 2)
+                               if vz is not None and tas is not None and tas > 3.6 else None)
+    for c in list(out):
+        if c != "t" and all(v is None for v in out[c]):
+            del out[c]
+    t0 = out["t"][0]
+    for ph, i in phases:
+        if ph != "trim":
+            t0 = out["t"][i]
+            break
+    out["phases"] = phases
+    out["t0"] = t0
+    return out, metrics(rows, t0)
+
+
+def metrics(rows, t0):
+    m = {}
+    acc = {k: [] for k in ("pitchDeg", "tasKmh", "vz", "loadG", "rollDeg", "collapseMax", "stall", "gamma")}
+    alt, alt_max, last_t = 0.0, 0.0, None
+    head, head_prev = 0.0, None
+    head_abs = 0.0
+    for r in rows:
+        t = num(r.get("t"))
+        if t is None or t < t0:
+            continue
+        for k in ("pitchDeg", "tasKmh", "vz", "loadG", "rollDeg", "collapseMax"):
+            v = num(r.get(k))
+            if v is not None:
+                acc[k].append(v)
+        s = [num(r.get(k)) for k in ("stallL", "stallR")]
+        s = [x for x in s if x is not None]
+        if s:
+            acc["stall"].append(max(s))
+        vz, tas = num(r.get("vz")), num(r.get("tasKmh"))
+        if vz is not None and tas is not None and tas > 3.6:
+            acc["gamma"].append(math.degrees(math.asin(max(-1.0, min(1.0, vz / (tas / 3.6))))))
+        if vz is not None and last_t is not None:
+            alt += vz * (t - last_t)
+            alt_max = max(alt_max, alt)
+        last_t = t
+        h = num(r.get("headingDeg"))
+        if h is not None:
+            if head_prev is not None:
+                head += ((h - head_prev + 540) % 360) - 180
+                head_abs = max(head_abs, abs(head))
+            head_prev = h
+    if acc["pitchDeg"]:
+        m["pitchMax"], m["pitchMin"] = max(acc["pitchDeg"]), min(acc["pitchDeg"])
+        m["pitchSwing"] = m["pitchMax"] - m["pitchMin"]
+    if acc["gamma"]:
+        m["gammaMax"], m["gammaMin"] = max(acc["gamma"]), min(acc["gamma"])
+    m["altGain"] = alt_max
+    if acc["tasKmh"]:
+        m["tasMin"], m["tasMax"] = min(acc["tasKmh"]), max(acc["tasKmh"])
+    if acc["vz"]:
+        m["vzMin"] = min(acc["vz"])
+    if acc["loadG"]:
+        m["gMin"], m["gMax"] = min(acc["loadG"]), max(acc["loadG"])
+    if acc["stall"]:
+        m["stallMax"] = max(acc["stall"])
+    if acc["rollDeg"]:
+        m["rollMax"] = max(abs(v) for v in acc["rollDeg"])
+    if head_prev is not None:
+        m["headingAbs"] = head_abs
+    if acc["collapseMax"]:
+        m["collapseMax"] = max(acc["collapseMax"])
+    return {k: round(v, 3) for k, v in m.items()}
+
+
+def write_mesh(src, dst):
+    """FTM1 (int16 mm, absolute) -> FTM2: 'FTM2', n, ni, nf, q_mm (int32); tri int32[ni]; times float32[nf];
+    then nf frames of int16[n*3]: the first in units of q_mm, the next ones as the difference from the previous frame."""
+    b = open(src, "rb").read()
+    if b[:4] != b"FTM1":
+        raise ValueError("not FTM1: " + src)
+    n, ni, nf = struct.unpack("<iii", b[4:16])
+    o = 16 + ni * 4
+    tri = b[16:o]
+    times, out, prev = array("f"), bytearray(), None
+    for _ in range(nf):
+        times.append(struct.unpack("<f", b[o:o + 4])[0])
+        o += 4
+        cur = array("h", b[o:o + n * 6])
+        o += n * 6
+        q = array("h", (int(round(v / MESH_Q_MM)) for v in cur))
+        d = q if prev is None else array("h", (a - p for a, p in zip(q, prev)))
+        prev = q
+        out += d.tobytes()
+    with gzip.open(dst, "wb", 9) as f:
+        f.write(b"FTM2" + struct.pack("<iiii", n, ni, nf, MESH_Q_MM) + tri + times.tobytes() + bytes(out))
+
+
+def write_json_gz(obj, path):
+    with gzip.open(path, "wb", 9) as f:
+        f.write(json.dumps(obj, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
+
+
+def load_catalog():
+    with open(os.path.join(ROOT, "catalogo.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def cmd_import(spec_path):
+    with open(spec_path, encoding="utf-8") as f:
+        spec = json.load(f)
+    cat = {m["id"]: m for m in load_catalog()["manovre"]}
+    src = spec["sorgente"]
+    ver = spec["versione"]
+    vid = ver["data"] + "_" + ver["commit"] + (("_" + ver["suffisso"]) if ver.get("suffisso") else "")
+    for man in spec["manovre"]:
+        if man["id"] not in cat:
+            sys.exit("manovra non nel catalogo: " + man["id"])
+        rx = re.compile(man["file"])
+        vdir = os.path.join(ARCH, man["id"], vid)
+        if os.path.isdir(vdir):
+            shutil.rmtree(vdir)
+        os.makedirs(os.path.join(vdir, "passate"))
+        passes, config = [], ""
+        for path in sorted(glob.glob(os.path.join(src, "*.csv"))):
+            stem = os.path.splitext(os.path.basename(path))[0]
+            mm = rx.match(stem)
+            if not mm:
+                continue
+            params = {k: (v or "") for k, v in mm.groupdict().items()}
+            pid = re.sub(r"[^a-z0-9]+", "-", "_".join(f"{k}-{v}" for k, v in params.items() if v).lower()).strip("-") or "base"
+            desc, rows = read_csv(path)
+            if not rows:
+                continue
+            config = config or desc
+            data, mets = series(rows)
+            write_json_gz(data, os.path.join(vdir, "passate", pid + ".json.gz"))
+            p = {"id": pid, "file": stem, "param": params, "misure": mets, "config": desc,
+                 "durata": round(data["t"][-1] - data["t0"], 2), "dati": "passate/" + pid + ".json.gz"}
+            mesh = os.path.splitext(path)[0] + ".mesh"
+            if os.path.exists(mesh):
+                write_mesh(mesh, os.path.join(vdir, "passate", pid + ".mesh.gz"))
+                p["mesh"] = "passate/" + pid + ".mesh.gz"
+            passes.append(p)
+        reports = {}
+        for name in man.get("rapporti", []):
+            with open(os.path.join(src, name), encoding="utf-8") as f:
+                reports[os.path.splitext(name)[0]] = f.read()
+        manifest = {"manovra": man["id"], "id": vid, "versione": ver, "config": config,
+                    "parametri": man["parametri"], "passate": passes, "rapporti": reports, "dati": True,
+                    "importato": datetime.datetime.now().isoformat(timespec="seconds")}
+        with open(os.path.join(vdir, "manifest.json"), "w", encoding="utf-8") as f:
+            json.dump(manifest, f, ensure_ascii=False, indent=1)
+        size = sum(os.path.getsize(p) for p in glob.glob(os.path.join(vdir, "**", "*"), recursive=True) if os.path.isfile(p))
+        print("%s/%s: %d passate, %.1f MB" % (man["id"], vid, len(passes), size / 1e6))
+    cmd_build()
+
+
+def manifests():
+    for path in sorted(glob.glob(os.path.join(ARCH, "*", "*", "manifest.json"))):
+        with open(path, encoding="utf-8") as f:
+            yield path, json.load(f)
+
+
+def cmd_build():
+    by_man = {}
+    for path, m in manifests():
+        by_man.setdefault(m["manovra"], []).append((path, m))
+    # Retention: data files only for the last KEEP_LAST versions, named milestones and the first Hybrid version.
+    for man, items in by_man.items():
+        items.sort(key=lambda pm: (pm[1]["versione"]["data"], pm[1]["id"]))
+        hybrid = [pm for pm in items if "engine=Hybrid" in (pm[1].get("config") or "")]
+        keep = {pm[0] for pm in items[-KEEP_LAST:]} | {pm[0] for pm in items if pm[1]["versione"].get("tappa")}
+        if hybrid:
+            keep.add(hybrid[0][0])
+        for path, m in items:
+            if path in keep or not m.get("dati"):
+                continue
+            shutil.rmtree(os.path.join(os.path.dirname(path), "passate"), ignore_errors=True)
+            m["dati"] = False
+            for p in m["passate"]:
+                p.pop("dati", None)
+                p.pop("mesh", None)
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(m, f, ensure_ascii=False, indent=1)
+            print("dati tolti (restano le misure): %s/%s" % (man, m["id"]))
+    index = {"catalogo": load_catalog(), "misure": {k: {"label": l, "unit": u} for k, (l, u) in MISURE.items()},
+             "esecuzioni": [], "generato": datetime.datetime.now().isoformat(timespec="seconds")}
+    for path, m in manifests():
+        rel = os.path.relpath(os.path.dirname(path), ROOT).replace(os.sep, "/")
+        m["cartella"] = rel
+        index["esecuzioni"].append(m)
+    with open(os.path.join(ARCH, "indice.json"), "w", encoding="utf-8") as f:
+        json.dump(index, f, ensure_ascii=False, separators=(",", ":"))
+    print("indice: %d esecuzioni" % len(index["esecuzioni"]))
+
+
+def cmd_tappa(man, vid, name):
+    path = os.path.join(ARCH, man, vid, "manifest.json")
+    with open(path, encoding="utf-8") as f:
+        m = json.load(f)
+    m["versione"]["tappa"] = name
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(m, f, ensure_ascii=False, indent=1)
+    cmd_build()
+
+
+def cmd_serve(port):
+    import functools
+    import http.server
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
+    print("Pagina su http://127.0.0.1:%d/ (Ctrl+C per fermare)" % port)
+    http.server.ThreadingHTTPServer(("127.0.0.1", port), handler).serve_forever()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("import"); s.add_argument("spec")
+    sub.add_parser("build")
+    s = sub.add_parser("tappa"); s.add_argument("manovra"); s.add_argument("versione"); s.add_argument("nome")
+    s = sub.add_parser("serve"); s.add_argument("--port", type=int, default=8780)
+    a = ap.parse_args()
+    if a.cmd == "import":
+        cmd_import(a.spec)
+    elif a.cmd == "build":
+        cmd_build()
+    elif a.cmd == "tappa":
+        cmd_tappa(a.manovra, a.versione, a.nome)
+    else:
+        cmd_serve(a.port)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

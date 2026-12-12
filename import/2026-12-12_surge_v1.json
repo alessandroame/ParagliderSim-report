@@ -1,0 +1,32 @@
+{
+  "sorgente": "C:/github/ParagliderSim-surge/out/flighttest/surge_v1",
+  "versione": {
+    "commit": "7e85d1f",
+    "data": "2026-12-12",
+    "branch": "claude/surge-dynamics",
+    "worktree": "ParagliderSim-surge",
+    "modifiche": true,
+    "nota": "Lavori in corso sul surge: legge di base contro portanza sull'incidenza geometrica (GeometricIncidenceLift, di base spenta)."
+  },
+  "manovre": [
+    {
+      "id": "pendolo-beccheggio",
+      "file": "^pendolo-beccheggio_freni-(?P<freni>\\d+)(?:_(?P<legge>portanza-geometrica))?$",
+      "parametri": [
+        {"key": "freni", "label": "Freni", "unit": "%"},
+        {"key": "legge", "label": "Legge di portanza", "valori": {"": "attuale", "portanza-geometrica": "portanza geometrica"}}
+      ],
+      "rapporti": ["pendolo-beccheggio_freni-finche-sale.md", "pendolo-beccheggio_regime-prima-dopo.md"]
+    },
+    {
+      "id": "pendolo-beccheggio-risonanza",
+      "file": "^pendolo-beccheggio_ripetuto-(?P<quando>vela-davanti|velocita-max)-freni-(?P<freni>\\d+)(?:_(?P<legge>portanza-geometrica))?$",
+      "parametri": [
+        {"key": "freni", "label": "Freni", "unit": "%"},
+        {"key": "quando", "label": "Quando frena", "valori": {"vela-davanti": "vela davanti", "velocita-max": "velocità max"}},
+        {"key": "legge", "label": "Legge di portanza", "valori": {"": "attuale", "portanza-geometrica": "portanza geometrica"}}
+      ],
+      "rapporti": ["pendolo-beccheggio_ripetuto.md"]
+    }
+  ]
+}
