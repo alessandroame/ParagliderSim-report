@@ -52,10 +52,10 @@
      "variabile": "freno % prima del rilascio", "misure": ["rollMax", "headingAbs", "tasMax"]},
 
     {"id": "chiusura-asimmetrica-non-trattenuta", "gruppo": "Chiusure", "titolo": "Chiusura asimmetrica non trattenuta", "en": "4.4.14",
-     "descrizione": "Chiusura su un lato tirando le A esterne, poi mani ferme: rotta persa, picchiata, rollio massimo, riapertura spontanea.",
+     "descrizione": "Chiusura su un lato tirando le A esterne e rilasciandole subito, poi mani alzate: rotta persa, picchiata, rollio massimo, riapertura spontanea.",
      "variabile": "% di ala chiusa", "misure": ["headingAbs", "rollMax", "pitchMin", "collapseMax", "vzMin"]},
     {"id": "chiusura-asimmetrica-trattenuta", "gruppo": "Chiusure", "titolo": "Chiusura asimmetrica trattenuta", "en": "4.4.15",
-     "descrizione": "Come la non trattenuta, ma il pilota tiene la rotta con peso e freno dal lato aperto.",
+     "descrizione": "Chiusura su un lato tenuta chiusa almeno 5 s (il pilota tiene le A esterne), a mani alzate oppure tenendo la rotta con peso e freno dal lato aperto; poi rilascio e uscita: rotta, rollio, carico, riapertura.",
      "variabile": "% di ala chiusa", "misure": ["headingAbs", "rollMax", "collapseMax"]},
     {"id": "chiusura-frontale", "gruppo": "Chiusure", "titolo": "Chiusura frontale", "en": "4.4.10",
      "descrizione": "Chiusura simmetrica tirando le A: picchiata e riapertura.",
