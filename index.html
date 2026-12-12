@@ -107,7 +107,7 @@
 </aside>
 <div id="main">
   <section id="top">
-    <div id="title"><button id="menu">☰ manovre</button><h2 id="mtitle">Scegli una manovra</h2><span class="mut" id="msub"></span></div>
+    <div id="title"><button id="menu">☰ manovre</button><h2 id="mtitle">Scegli una manovra</h2><span class="mut" id="msub"></span><button id="share" title="Copia un link che apre la pagina esattamente come la vedi ora: manovra, versioni, passate, confronto, istante fissato e viste">🔗 copia link</button></div>
     <div id="cmpmode" style="margin-top:6px"></div>
     <div id="slots"></div>
     <div id="stick">
@@ -264,12 +264,16 @@ function writeHash() {
   const h = new URLSearchParams();
   if (S.man) h.set('m', S.man); if (S.vA) h.set('a', S.vA); if (S.pA) h.set('p', S.pA);
   if (S.cmp !== 'off') { h.set('c', S.cmp); if (S.vB) h.set('b', S.vB); if (S.pB) h.set('q', S.pB); }
+  if (S.pinned) h.set('t', S.t.toFixed(2));
+  h.set('v', Object.keys(S.views).filter(v => S.views[v]).join(','));
   history.replaceState(null, '', '#' + h.toString());
 }
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
   if (!h.get('m') || !CAT[h.get('m')]) return false;
   S.man = h.get('m'); S.vA = h.get('a'); S.pA = h.get('p'); S.cmp = h.get('c') || 'off'; S.vB = h.get('b'); S.pB = h.get('q');
+  if (h.get('t') != null && isFinite(+h.get('t'))) { S.t = +h.get('t'); S.pinned = true; }
+  if (h.get('v') != null) { const vs = h.get('v').split(','); for (const k of Object.keys(S.views)) S.views[k] = vs.includes(k); }
   if (!execOf(S.vA)) { selectMan(S.man); return true; }
   return true;
 }
@@ -419,10 +423,12 @@ function timeRange() {
   if (!isFinite(lo)) return [0, 1];
   return [Math.max(lo, -2), hi];
 }
+function hasData() { return slots().some(s => s.p && RUN[s.ex.cartella + '/' + s.p.id] && RUN[s.ex.cartella + '/' + s.p.id].data); }
 function setT(t, pin) {
-  const [lo, hi] = timeRange(); S.t = Math.max(lo, Math.min(hi, t)); if (pin != null) S.pinned = pin;
+  const [lo, hi] = timeRange(), loaded = hasData(); S.t = loaded ? Math.max(lo, Math.min(hi, t)) : t; if (pin != null) S.pinned = pin;
   $('slider').value = Math.round((S.t - lo) / (hi - lo || 1) * 1000);
   $('tlab').textContent = 't = ' + fmt(S.t, 2) + ' s' + (S.pinned ? ' (fissato)' : '');
+  if (S.man && !S.playing) writeHash();
   drawViews(); drawPlots(); renderReadout();
 }
 function renderReadout() {
@@ -685,13 +691,24 @@ async function main() {
   for (const e of IDX.esecuzioni) EXEC[e.manovra + '/' + e.id] = e;
   $('gen').textContent = 'Archivio aggiornato il ' + new Date(IDX.generato).toLocaleString('it-IT') + ' · ' + IDX.esecuzioni.length + ' esecuzioni';
   for (const b of $('grouping').children) b.onclick = () => { S.group = b.dataset.g; renderNav(); };
-  for (const b of $('viewsel').children) b.onclick = () => { S.views[b.dataset.v] = !S.views[b.dataset.v]; drawViews(); };
+  for (const b of $('viewsel').children) b.onclick = () => { S.views[b.dataset.v] = !S.views[b.dataset.v]; drawViews(); writeHash(); };
+  $('share').onclick = async () => {
+    if (S.playing) togglePlay();
+    writeHash();
+    const url = location.href, b = $('share');
+    try { await navigator.clipboard.writeText(url); b.textContent = '✓ link copiato'; }
+    catch (e) { prompt('Copia questo link:', url); }
+    setTimeout(() => { b.textContent = '🔗 copia link'; }, 2000);
+  };
   $('filter').oninput = renderNav;
   $('menu').onclick = () => document.body.classList.toggle('nav');
   $('play').onclick = togglePlay;
   $('slider').oninput = e => { const [lo, hi] = timeRange(); setT(lo + e.target.value / 1000 * (hi - lo), true); };
   window.onresize = () => { drawViews(); drawPlots(); };
-  if (!readHash()) { const first = IDX.catalogo.manovre.find(m => versionsOf(m.id).length); if (first) { selectMan(first.id); return; } }
+  window.addEventListener('hashchange', () => { if (S.playing) togglePlay(); if (readHash()) renderAll(); });
+  const fromLink = readHash();
+  if (fromLink) { renderAll(); return; }
+  if (!fromLink) { const first = IDX.catalogo.manovre.find(m => versionsOf(m.id).length); if (first) { selectMan(first.id); return; } }
   renderAll();
 }
 main();
