@@ -1,6 +1,8 @@
 """Archive and page for the ParagliderSim flight-test reports.
 
 Commands (stdlib only):
+    python tools/flighttest_portal.py publish <ParagliderSim/out/flighttest/label>   import the lots described by the
+                                                               <lot>.manifest.json files the tests wrote (the usual way)
     python tools/flighttest_portal.py import <spec.json>      add the runs described by an import spec to archivio/
     python tools/flighttest_portal.py build                    apply retention, rewrite archivio/indice.json
     python tools/flighttest_portal.py tappa <manovra> <versione> "<nome>"   name a version (kept forever)
@@ -204,26 +206,41 @@ def load_catalog():
 
 def cmd_import(spec_path):
     with open(spec_path, encoding="utf-8") as f:
-        spec = json.load(f)
+        import_spec(json.load(f))
+
+
+def import_spec(spec):
+    """spec: {sorgente, versione, manovre: [{id, parametri, rapporti, and either file (regex with named groups
+    on the CSV name) or passate ([{file: CSV name without extension, param: {...}}]), optional lotto}]}."""
     cat = {m["id"]: m for m in load_catalog()["manovre"]}
     src = spec["sorgente"]
-    ver = spec["versione"]
-    vid = ver["data"] + "_" + ver["commit"] + (("_" + ver["suffisso"]) if ver.get("suffisso") else "")
     for man in spec["manovre"]:
+        ver = dict(man.get("versione") or spec["versione"])
         if man["id"] not in cat:
             sys.exit("manovra non nel catalogo: " + man["id"])
-        rx = re.compile(man["file"])
+        lot = man.get("lotto")
+        if lot and lot != man["id"]:
+            ver["lotto"] = lot
+        vid = ver["data"] + "_" + ver["commit"] + (("_" + ver["suffisso"]) if ver.get("suffisso") else "") + (("_" + lot) if lot and lot != man["id"] else "")
         vdir = os.path.join(ARCH, man["id"], vid)
         if os.path.isdir(vdir):
             shutil.rmtree(vdir)
         os.makedirs(os.path.join(vdir, "passate"))
+        if "passate" in man:
+            todo = [(os.path.join(src, p["file"] + ".csv"), p["param"]) for p in man["passate"]]
+        else:
+            rx = re.compile(man["file"])
+            todo = []
+            for path in sorted(glob.glob(os.path.join(src, "*.csv"))):
+                mm = rx.match(os.path.splitext(os.path.basename(path))[0])
+                if mm:
+                    todo.append((path, {k: (v or "") for k, v in mm.groupdict().items()}))
         passes, config = [], ""
-        for path in sorted(glob.glob(os.path.join(src, "*.csv"))):
-            stem = os.path.splitext(os.path.basename(path))[0]
-            mm = rx.match(stem)
-            if not mm:
+        for path, params in todo:
+            if not os.path.exists(path):
+                print("manca " + path)
                 continue
-            params = {k: (v or "") for k, v in mm.groupdict().items()}
+            stem = os.path.splitext(os.path.basename(path))[0]
             pid = re.sub(r"[^a-z0-9]+", "-", "_".join(f"{k}-{v}" for k, v in params.items() if v).lower()).strip("-") or "base"
             desc, rows = read_csv(path)
             if not rows:
@@ -250,6 +267,35 @@ def cmd_import(spec_path):
         size = sum(os.path.getsize(p) for p in glob.glob(os.path.join(vdir, "**", "*"), recursive=True) if os.path.isfile(p))
         print("%s/%s: %d passate, %.1f MB" % (man["id"], vid, len(passes), size / 1e6))
     cmd_build()
+
+
+def find_sim_repo(start):
+    d = os.path.abspath(start)
+    while d and os.path.dirname(d) != d:
+        if os.path.exists(os.path.join(d, "data", "flighttest", "catalogo-manovre.json")):
+            return d
+        d = os.path.dirname(d)
+    return None
+
+
+def cmd_publish(folder):
+    """Reads the <lot>.manifest.json files written by the ParagliderSim tests in an out/flighttest/<label> folder,
+    refreshes the catalogue copy from that ParagliderSim checkout, and imports every lot."""
+    folder = os.path.abspath(folder)
+    found = sorted(glob.glob(os.path.join(folder, "*.manifest.json")))
+    if not found:
+        sys.exit("nessun *.manifest.json in " + folder)
+    sim = find_sim_repo(folder)
+    if sim:
+        shutil.copyfile(os.path.join(sim, "data", "flighttest", "catalogo-manovre.json"), os.path.join(ROOT, "catalogo.json"))
+        print("catalogo aggiornato da " + sim)
+    for path in found:
+        with open(path, encoding="utf-8") as f:
+            m = json.load(f)
+        print("== " + os.path.basename(path))
+        import_spec({"sorgente": folder, "versione": m["versione"],
+                     "manovre": [{"id": m["manovra"], "lotto": m.get("lotto"), "parametri": m["parametri"],
+                                  "passate": m["passate"], "rapporti": m.get("rapporti", [])}]})
 
 
 def manifests():
@@ -313,12 +359,15 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("import"); s.add_argument("spec")
+    s = sub.add_parser("publish"); s.add_argument("cartella")
     sub.add_parser("build")
     s = sub.add_parser("tappa"); s.add_argument("manovra"); s.add_argument("versione"); s.add_argument("nome")
     s = sub.add_parser("serve"); s.add_argument("--port", type=int, default=8780)
     a = ap.parse_args()
     if a.cmd == "import":
         cmd_import(a.spec)
+    elif a.cmd == "publish":
+        cmd_publish(a.cartella)
     elif a.cmd == "build":
         cmd_build()
     elif a.cmd == "tappa":

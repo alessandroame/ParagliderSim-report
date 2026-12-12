@@ -1,5 +1,5 @@
 {
-  "_nota": "Catalogo standard delle manovre. Gli id non cambiano mai: i test di ParagliderSim li usano per nominare le prove. Le misure sono calcolate da tools/flighttest_portal.py (vedi MISURE lì); 'rif' è il riferimento atteso [min, max], quando c'è.",
+  "_nota": "Catalogo standard delle manovre (fonte unica: ParagliderSim/data/flighttest/catalogo-manovre.json; ParagliderSim-report ne tiene una copia). Gli id non cambiano mai: i test li usano nel manifest (FlightTestManifest). Le misure sono calcolate da ParagliderSim-report/tools/flighttest_portal.py; rif è il riferimento atteso [min, max], quando c'è.",
   "gruppi": ["Volo base", "Beccheggio", "Rollio", "Virate", "Chiusure", "Stalli e vite", "Discesa rapida"],
   "manovre": [
     {"id": "polare-speedbar", "gruppo": "Volo base", "titolo": "Polare e speedbar", "en": "4.4.3",

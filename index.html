@@ -169,10 +169,16 @@ async function gunzip(url) {
 }
 function execOf(id) { return id ? EXEC[S.man + '/' + id] : null; }
 function passOf(ex, pid) { return ex ? ex.passate.find(p => p.id === pid) : null; }
+// The same pass in another version: same parameter values (the internal id may differ between imports).
+function samePass(ex, ref) {
+  if (!ex || !ref) return null;
+  const keys = new Set([...Object.keys(ref.param), ...ex.parametri.map(q => q.key)]);
+  return ex.passate.find(p => [...keys].every(k => (p.param[k] ?? '') === (ref.param[k] ?? ''))) || null;
+}
 function versionsOf(man) { return IDX.esecuzioni.filter(e => e.manovra === man).sort((a, b) => (b.versione.data + b.id).localeCompare(a.versione.data + a.id)); }
 function verLabel(ex) {
   const v = ex.versione;
-  return dateIt(v.data) + ' · ' + v.commit + (v.suffisso ? ' ' + v.suffisso : '') + (v.tappa ? ' · «' + v.tappa + '»' : '') +
+  return dateIt(v.data) + ' · ' + v.commit + (v.suffisso ? ' ' + v.suffisso : '') + (v.lotto ? ' · lotto ' + v.lotto : '') + (v.tappa ? ' · «' + v.tappa + '»' : '') +
     (v.modifiche ? ' · con modifiche non registrate' : '') + (ex.dati ? '' : ' · solo misure');
 }
 function paramText(ex, p) {
@@ -241,7 +247,7 @@ function slots() {
   if (exA && pA) out.push({ k: 'A', ex: exA, p: pA });
   if (S.cmp !== 'off') {
     const exB = S.cmp === 'versione' ? execOf(S.vB) : exA;
-    const pB = S.cmp === 'versione' ? passOf(exB, S.pA) : passOf(exB, S.pB);
+    const pB = S.cmp === 'versione' ? samePass(exB, pA) : passOf(exB, S.pB);
     out.push({ k: 'B', ex: exB, p: pB, missing: !pB });
   }
   return out;
@@ -275,6 +281,7 @@ function readHash() {
   if (h.get('t') != null && isFinite(+h.get('t'))) { S.t = +h.get('t'); S.pinned = true; }
   if (h.get('v') != null) { const vs = h.get('v').split(','); for (const k of Object.keys(S.views)) S.views[k] = vs.includes(k); }
   if (!execOf(S.vA)) { selectMan(S.man); return true; }
+  if (!passOf(execOf(S.vA), S.pA)) S.pA = defaultPass(execOf(S.vA));
   return true;
 }
 
@@ -331,7 +338,7 @@ function renderTop() {
   if (S.cmp === 'passata') cm.append(el('span', { class: 'mut small' }, '  stessa versione del motore, cambia la passata: scegli A e B nella griglia delle passate.'));
   if (S.cmp === 'versione') cm.append(el('span', { class: 'mut small' }, '  stessa passata, cambia la versione del motore: B segue sempre la passata di A.'));
   for (const s of slots()) {
-    const sel = el('select', { onchange: ev => { if (s.k === 'A') { S.vA = ev.target.value; const ex = execOf(S.vA); if (!passOf(ex, S.pA)) S.pA = defaultPass(ex); } else S.vB = ev.target.value; renderAll(); } });
+    const sel = el('select', { onchange: ev => { if (s.k === 'A') { const old = passOf(execOf(S.vA), S.pA); S.vA = ev.target.value; const ex = execOf(S.vA); const same = samePass(ex, old); S.pA = same ? same.id : defaultPass(ex); } else S.vB = ev.target.value; renderAll(); } });
     for (const e of vs) { if (s.k === 'B' && e.id === S.vA) continue; const o = el('option', { value: e.id }, verLabel(e)); if (s.ex && e.id === s.ex.id) o.selected = true; sel.append(o); }
     const canPick = S.cmp === 'passata';
     const card = el('div', { class: 'slot ' + s.k + (canPick && S.pick === s.k ? ' pick' : ''), title: canPick ? 'Clic per scegliere nella griglia la passata ' + s.k : '',
@@ -382,7 +389,7 @@ function drawMesh(canvas, W, H, r, view) {
   let ex, ey, ez;
   if (view === 'back') { ex = [Math.cos(h), 0, -Math.sin(h)]; ey = [0, 1, 0]; ez = fwdH; }
   else if (view === 'side') { ex = fwdH; ey = [0, 1, 0]; ez = [-Math.cos(h), 0, Math.sin(h)]; }
-  else { const up = norm(cen); const fw = norm(fwdH.map((v, k) => v - dot(fwdH, up) * up[k])); ex = cross(fw, up); ey = fw; ez = up.map(v => -v); }
+  else { const up = norm(cen); const fw = norm(fwdH.map((v, k) => v - dot(fwdH, up) * up[k])); ex = cross(fw, up); ey = fw; ez = up; }
   const level = view !== 'up';
   const S_ = level ? H / 10.5 : W / 15, cx = W / 2, cy = level ? H * 0.86 : H / 2;
   const proj = new Float32Array(n * 3);
@@ -406,7 +413,7 @@ function drawMesh(canvas, W, H, r, view) {
     const area = (bx - ax) * (qy - ay) - (by - ay) * (qx - ax);
     const qa = P(a), nr = norm(cross(P(b).map((v, j) => v - qa[j]), P(c2).map((v, j) => v - qa[j])));
     const lit = 0.55 + 0.45 * Math.abs(dot(nr, ez));
-    g.fillStyle = (view === 'up' ? area <= 0 : area > 0) ? `rgb(${40 * lit | 0},${110 * lit | 0},${200 * lit | 0})` : `rgb(${235 * lit | 0},${140 * lit | 0},${50 * lit | 0})`;
+    g.fillStyle = area > 0 ? `rgb(${40 * lit | 0},${110 * lit | 0},${200 * lit | 0})` : `rgb(${235 * lit | 0},${140 * lit | 0},${50 * lit | 0})`;
     g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.lineTo(qx, qy); g.closePath(); g.fill();
   }
   g.fillStyle = '#333'; g.font = '10px system-ui';
@@ -556,7 +563,7 @@ function metricsTable() {
 function renderTrend(box) {
   const exA = execOf(S.vA), pA = passOf(exA, S.pA); if (!pA) return;
   const vs = versionsOf(S.man).slice().reverse();
-  const pts = vs.map(e => ({ e, p: passOf(e, S.pA) })).filter(x => x.p);
+  const pts = vs.map(e => ({ e, p: samePass(e, pA) })).filter(x => x.p);
   box.append(el('div', { class: 'mut small' }, 'Passata ' + paramText(exA, pA) + ': una misura per ogni versione del motore, dalla più vecchia alla più recente.' +
     (pts.length < 2 ? ' Per ora c\'è una sola versione: il confronto nel tempo comparirà dalla prossima pubblicazione.' : '')));
   const grid = el('div', { class: 'trend', style: 'margin-top:8px' }); box.append(grid);
