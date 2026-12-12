@@ -55,9 +55,7 @@
     "collapseMax": 1.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 26.45,
-   "dati": "passate/motore-hybrid-125hz.json.gz",
-   "mesh": "passate/motore-hybrid-125hz.mesh.gz"
+   "durata": 26.45
   },
   {
    "id": "motore-hybrid-125hz-lato-mirror",
@@ -84,9 +82,7 @@
     "collapseMax": 1.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 26.45,
-   "dati": "passate/motore-hybrid-125hz-lato-mirror.json.gz",
-   "mesh": "passate/motore-hybrid-125hz-lato-mirror.mesh.gz"
+   "durata": 26.45
   },
   {
    "id": "motore-hybrid-500hz",
@@ -113,9 +109,7 @@
     "collapseMax": 1.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=10",
-   "durata": 26.48,
-   "dati": "passate/motore-hybrid-500hz.json.gz",
-   "mesh": "passate/motore-hybrid-500hz.mesh.gz"
+   "durata": 26.48
   },
   {
    "id": "motore-hybrid-500hz-lato-mirror",
@@ -142,9 +136,7 @@
     "collapseMax": 1.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=10",
-   "durata": 26.48,
-   "dati": "passate/motore-hybrid-500hz-lato-mirror.json.gz",
-   "mesh": "passate/motore-hybrid-500hz-lato-mirror.mesh.gz"
+   "durata": 26.48
   },
   {
    "id": "motore-multistrip-500hz",
@@ -171,8 +163,7 @@
     "collapseMax": 1.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=2.0s engine=MultiStrip decimation=10",
-   "durata": 26.48,
-   "dati": "passate/motore-multistrip-500hz.json.gz"
+   "durata": 26.48
   },
   {
    "id": "motore-multistrip-500hz-lato-mirror",
@@ -199,13 +190,12 @@
     "collapseMax": 1.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=2.0s engine=MultiStrip decimation=10",
-   "durata": 26.48,
-   "dati": "passate/motore-multistrip-500hz-lato-mirror.json.gz"
+   "durata": 26.48
   }
  ],
  "rapporti": {
   "H1_asimm_75": "# H1: chiusura asimmetrica 75% su Hybrid\n\nChiusura asimmetrica destra 75 % (Instructor.RightCollapseRatio) per 1.5 s, poi 25 s a mani alzate.\n- hybrid_125Hz: wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid\n- hybrid_125Hz (sinistra): wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid\n- hybrid_500Hz: wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid\n- hybrid_500Hz (sinistra): wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid\n- multistrip_500Hz: wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=2.0s engine=MultiStrip\n- multistrip_500Hz (sinistra): wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=2.0s engine=MultiStrip\n\nApertura aperta: frazione dei 10 tratti di apertura con chiusura media delle celle < 0.15. 90% e completa (tratti): dal primo istante in cui l'apertura aperta resta ≥ 90% (o 100%) di quella in trim fino alla fine. Completa (celle): tutte le celle sotto 0.1 fino alla fine (definizione L6). Picco: istante di minima apertura aperta, dall'inizio della chiusura. Tessuto lato chiuso: ClothWorldFlightAdapter.CurrentRight/LeftCollapseRatio (media del semiala) a +2, +5, +11 s dal rilascio.\n\n## Riapertura\n\n| Variante | Aperto in trim | Chiusura max | Apertura aperta min | Picco s | 90% dal rilascio s | 90% dal picco s | Completa (tratti) s | Completa (celle < 0,10) s | Tratti centro→estremità s | Ordine | Tessuto lato chiuso a +2/+5/+11 s | Chiusura max a fine |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| hybrid_125Hz | 1.00 | 1.00 | 0.70 | 1.08 | 3.59 | 4.02 | 4.46 | 4.50 | 0.00 · 0.00 · 1.42 · 3.59 · 4.46 | centro → estremità | 0.38/0.00/0.00 | 0.00 |\n| hybrid_125Hz (sinistra) | 1.00 | 1.00 | 0.70 | 1.08 | mai | mai | mai | mai | 0.00 · 0.00 · 1.41 · mai · mai | incompleta | 0.32/0.25/0.18 | 1.00 |\n| hybrid_500Hz | 1.00 | 1.00 | 0.70 | 1.06 | mai | mai | mai | mai | 0.00 · 0.00 · 0.41 · mai · mai | incompleta | 0.26/0.24/0.25 | 1.00 |\n| hybrid_500Hz (sinistra) | 1.00 | 1.00 | 0.70 | 1.06 | 4.29 | 4.74 | 5.80 | 5.86 | 0.00 · 0.00 · 0.75 · 4.29 · 5.80 | centro → estremità | 0.25/0.12/0.00 | 0.00 |\n| multistrip_500Hz | 1.00 | 1.00 | 0.20 | 0.16 | 1.61 | 2.95 | 1.65 | 1.67 | 1.32 · 1.44 · 1.53 · 1.61 · 1.65 | centro → estremità | mai/mai/mai | 0.00 |\n| multistrip_500Hz (sinistra) | 1.00 | 1.00 | 0.20 | 0.16 | 1.61 | 2.95 | 1.65 | 1.67 | 1.33 · 1.44 · 1.53 · 1.61 · 1.65 | centro → estremità | mai/mai/mai | 0.00 |\n\n## Volo\n\n| Variante | Rotta induzione ° | Rotta fino ad assest. ° | Rotta uscita 25 s ° | |Roll| max ° | Pitch min ° | Pitch max ° | G max induzione | G max uscita | Vz min | Assest. lat. s | Mirror |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| hybrid_125Hz | 6 | 110 | 114 | 34.8 | -11.3 | 15.0 | 1.00 | 1.39 | -4.38 | 6.9 | 3.8E+001 |\n| hybrid_125Hz (sinistra) | 6 | 555 | 555 | 39.6 | -10.1 | 3.6 | 1.00 | 1.31 | -4.47 | mai | 3.8E+001 |\n| hybrid_500Hz | 6 | 590 | 590 | 40.6 | -10.6 | 3.7 | 1.00 | 1.27 | -4.46 | mai | 3.6E+001 |\n| hybrid_500Hz (sinistra) | 6 | 135 | 139 | 38.0 | -10.3 | 12.7 | 1.00 | 1.30 | -4.37 | 7.9 | 3.6E+001 |\n| multistrip_500Hz | 26 | 79 | 83 | 43.8 | -29.5 | 27.8 | 1.00 | 1.81 | -9.66 | 6.9 | 1.1E-013 |\n| multistrip_500Hz (sinistra) | 26 | 79 | 83 | 43.8 | -29.5 | 27.8 | 1.00 | 1.81 | -9.66 | 6.9 | 1.1E-013 |\n"
  },
- "dati": true,
+ "dati": false,
  "importato": "2026-12-12T05:55:47"
 }
