@@ -51,9 +51,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 15.41,
-   "dati": "passate/freni-100.json.gz",
-   "mesh": "passate/freni-100.mesh.gz"
+   "durata": 15.41
   },
   {
    "id": "freni-100-legge-portanza-geometrica",
@@ -80,9 +78,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid geometricLift=on decimation=2",
-   "durata": 15.41,
-   "dati": "passate/freni-100-legge-portanza-geometrica.json.gz",
-   "mesh": "passate/freni-100-legge-portanza-geometrica.mesh.gz"
+   "durata": 15.41
   },
   {
    "id": "freni-30",
@@ -109,9 +105,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 16.75,
-   "dati": "passate/freni-30.json.gz",
-   "mesh": "passate/freni-30.mesh.gz"
+   "durata": 16.75
   },
   {
    "id": "freni-30-legge-portanza-geometrica",
@@ -138,9 +132,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid geometricLift=on decimation=2",
-   "durata": 16.66,
-   "dati": "passate/freni-30-legge-portanza-geometrica.json.gz",
-   "mesh": "passate/freni-30-legge-portanza-geometrica.mesh.gz"
+   "durata": 16.66
   },
   {
    "id": "freni-50",
@@ -167,9 +159,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 16.46,
-   "dati": "passate/freni-50.json.gz",
-   "mesh": "passate/freni-50.mesh.gz"
+   "durata": 16.46
   },
   {
    "id": "freni-50-legge-portanza-geometrica",
@@ -196,9 +186,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid geometricLift=on decimation=2",
-   "durata": 16.8,
-   "dati": "passate/freni-50-legge-portanza-geometrica.json.gz",
-   "mesh": "passate/freni-50-legge-portanza-geometrica.mesh.gz"
+   "durata": 16.8
   },
   {
    "id": "freni-70",
@@ -225,9 +213,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 16.42,
-   "dati": "passate/freni-70.json.gz",
-   "mesh": "passate/freni-70.mesh.gz"
+   "durata": 16.42
   },
   {
    "id": "freni-70-legge-portanza-geometrica",
@@ -254,9 +240,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid geometricLift=on decimation=2",
-   "durata": 16.66,
-   "dati": "passate/freni-70-legge-portanza-geometrica.json.gz",
-   "mesh": "passate/freni-70-legge-portanza-geometrica.mesh.gz"
+   "durata": 16.66
   },
   {
    "id": "freni-80",
@@ -283,9 +267,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 16.13,
-   "dati": "passate/freni-80.json.gz",
-   "mesh": "passate/freni-80.mesh.gz"
+   "durata": 16.13
   },
   {
    "id": "freni-80-legge-portanza-geometrica",
@@ -312,9 +294,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid geometricLift=on decimation=2",
-   "durata": 16.51,
-   "dati": "passate/freni-80-legge-portanza-geometrica.json.gz",
-   "mesh": "passate/freni-80-legge-portanza-geometrica.mesh.gz"
+   "durata": 16.51
   },
   {
    "id": "freni-90",
@@ -341,9 +321,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 15.6,
-   "dati": "passate/freni-90.json.gz",
-   "mesh": "passate/freni-90.mesh.gz"
+   "durata": 15.6
   },
   {
    "id": "freni-90-legge-portanza-geometrica",
@@ -370,15 +348,13 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid geometricLift=on decimation=2",
-   "durata": 15.6,
-   "dati": "passate/freni-90-legge-portanza-geometrica.json.gz",
-   "mesh": "passate/freni-90-legge-portanza-geometrica.mesh.gz"
+   "durata": 15.6
   }
  ],
  "rapporti": {
   "pendolo-beccheggio_freni-finche-sale": "# Pendolo di beccheggio: freni tenuti finché sale, poi rilascio brusco (Hybrid 125 Hz)\n\nConfigurazione: wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid geometricLift=on\n\nManovra: i freni si applicano progressivamente in 1 s fino alla quantità scelta e si tengono finché il parapendio sale; appena smette di salire (Vz torna a zero) si rilasciano in 0.1 s. Se con quella quantità di freno il parapendio non arriva a salire, il rilascio avviene quando la Vz smette di crescere (colonna \"Sale?\" = no).\nDirezione di volo: angolo della traiettoria sopra l'orizzonte (positivo sale, negativo scende); a mani alzate è circa −6,5°. Beccheggio positivo = vela dietro al pilota.\nMotore \"attuale\": legge di base. \"portanza geometrica\": portanza sull'incidenza geometrica (GeometricIncidenceLift, di base spenta; file con suffisso _portanza-geometrica).\nRiferimento video (Mescal 7, EN-A): circa 90–100° dal punto più arretrato al più avanzato in circa 2 s.\n\n| Motore | Freni | Sale? | Quota guadagnata m | Direzione di volo max ° | Rilascio dopo s | Vela più arretrata ° | Vela più avanzata ° | Da dietro a davanti s | Vel. beccheggio in avanti max °/s | Direzione di volo min (picchiata) ° | TAS min km/h | G min/max | Stallo max |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| attuale | 30% | no | 0.0 | -1.2 | 2.81 | 9.2 | -10.5 | 2.9 | -15.4 | -17.4 | 30.1 | 0.83 / 1.16 | 0.00 |\n| attuale | 50% | sì | 0.0 | 0.7 | 2.53 | 13.6 | -14.8 | 2.7 | -22.8 | -22.0 | 26.8 | 0.78 / 1.23 | 0.00 |\n| attuale | 70% | sì | 0.1 | 1.4 | 2.50 | 17.1 | -18.5 | 2.7 | -29.7 | -26.2 | 24.0 | 0.75 / 1.30 | 0.02 |\n| attuale | 80% | no | 0.0 | -0.4 | 2.18 | 19.7 | -18.7 | 2.5 | -31.2 | -26.2 | 23.9 | 0.75 / 1.30 | 0.21 |\n| attuale | 90% | no | 0.0 | -2.3 | 1.67 | 22.5 | -17.2 | 2.5 | -33.0 | -24.2 | 25.2 | 0.76 / 1.27 | 0.59 |\n| attuale | 100% | no | 0.0 | -3.0 | 1.48 | 23.3 | -16.6 | 2.5 | -33.3 | -23.4 | 25.7 | 0.76 / 1.26 | 0.63 |\n| portanza geometrica | 30% | sì | 0.0 | 0.6 | 2.72 | 10.9 | -12.9 | 2.7 | -17.4 | -20.1 | 27.9 | 0.81 / 1.20 | 0.00 |\n| portanza geometrica | 50% | sì | 0.4 | 3.2 | 2.86 | 15.9 | -20.4 | 2.6 | -27.5 | -27.7 | 22.8 | 0.76 / 1.32 | 0.00 |\n| portanza geometrica | 70% | sì | 0.5 | 4.4 | 2.74 | 19.6 | -25.7 | 2.5 | -34.9 | -32.7 | 19.8 | 0.72 / 1.40 | 0.02 |\n| portanza geometrica | 80% | sì | 0.4 | 3.6 | 2.60 | 21.5 | -27.3 | 2.5 | -37.3 | -34.1 | 18.9 | 0.71 / 1.43 | 0.16 |\n| portanza geometrica | 90% | no | 0.0 | -0.0 | 1.66 | 23.4 | -19.9 | 2.4 | -28.3 | -27.1 | 22.9 | 0.77 / 1.31 | 0.55 |\n| portanza geometrica | 100% | no | 0.0 | -1.2 | 1.46 | 23.6 | -18.5 | 2.5 | -28.2 | -25.6 | 23.8 | 0.78 / 1.29 | 0.59 |\n",
   "pendolo-beccheggio_regime-prima-dopo": "# Pendolo di beccheggio: volo a regime prima e dopo la nuova legge di portanza (Hybrid 125 Hz)\n\nComando applicato in 3 s e tenuto 30 s; medie degli ultimi 5 s.\n\n| Comando | TAS prima km/h | TAS dopo km/h | Vz prima m/s | Vz dopo m/s | Beccheggio prima ° | Beccheggio dopo ° | Stallo prima | Stallo dopo |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| freni 0% | 38.3 | 38.0 | -1.23 | -1.22 | 0.1 | 0.1 | 0.00 | 0.00 |\n| freni 20% | 34.3 | 33.0 | -1.30 | -1.27 | 1.4 | 1.3 | 0.00 | 0.00 |\n| freni 40% | 31.5 | 29.7 | -1.46 | -1.39 | 2.3 | 2.1 | 0.00 | 0.00 |\n| freni 50% | 30.4 | 28.4 | -1.54 | -1.44 | 2.7 | 2.5 | 0.00 | 0.00 |\n| freni 60% | 29.4 | 27.3 | -1.63 | -1.50 | 3.2 | 2.9 | 0.00 | 0.00 |\n| freni 70% | 28.6 | 26.3 | -1.72 | -1.57 | 3.5 | 3.1 | 0.01 | 0.01 |\n| freni 80% | 28.0 | 25.5 | -1.92 | -1.69 | 3.9 | 3.4 | 0.07 | 0.04 |\n| freni 90% | 27.3 | 27.3 | -7.24 | -7.24 | 1.0 | 1.0 | 1.00 | 1.00 |\n| freni 100% | 26.8 | 26.8 | -7.20 | -7.20 | 1.2 | 1.2 | 1.00 | 1.00 |\n| speedbar 50% | 42.8 | 42.4 | -1.46 | -1.43 | -0.7 | -0.7 | 0.00 | 0.00 |\n| speedbar 100% | 48.1 | 46.7 | -1.76 | -1.70 | -0.8 | -1.0 | 0.00 | 0.00 |\n"
  },
- "dati": true,
+ "dati": false,
  "importato": "2026-12-12T05:37:43"
 }
