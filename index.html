@@ -175,10 +175,12 @@ function samePass(ex, ref) {
   const keys = new Set([...Object.keys(ref.param), ...ex.parametri.map(q => q.key)]);
   return ex.passate.find(p => [...keys].every(k => (p.param[k] ?? '') === (ref.param[k] ?? ''))) || null;
 }
-function versionsOf(man) { return IDX.esecuzioni.filter(e => e.manovra === man).sort((a, b) => (b.versione.data + b.id).localeCompare(a.versione.data + a.id)); }
+// Most recent first: day, then time of day of the run.
+function whenKey(e) { return e.versione.data + ' ' + (e.versione.ora || '') + ' ' + e.id; }
+function versionsOf(man) { return IDX.esecuzioni.filter(e => e.manovra === man).sort((a, b) => whenKey(b).localeCompare(whenKey(a))); }
 function verLabel(ex) {
   const v = ex.versione;
-  return dateIt(v.data) + ' · ' + v.commit + (v.suffisso ? ' ' + v.suffisso : '') + (v.lotto ? ' · lotto ' + v.lotto : '') + (v.tappa ? ' · «' + v.tappa + '»' : '') +
+  return dateIt(v.data) + (v.ora ? ' ' + v.ora : '') + ' · ' + v.commit + (v.suffisso ? ' ' + v.suffisso : '') + (v.lotto ? ' · lotto ' + v.lotto : '') + (v.tappa ? ' · «' + v.tappa + '»' : '') +
     (v.modifiche ? ' · con modifiche non registrate' : '') + (ex.dati ? '' : ' · solo misure');
 }
 function paramText(ex, p) {
@@ -325,15 +327,16 @@ function renderNav() {
     const groups = {};
     for (const e of IDX.esecuzioni) if (match(CAT[e.manovra])) (groups[key(e)] = groups[key(e)] || []).push(e);
     const keys = Object.keys(groups).sort((a, b) => {
-      const da = groups[a][0].versione.data, db = groups[b][0].versione.data; return db.localeCompare(da) || b.localeCompare(a);
+      const last = k => groups[k].map(whenKey).sort().pop(); return last(b).localeCompare(last(a));
     });
     for (const k of keys) {
       const v = groups[k][0].versione;
-      box.append(el('div', { class: 'grp' }, S.group === 'data' ? dateIt(k) : k + ' · ' + dateIt(v.data)));
+      box.append(el('div', { class: 'grp' }, S.group === 'data' ? dateIt(k) : k + ' · ' + dateIt(v.data) + (v.ora ? ' ' + v.ora : '')));
       if (S.group === 'versione' && (v.nota || v.tappa)) box.append(el('div', { class: 'mut small' }, (v.tappa ? '«' + v.tappa + '» ' : '') + (v.nota || '')));
+      groups[k].sort((a, b) => whenKey(b).localeCompare(whenKey(a)));
       for (const e of groups[k]) {
         box.append(el('div', { class: 'item' + (S.man === e.manovra && S.vA === e.id ? ' sel' : ''), onclick: () => selectMan(e.manovra, e.id) },
-          CAT[e.manovra].titolo, el('span', { class: 'n' }, S.group === 'data' ? e.versione.commit : e.passate.length + ' passate')));
+          CAT[e.manovra].titolo, el('span', { class: 'n' }, S.group === 'data' ? (e.versione.ora ? e.versione.ora + ' · ' : '') + e.versione.commit : e.passate.length + ' passate')));
       }
     }
   }

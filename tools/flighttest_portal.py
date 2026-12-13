@@ -304,13 +304,20 @@ def manifests():
             yield path, json.load(f)
 
 
+def run_time(m):
+    """Time of day (HH:MM) of the run: written by the test since 2026-12-13; for older lots the import time,
+    when the import happened on the day of the run (the publish follows the run closely). None if unknown."""
+    v, imp = m["versione"], m.get("importato") or ""
+    return v.get("ora") or (imp[11:16] if imp[:10] == v["data"] else None)
+
+
 def cmd_build():
     by_man = {}
     for path, m in manifests():
         by_man.setdefault(m["manovra"], []).append((path, m))
     # Retention: data files only for the last KEEP_LAST versions, named milestones and the first Hybrid version.
     for man, items in by_man.items():
-        items.sort(key=lambda pm: (pm[1]["versione"]["data"], pm[1].get("importato") or "", pm[1]["id"]))
+        items.sort(key=lambda pm: (pm[1]["versione"]["data"], run_time(pm[1]) or "", pm[1].get("importato") or "", pm[1]["id"]))
         hybrid = [pm for pm in items if "engine=Hybrid" in (pm[1].get("config") or "")]
         keep = {pm[0] for pm in items[-KEEP_LAST:]} | {pm[0] for pm in items if pm[1]["versione"].get("tappa")}
         if hybrid:
@@ -331,6 +338,8 @@ def cmd_build():
     for path, m in manifests():
         rel = os.path.relpath(os.path.dirname(path), ROOT).replace(os.sep, "/")
         m["cartella"] = rel
+        if run_time(m):
+            m["versione"]["ora"] = run_time(m)
         index["esecuzioni"].append(m)
     with open(os.path.join(ARCH, "indice.json"), "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False, separators=(",", ":"))
