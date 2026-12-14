@@ -9,7 +9,8 @@
   "modifiche": false,
   "label": "notte-senza-chiglia",
   "nota": "Fase 1 del progetto \"vela e pilota legati solo dai cordini\": il motore Hybrid contro la sola vela di stoffa che porta il pilota, non ancora tarata.",
-  "lotto": "C0a"
+  "lotto": "C0a",
+  "descrizione": "Pubblicata prima del 15-12-2026, quando la descrizione non era ancora richiesta (ramo claude/vela-senza-molla, etichetta «notte-senza-chiglia»). Che cosa si provava è scritto nella nota del lotto qui sotto."
  },
  "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s engine=Hybrid collapseGesture=on decimation=2",
  "parametri": [

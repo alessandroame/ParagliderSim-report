@@ -7,7 +7,8 @@
   "branch": "claude/orecchie-a-esterna",
   "worktree": "ParagliderSim-orecchie",
   "modifiche": false,
-  "label": "orecchie-prima"
+  "label": "orecchie-prima",
+  "descrizione": "Pubblicata prima del 15-12-2026, quando la descrizione non era ancora richiesta (ramo claude/orecchie-a-esterna, etichetta «orecchie-prima»). Chi l'ha lanciata non ha lasciato una nota: che cosa si provava si ricava solo dal nome del ramo e dell'etichetta."
  },
  "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
  "parametri": [
