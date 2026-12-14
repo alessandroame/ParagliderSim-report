@@ -64,8 +64,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
-   "durata": 19.97,
-   "dati": "passate/motore-stoffa-lato-dx-peso-100.json.gz"
+   "durata": 19.97
   },
   {
    "id": "motore-stoffa-lato-sx-peso-100",
@@ -93,13 +92,12 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
-   "durata": 19.97,
-   "dati": "passate/motore-stoffa-lato-sx-peso-100.json.gz"
+   "durata": 19.97
   }
  ],
  "rapporti": {
   "G2c_rollio-peso": "# G2c — Rollio: ingresso in virata con il peso\n\nGradino 2, prova `G2c_rollio-peso`, manovra del catalogo `virata-peso`. Motore stoffa, vela school_ena_m.json, 88.5 kg in volo, aria calma.\n\nGesto: da mani alte, tutto il peso da un lato in 0,5 s, tenuto fino a 10 s; poi peso al centro di colpo per 10 s. Destra e sinistra. Il catalogo prevede livelli crescenti: qui un livello solo. Soglia del rilevatore di picchi 0,5°. Il rollio lo giudica il pilota.\n\nSono misure, non giudizi: si confrontano con un'altra versione con `python tools/confronta_gradini.py`.\n\n| Passata | Grandezza | Valore | Unità | Nota |\n| :--- | :--- | ---: | :--- | :--- |\n| dx | rollio a 1 s dal comando | 9.498 | ° |  |\n| dx | rollio a 2 s dal comando | 17.045 | ° |  |\n| dx | rollio a 3 s dal comando | 22.954 | ° |  |\n| dx | rateo di rollio massimo all'ingresso | 24.504 | °/s |  |\n| dx | rateo di imbardata a 1 s dal comando | 5.691 | °/s |  |\n| dx | rateo di imbardata a 2 s dal comando | 6.561 | °/s |  |\n| dx | rollio massimo (valore assoluto) | 23.433 | ° |  |\n| dx | rollio a regime | 18.587 | ° |  |\n| dx | rateo di virata a regime | 11.598 | °/s |  |\n| dx | rateo di imbardata a regime | 11.709 | °/s |  |\n| dx | caduta a regime | -1.421 | m/s |  |\n| dx | velocità a regime | 38.563 | km/h |  |\n| dx | carico a regime | 1.011 | g |  |\n| dx | rollio a regime, oscillazione residua | 1.129 | ° |  |\n| dx | derapata massima | 1.51 | ° |  |\n| dx | rotta girata con il comando | 109.715 | ° |  |\n| dx | quota di stallo massima delle semiali | 0 |  |  |\n| dx | rotta girata dopo il rilascio | 9.831 | ° |  |\n| dx | rollio dalla parte opposta dopo il rilascio | -5.265 | ° |  |\n| dx | tempo di assestamento dopo il rilascio | 3.648 | s | tempo dopo il quale rollio e imbardata restano sotto 5° e 5°/s (definizione del lotto L2) |\n| dx | rollio libero: picchi contati | 6 |  |  |\n| dx | rollio libero: periodo | 2.368 | s |  |\n| dx | rollio libero: smorzamento | -0.039 |  |  |\n| dx | rollio libero: prima escursione picco-picco | 4.396 | ° |  |\n| dx | energia specifica, fine meno inizio | -257.713 | J/kg |  |\n| dx | energia specifica, risalita massima | 0 | J/kg |  |\n| sx | rollio a 1 s dal comando | -9.498 | ° |  |\n| sx | rollio a 2 s dal comando | -17.045 | ° |  |\n| sx | rollio a 3 s dal comando | -22.954 | ° |  |\n| sx | rateo di rollio massimo all'ingresso | -24.504 | °/s |  |\n| sx | rateo di imbardata a 1 s dal comando | -5.691 | °/s |  |\n| sx | rateo di imbardata a 2 s dal comando | -6.561 | °/s |  |\n| sx | rollio massimo (valore assoluto) | 23.433 | ° |  |\n| sx | rollio a regime | -18.587 | ° |  |\n| sx | rateo di virata a regime | -11.598 | °/s |  |\n| sx | rateo di imbardata a regime | -11.709 | °/s |  |\n| sx | caduta a regime | -1.421 | m/s |  |\n| sx | velocità a regime | 38.563 | km/h |  |\n| sx | carico a regime | 1.011 | g |  |\n| sx | rollio a regime, oscillazione residua | 1.129 | ° |  |\n| sx | derapata massima | 1.51 | ° |  |\n| sx | rotta girata con il comando | -109.715 | ° |  |\n| sx | quota di stallo massima delle semiali | 0 |  |  |\n| sx | rotta girata dopo il rilascio | -9.831 | ° |  |\n| sx | rollio dalla parte opposta dopo il rilascio | 5.265 | ° |  |\n| sx | tempo di assestamento dopo il rilascio | 3.648 | s | tempo dopo il quale rollio e imbardata restano sotto 5° e 5°/s (definizione del lotto L2) |\n| sx | rollio libero: picchi contati | 6 |  |  |\n| sx | rollio libero: periodo | 2.368 | s |  |\n| sx | rollio libero: smorzamento | -0.039 |  |  |\n| sx | rollio libero: prima escursione picco-picco | 4.396 | ° |  |\n| sx | energia specifica, fine meno inizio | -257.713 | J/kg |  |\n| sx | energia specifica, risalita massima | 0 | J/kg |  |\n| specchio | errore di specchio massimo | 0.009 | misto (°, °/s, m/s, km/h) |  |\n"
  },
- "dati": true,
+ "dati": false,
  "importato": "2026-12-14T23:23:54"
 }

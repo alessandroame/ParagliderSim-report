@@ -1,0 +1,105 @@
+{
+ "manovra": "virata-peso",
+ "id": "2026-12-15_552baff_G2c",
+ "versione": {
+  "commit": "552baff",
+  "data": "2026-12-15",
+  "ora": "00:08",
+  "branch": "claude/freno-tasca-aperta",
+  "worktree": "ParagliderSim-freno-tasca-aperta",
+  "modifiche": false,
+  "label": "tasca-aperta",
+  "nota": "Prove a gradini, gradino 2: G2c — Rollio: ingresso in virata con il peso. motore stoffa, vela school_ena_m.json, 88.5 kg in volo.",
+  "lotto": "G2c"
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "hybrid": "Hybrid (motore a strisce + stoffa guidata; tolto)",
+    "strisce": "motore a strisce da solo (tolto)",
+    "stoffa": "stoffa libera (la vela di stoffa porta il pilota)"
+   }
+  },
+  {
+   "key": "lato",
+   "label": "Lato",
+   "valori": {
+    "dx": "destra",
+    "sx": "sinistra"
+   }
+  },
+  {
+   "key": "peso",
+   "label": "Peso",
+   "unit": "%"
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-stoffa-lato-dx-peso-100",
+   "file": "G2c_virata-peso_100_dx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "lato": "dx",
+    "peso": "100"
+   },
+   "misure": {
+    "pitchMax": 1.614,
+    "pitchMin": -2.345,
+    "pitchSwing": 3.959,
+    "gammaMax": -5.488,
+    "gammaMin": -8.895,
+    "altGain": 0.0,
+    "tasMin": 38.293,
+    "tasMax": 40.279,
+    "vzMin": -1.698,
+    "gMin": 0.934,
+    "gMax": 1.146,
+    "stallMax": 0.0,
+    "rollMax": 23.442,
+    "headingAbs": 123.592,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 19.97,
+   "dati": "passate/motore-stoffa-lato-dx-peso-100.json.gz"
+  },
+  {
+   "id": "motore-stoffa-lato-sx-peso-100",
+   "file": "G2c_virata-peso_100_sx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "lato": "sx",
+    "peso": "100"
+   },
+   "misure": {
+    "pitchMax": 1.614,
+    "pitchMin": -2.345,
+    "pitchSwing": 3.959,
+    "gammaMax": -5.488,
+    "gammaMin": -8.895,
+    "altGain": 0.0,
+    "tasMin": 38.293,
+    "tasMax": 40.279,
+    "vzMin": -1.698,
+    "gMin": 0.934,
+    "gMax": 1.146,
+    "stallMax": 0.0,
+    "rollMax": 23.442,
+    "headingAbs": 123.592,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 19.97,
+   "dati": "passate/motore-stoffa-lato-sx-peso-100.json.gz"
+  }
+ ],
+ "rapporti": {
+  "G2c_rollio-peso": "# G2c — Rollio: ingresso in virata con il peso\n\nGradino 2, prova `G2c_rollio-peso`, manovra del catalogo `virata-peso`. Motore stoffa, vela school_ena_m.json, 88.5 kg in volo, aria calma.\n\nGesto: da mani alte, tutto il peso da un lato in 0,5 s, tenuto fino a 10 s; poi peso al centro di colpo per 10 s. Destra e sinistra. Il catalogo prevede livelli crescenti: qui un livello solo. Soglia del rilevatore di picchi 0,5°. Il rollio lo giudica il pilota.\n\nSono misure, non giudizi: si confrontano con un'altra versione con `python tools/confronta_gradini.py`.\n\n| Passata | Grandezza | Valore | Unità | Nota |\n| :--- | :--- | ---: | :--- | :--- |\n| dx | rollio a 1 s dal comando | 9.498 | ° |  |\n| dx | rollio a 2 s dal comando | 17.049 | ° |  |\n| dx | rollio a 3 s dal comando | 22.959 | ° |  |\n| dx | rateo di rollio massimo all'ingresso | 24.478 | °/s |  |\n| dx | rateo di imbardata a 1 s dal comando | 5.713 | °/s |  |\n| dx | rateo di imbardata a 2 s dal comando | 6.558 | °/s |  |\n| dx | rollio massimo (valore assoluto) | 23.443 | ° |  |\n| dx | rollio a regime | 18.606 | ° |  |\n| dx | rateo di virata a regime | 11.615 | °/s |  |\n| dx | rateo di imbardata a regime | 11.727 | °/s |  |\n| dx | caduta a regime | -1.421 | m/s |  |\n| dx | velocità a regime | 38.584 | km/h |  |\n| dx | carico a regime | 1.011 | g |  |\n| dx | rollio a regime, oscillazione residua | 1.132 | ° |  |\n| dx | derapata massima | 1.508 | ° |  |\n| dx | rotta girata con il comando | 109.88 | ° |  |\n| dx | quota di stallo massima delle semiali | 0 |  |  |\n| dx | rotta girata dopo il rilascio | 9.859 | ° |  |\n| dx | rollio dalla parte opposta dopo il rilascio | -5.271 | ° |  |\n| dx | tempo di assestamento dopo il rilascio | 3.648 | s | tempo dopo il quale rollio e imbardata restano sotto 5° e 5°/s (definizione del lotto L2) |\n| dx | rollio libero: picchi contati | 6 |  |  |\n| dx | rollio libero: periodo | 2.365 | s |  |\n| dx | rollio libero: smorzamento | -0.039 |  |  |\n| dx | rollio libero: prima escursione picco-picco | 4.413 | ° |  |\n| dx | energia specifica, fine meno inizio | -257.7 | J/kg |  |\n| dx | energia specifica, risalita massima | 0 | J/kg |  |\n| sx | rollio a 1 s dal comando | -9.498 | ° |  |\n| sx | rollio a 2 s dal comando | -17.049 | ° |  |\n| sx | rollio a 3 s dal comando | -22.959 | ° |  |\n| sx | rateo di rollio massimo all'ingresso | -24.478 | °/s |  |\n| sx | rateo di imbardata a 1 s dal comando | -5.713 | °/s |  |\n| sx | rateo di imbardata a 2 s dal comando | -6.558 | °/s |  |\n| sx | rollio massimo (valore assoluto) | 23.443 | ° |  |\n| sx | rollio a regime | -18.606 | ° |  |\n| sx | rateo di virata a regime | -11.615 | °/s |  |\n| sx | rateo di imbardata a regime | -11.727 | °/s |  |\n| sx | caduta a regime | -1.421 | m/s |  |\n| sx | velocità a regime | 38.584 | km/h |  |\n| sx | carico a regime | 1.011 | g |  |\n| sx | rollio a regime, oscillazione residua | 1.132 | ° |  |\n| sx | derapata massima | 1.508 | ° |  |\n| sx | rotta girata con il comando | -109.88 | ° |  |\n| sx | quota di stallo massima delle semiali | 0 |  |  |\n| sx | rotta girata dopo il rilascio | -9.859 | ° |  |\n| sx | rollio dalla parte opposta dopo il rilascio | 5.271 | ° |  |\n| sx | tempo di assestamento dopo il rilascio | 3.648 | s | tempo dopo il quale rollio e imbardata restano sotto 5° e 5°/s (definizione del lotto L2) |\n| sx | rollio libero: picchi contati | 6 |  |  |\n| sx | rollio libero: periodo | 2.365 | s |  |\n| sx | rollio libero: smorzamento | -0.039 |  |  |\n| sx | rollio libero: prima escursione picco-picco | 4.413 | ° |  |\n| sx | energia specifica, fine meno inizio | -257.7 | J/kg |  |\n| sx | energia specifica, risalita massima | 0 | J/kg |  |\n| specchio | errore di specchio massimo | 0.01 | misto (°, °/s, m/s, km/h) |  |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-15T00:13:36"
+}

@@ -58,9 +58,7 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
-   "durata": 26.45,
-   "dati": "passate/motore-stoffa-125hz-lato-destra.json.gz",
-   "mesh": "passate/motore-stoffa-125hz-lato-destra.mesh.gz"
+   "durata": 26.45
   },
   {
    "id": "motore-stoffa-125hz-lato-sinistra",
@@ -87,14 +85,12 @@
     "collapseMax": 0.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
-   "durata": 26.45,
-   "dati": "passate/motore-stoffa-125hz-lato-sinistra.json.gz",
-   "mesh": "passate/motore-stoffa-125hz-lato-sinistra.mesh.gz"
+   "durata": 26.45
   }
  ],
  "rapporti": {
   "H1_asimm_75": "# H1: chiusura asimmetrica 75%, stoffa libera e motori di confronto\n\nChiusura asimmetrica destra 75 % (Instructor.RightCollapseRatio) per 1.5 s, poi 25 s a mani alzate.\n- stoffa_125Hz: wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera\n- stoffa_125Hz (sinistra): wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera\n\nApertura aperta: frazione dei 10 tratti di apertura con chiusura media delle celle < 0.15. 90% e completa (tratti): dal primo istante in cui l'apertura aperta resta ≥ 90% (o 100%) di quella in trim fino alla fine. Completa (celle): tutte le celle sotto 0.1 fino alla fine (definizione L6). Picco: istante di minima apertura aperta, dall'inizio della chiusura. Tessuto lato chiuso: ClothWorldFlightAdapter.CurrentRight/LeftCollapseRatio (media del semiala) a +2, +5, +11 s dal rilascio.\n\n## Riapertura\n\n| Variante | Aperto in trim | Chiusura max | Apertura aperta min | Picco s | 90% dal rilascio s | 90% dal picco s | Completa (tratti) s | Completa (celle < 0,10) s | Tratti centro→estremità s | Ordine | Tessuto lato chiuso a +2/+5/+11 s | Chiusura max a fine |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| stoffa_125Hz | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.50 | 0.00 | 0.00 | mai · mai · mai · mai · mai | incompleta | 0.00/0.00/0.00 | 0.00 |\n| stoffa_125Hz (sinistra) | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.50 | 0.00 | 0.00 | mai · mai · mai · mai · mai | incompleta | 0.00/0.00/0.00 | 0.00 |\n\n## Volo\n\n| Variante | Rotta induzione ° | Rotta fino ad assest. ° | Rotta uscita 25 s ° | |Roll| max ° | Pitch min ° | Pitch max ° | G max induzione | G max uscita | Vz min | Assest. lat. s | Mirror |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| stoffa_125Hz | 29 | 8 | 8 | 179.7 | -78.5 | -11.9 | 1.30 | 2.28 | -15.62 | mai | 5.8E+002 |\n| stoffa_125Hz (sinistra) | 33 | 2350 | 2350 | 179.9 | -78.9 | -11.1 | 1.30 | 2.64 | -16.50 | mai | 5.8E+002 |\n"
  },
- "dati": true,
+ "dati": false,
  "importato": "2026-12-14T23:58:51"
 }

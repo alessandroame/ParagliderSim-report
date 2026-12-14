@@ -1,0 +1,98 @@
+{
+ "manovra": "sat",
+ "id": "2026-12-15_965bbdb_G3b",
+ "versione": {
+  "commit": "965bbdb",
+  "data": "2026-12-15",
+  "ora": "00:05",
+  "branch": "claude/freno-tasca-cd20",
+  "worktree": "ParagliderSim-freno-tasca-cd20",
+  "modifiche": false,
+  "label": "tasca20-965bbdb",
+  "nota": "Prove a gradini, gradino 3: SAT, gesto proposto e non confermato dal pilota. motore stoffa, vela school_ena_m.json, 88.5 kg in volo.",
+  "lotto": "G3b"
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "hybrid": "Hybrid (motore a strisce + stoffa guidata; tolto)",
+    "strisce": "motore a strisce da solo (tolto)",
+    "stoffa": "stoffa libera (la vela di stoffa porta il pilota)"
+   }
+  },
+  {
+   "key": "lato",
+   "label": "Lato",
+   "valori": {
+    "dx": "destra",
+    "sx": "sinistra"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-stoffa-lato-dx",
+   "file": "G3b_sat_dx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "lato": "dx"
+   },
+   "misure": {
+    "pitchMax": 27.018,
+    "pitchMin": -27.944,
+    "pitchSwing": 54.962,
+    "gammaMax": 20.928,
+    "gammaMin": -28.482,
+    "altGain": 0.0,
+    "tasMin": 34.194,
+    "tasMax": 63.906,
+    "vzMin": -7.06,
+    "gMin": 0.645,
+    "gMax": 2.188,
+    "stallMax": 0.283,
+    "rollMax": 59.092,
+    "headingAbs": 862.073,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 29.95,
+   "dati": "passate/motore-stoffa-lato-dx.json.gz"
+  },
+  {
+   "id": "motore-stoffa-lato-sx",
+   "file": "G3b_sat_sx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "lato": "sx"
+   },
+   "misure": {
+    "pitchMax": 26.985,
+    "pitchMin": -27.736,
+    "pitchSwing": 54.721,
+    "gammaMax": 20.901,
+    "gammaMin": -28.449,
+    "altGain": 0.0,
+    "tasMin": 34.2,
+    "tasMax": 63.853,
+    "vzMin": -7.041,
+    "gMin": 0.645,
+    "gMax": 2.184,
+    "stallMax": 0.283,
+    "rollMax": 58.966,
+    "headingAbs": 861.005,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 29.95,
+   "dati": "passate/motore-stoffa-lato-sx.json.gz"
+  }
+ ],
+ "rapporti": {
+  "G3b_sat": "# G3b — SAT (gesto proposto, da confermare dal pilota)\n\nGradino 3, prova `G3b_sat`, manovra del catalogo `sat`. Motore stoffa, vela school_ena_m.json, 88.5 kg in volo, aria calma.\n\nGesto PROPOSTO: da volo rettilineo a trim, tutto il peso dentro e freno interno al 30 % della corsa utile in 1 s, tenuti fino a 6 s perché la vela si inclini e prenda velocità; poi il freno interno affondato al 65 % in 0,7 s e tenuto 10 s col peso dentro, freno esterno su; uscita: freno su e peso al centro in 2 s, poi mani alte fino a 14 s. Nessun documento e nessuna macro del simulatore descrive la SAT: il gesto è una proposta, scelta fra una ventina di varianti provate sull'Hybrid della base d538d07 come quella che dà la rotazione più veloce e più stretta (docs/PROVE_A_Gradini.md). Destra e sinistra. Se la SAT non si innesca la prova lo registra e non fallisce.\n\nSono misure, non giudizi: si confrontano con un'altra versione con `python tools/confronta_gradini.py`.\n\n| Passata | Grandezza | Valore | Unità | Nota |\n| :--- | :--- | ---: | :--- | :--- |\n| dx | ingresso: rollio alla fine | 34.576 | ° |  |\n| dx | ingresso: velocità alla fine | 43.261 | km/h |  |\n| dx | rateo di imbardata massimo verso il freno | 71.39 | °/s |  |\n| dx | rateo di imbardata medio negli ultimi 3 s | 64.372 | °/s |  |\n| dx | tempo per un giro negli ultimi 3 s | 5.592 | s |  |\n| dx | rotazione con il freno tenuto | 537.807 | ° |  |\n| dx | quota di tempo col pilota che va all'indietro, ultimi 3 s | 0 |  |  |\n| dx | raggio medio della traiettoria del pilota, ultimi 3 s | 13.335 | m |  |\n| dx | tempo del rateo di imbardata massimo | 5.52 | s |  |\n| dx | raggio minimo della traiettoria del pilota | 10.341 | m |  |\n| dx | raggio minimo su semiapertura | 1.847 |  |  |\n| dx | innescata | 0 | 1 = sì, 0 = no | criterio descrittivo di questa prova, da confermare dal pilota: negli ultimi 3 s il pilota va all'indietro per più di metà del tempo, dopo almeno un giro dal lato del freno |\n| dx | carico medio negli ultimi 3 s | 1.978 | g |  |\n| dx | carico massimo | 2.07 | g |  |\n| dx | caduta media negli ultimi 3 s | -6.369 | m/s |  |\n| dx | caduta massima | -7.016 | m/s |  |\n| dx | velocità media negli ultimi 3 s | 58.614 | km/h |  |\n| dx | inclinazione media della vela negli ultimi 3 s | 60.588 | ° |  |\n| dx | inclinazione massima della vela | 62.516 | ° |  |\n| dx | quota di tempo in stallo | 0 |  |  |\n| dx | chiusura massima delle celle | 0 |  |  |\n| dx | uscita: picchiata massima | -27.076 | ° |  |\n| dx | uscita: cabrata massima | 27.018 | ° |  |\n| dx | uscita: rollio massimo (valore assoluto) | 58.286 | ° |  |\n| dx | uscita: rotta girata | 180.711 | ° |  |\n| dx | uscita: caduta massima | -7.06 | m/s |  |\n| dx | uscita: carico massimo | 2.188 | g |  |\n| dx | uscita: chiusura massima delle celle | 0 |  |  |\n| dx | uscita: tempo fino alla fine dello stallo | 0 | s |  |\n| dx | uscita: tempo di assestamento | 8.84 | s | rollio e imbardata sotto 5° e 5°/s (definizione del lotto L2) |\n| dx | uscita: velocità finale | 38.564 | km/h |  |\n| dx | uscita: caduta finale | -2.571 | m/s |  |\n| dx | energia specifica, fine meno inizio | -821.24 | J/kg |  |\n| dx | energia specifica, risalita massima | 0.32 | J/kg |  |\n| sx | ingresso: rollio alla fine | -34.576 | ° |  |\n| sx | ingresso: velocità alla fine | 43.261 | km/h |  |\n| sx | rateo di imbardata massimo verso il freno | -70.159 | °/s |  |\n| sx | rateo di imbardata medio negli ultimi 3 s | -64.275 | °/s |  |\n| sx | tempo per un giro negli ultimi 3 s | 5.601 | s |  |\n| sx | rotazione con il freno tenuto | -537.039 | ° |  |\n| sx | quota di tempo col pilota che va all'indietro, ultimi 3 s | 0 |  |  |\n| sx | raggio medio della traiettoria del pilota, ultimi 3 s | 13.334 | m |  |\n| sx | tempo del rateo di imbardata massimo | 5.48 | s |  |\n| sx | raggio minimo della traiettoria del pilota | 10.49 | m |  |\n| sx | raggio minimo su semiapertura | 1.873 |  |  |\n| sx | innescata | 0 | 1 = sì, 0 = no | criterio descrittivo di questa prova, da confermare dal pilota: negli ultimi 3 s il pilota va all'indietro per più di metà del tempo, dopo almeno un giro dal lato del freno |\n| sx | carico medio negli ultimi 3 s | 1.973 | g |  |\n| sx | carico massimo | 2.067 | g |  |\n| sx | caduta media negli ultimi 3 s | -6.357 | m/s |  |\n| sx | caduta massima | -7.001 | m/s |  |\n| sx | velocità media negli ultimi 3 s | 58.52 | km/h |  |\n| sx | inclinazione media della vela negli ultimi 3 s | 60.542 | ° |  |\n| sx | inclinazione massima della vela | 62.402 | ° |  |\n| sx | quota di tempo in stallo | 0 |  |  |\n| sx | chiusura massima delle celle | 0 |  |  |\n| sx | uscita: picchiata massima | -27.02 | ° |  |\n| sx | uscita: cabrata massima | 26.985 | ° |  |\n| sx | uscita: rollio massimo (valore assoluto) | 58.203 | ° |  |\n| sx | uscita: rotta girata | -180.405 | ° |  |\n| sx | uscita: caduta massima | -7.041 | m/s |  |\n| sx | uscita: carico massimo | 2.184 | g |  |\n| sx | uscita: chiusura massima delle celle | 0 |  |  |\n| sx | uscita: tempo fino alla fine dello stallo | 0 | s |  |\n| sx | uscita: tempo di assestamento | 8.848 | s | rollio e imbardata sotto 5° e 5°/s (definizione del lotto L2) |\n| sx | uscita: velocità finale | 38.567 | km/h |  |\n| sx | uscita: caduta finale | -2.57 | m/s |  |\n| sx | energia specifica, fine meno inizio | -819.869 | J/kg |  |\n| sx | energia specifica, risalita massima | 0.32 | J/kg |  |\n| specchio | errore di specchio massimo | 2.743 | misto (°, °/s, m/s, km/h) |  |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-15T00:13:31"
+}
