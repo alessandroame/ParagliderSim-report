@@ -3,6 +3,9 @@
 Commands (stdlib only):
     python tools/flighttest_portal.py publish <ParagliderSim/out/flighttest/label>   import the lots described by the
                                                                <lot>.manifest.json files the tests wrote (the usual way)
+        --descrizione "<testo>"   REQUIRED: what is being tried in this run, in the pilot's words (what changed in the
+                                  engine, what it is compared with, what to look at). Shown on the page with the version.
+    python tools/flighttest_portal.py descrivi <commit> "<testo>"   set that description on runs already published
     python tools/flighttest_portal.py import <spec.json>      add the runs described by an import spec to archivio/
     python tools/flighttest_portal.py build                    apply retention, rewrite archivio/indice.json
     python tools/flighttest_portal.py tappa <manovra> <versione> "<nome>"   name a version (kept forever)
@@ -278,7 +281,7 @@ def find_sim_repo(start):
     return None
 
 
-def cmd_publish(folder):
+def cmd_publish(folder, descrizione):
     """Reads the <lot>.manifest.json files written by the ParagliderSim tests in an out/flighttest/<label> folder,
     refreshes the catalogue copy from that ParagliderSim checkout, and imports every lot."""
     folder = os.path.abspath(folder)
@@ -292,6 +295,7 @@ def cmd_publish(folder):
     for path in found:
         with open(path, encoding="utf-8") as f:
             m = json.load(f)
+        m["versione"]["descrizione"] = descrizione
         print("== " + os.path.basename(path))
         import_spec({"sorgente": folder, "versione": m["versione"],
                      "manovre": [{"id": m["manovra"], "lotto": m.get("lotto"), "parametri": m["parametri"],
@@ -346,6 +350,20 @@ def cmd_build():
     print("indice: %d esecuzioni" % len(index["esecuzioni"]))
 
 
+def cmd_descrivi(commit, text):
+    n = 0
+    for path, m in manifests():
+        if m["versione"].get("commit") == commit:
+            m["versione"]["descrizione"] = text
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(m, f, ensure_ascii=False, indent=1)
+            n += 1
+    if not n:
+        sys.exit("nessuna esecuzione pubblicata con commit " + commit)
+    print("descrizione scritta su %d esecuzioni" % n)
+    cmd_build()
+
+
 def cmd_tappa(man, vid, name):
     path = os.path.join(ARCH, man, vid, "manifest.json")
     with open(path, encoding="utf-8") as f:
@@ -369,6 +387,8 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("import"); s.add_argument("spec")
     s = sub.add_parser("publish"); s.add_argument("cartella")
+    s.add_argument("--descrizione", required=True, help="che cosa si sta provando in questo lancio, in parole da pilota")
+    s = sub.add_parser("descrivi"); s.add_argument("commit"); s.add_argument("testo")
     sub.add_parser("build")
     s = sub.add_parser("tappa"); s.add_argument("manovra"); s.add_argument("versione"); s.add_argument("nome")
     s = sub.add_parser("serve"); s.add_argument("--port", type=int, default=8780)
@@ -376,7 +396,11 @@ def main():
     if a.cmd == "import":
         cmd_import(a.spec)
     elif a.cmd == "publish":
-        cmd_publish(a.cartella)
+        if len(a.descrizione.strip()) < 20:
+            sys.exit("descrizione troppo corta: racconta che cosa si sta provando")
+        cmd_publish(a.cartella, a.descrizione.strip())
+    elif a.cmd == "descrivi":
+        cmd_descrivi(a.commit, a.testo.strip())
     elif a.cmd == "build":
         cmd_build()
     elif a.cmd == "tappa":

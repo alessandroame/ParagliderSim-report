@@ -332,7 +332,7 @@ function renderNav() {
     for (const k of keys) {
       const v = groups[k][0].versione;
       box.append(el('div', { class: 'grp' }, S.group === 'data' ? dateIt(k) : k + ' · ' + dateIt(v.data) + (v.ora ? ' ' + v.ora : '')));
-      if (S.group === 'versione' && (v.nota || v.tappa)) box.append(el('div', { class: 'mut small' }, (v.tappa ? '«' + v.tappa + '» ' : '') + (v.nota || '')));
+      if (S.group === 'versione' && (v.descrizione || v.nota || v.tappa)) box.append(el('div', { class: 'mut small' }, (v.tappa ? '«' + v.tappa + '» ' : '') + (v.descrizione || v.nota || '')));
       groups[k].sort((a, b) => whenKey(b).localeCompare(whenKey(a)));
       for (const e of groups[k]) {
         box.append(el('div', { class: 'item' + (S.man === e.manovra && S.vA === e.id ? ' sel' : ''), onclick: () => selectMan(e.manovra, e.id) },
@@ -492,6 +492,7 @@ function renderInfo() {
   if (m.riferimento) card.append(el('div', { style: 'margin-top:4px' }, el('b', null, 'Riferimento: '), m.riferimento));
   if (exA) {
     card.append(el('div', { class: 'mut small', style: 'margin-top:6px' }, 'Versione A: ' + verLabel(exA) + (exA.versione.branch ? ' · branch ' + exA.versione.branch : '') + ' · ' + (exA.config || '')));
+    if (exA.versione.descrizione) card.append(el('div', { class: 'note' }, el('b', null, 'Che cosa si prova: '), exA.versione.descrizione));
     if (exA.versione.nota) card.append(el('div', { class: 'note' }, exA.versione.nota));
   }
   box.append(card);

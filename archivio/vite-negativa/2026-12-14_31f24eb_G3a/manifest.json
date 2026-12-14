@@ -10,7 +10,8 @@
   "modifiche": false,
   "label": "base-31f24eb",
   "nota": "Prove a gradini, gradino 3: vite negativa, gesto proposto e non confermato dal pilota. motore stoffa, vela school_ena_m.json, 88.5 kg in volo.",
-  "lotto": "G3a"
+  "lotto": "G3a",
+  "descrizione": "Lavoro sulla resistenza del freno (voce 2 delle osservazioni). Versione di confronto: vola come oggi, con le due impostazioni nuove spente. Vela school_ena_m, 88,5 kg, stoffa libera, aria calma."
  },
  "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
  "parametri": [

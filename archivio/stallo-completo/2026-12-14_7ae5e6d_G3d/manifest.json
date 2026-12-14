@@ -10,7 +10,8 @@
   "modifiche": false,
   "label": "freno-apertura-acceso",
   "nota": "Prove a gradini, gradino 3: stallo completo, versione corta del lotto L6. motore stoffa, vela school_ena_m.json, 88.5 kg in volo.",
-  "lotto": "G3d"
+  "lotto": "G3d",
+  "descrizione": "Passo 1 acceso: l'apertura della cella si legge dalla parte anteriore della sezione (dal bordo d'attacco alle B). Da confrontare con d6619bf: sul freno cambia poco, l'uscita dallo stallo non rientra. Vela school_ena_m, 88,5 kg, stoffa libera, aria calma."
  },
  "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera collapseGesture=on decimation=2",
  "parametri": [

@@ -10,7 +10,8 @@
   "modifiche": false,
   "label": "tasca-aperta",
   "nota": "Prove a gradini, gradino 2: G2d — Rollio: oscillazione libera e smorzamento. motore stoffa, vela school_ena_m.json, 88.5 kg in volo.",
-  "lotto": "G2d"
+  "lotto": "G2d",
+  "descrizione": "Prova della notte, solo di misura: tasca del freno sulla parte piegata ma contata anche dove il flusso è staccato, per capire da dove viene la SAT che non si innesca. Da confrontare con 753877d. Vela school_ena_m, 88,5 kg, stoffa libera, aria calma."
  },
  "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
  "parametri": [

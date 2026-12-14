@@ -10,7 +10,8 @@
   "modifiche": false,
   "label": "freno-apertura-base",
   "nota": "Prove a gradini, gradino 3: chiusura asimmetrica, versione corta del lotto L6. motore stoffa, vela school_ena_m.json, 88.5 kg in volo.",
-  "lotto": "G3c"
+  "lotto": "G3c",
+  "descrizione": "Passo 1 spento (versione di confronto): l'apertura della cella si legge come oggi. Vela school_ena_m, 88,5 kg, stoffa libera, aria calma."
  },
  "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera collapseGesture=on decimation=2",
  "parametri": [

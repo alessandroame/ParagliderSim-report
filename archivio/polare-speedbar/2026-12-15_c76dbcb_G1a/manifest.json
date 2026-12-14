@@ -10,7 +10,8 @@
   "modifiche": false,
   "label": "tasca16-c76dbcb",
   "nota": "Prove a gradini, gradino 1: trim. motore stoffa, vela school_ena_m.json, 88.5 kg in volo.",
-  "lotto": "G1a"
+  "lotto": "G1a",
+  "descrizione": "Prova della notte: tasca del freno sulla parte piegata con coefficiente 1,6 invece di 1,2, per vedere se la SAT e il rollio in virata tornano. Da confrontare con 753877d e 31f24eb. Vela school_ena_m, 88,5 kg, stoffa libera, aria calma."
  },
  "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
  "parametri": [
