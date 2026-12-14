@@ -1,0 +1,105 @@
+{
+ "manovra": "virata-freno",
+ "id": "2026-12-14_d6619bf_G1a-specchio",
+ "versione": {
+  "commit": "d6619bf",
+  "data": "2026-12-14",
+  "ora": "22:33",
+  "branch": "claude/freno-apertura",
+  "worktree": "ParagliderSim-freno-apertura",
+  "modifiche": false,
+  "label": "freno-apertura-base",
+  "nota": "Prove a gradini, gradino 1: simmetria destra/sinistra con un freno. motore stoffa, vela school_ena_m.json, 88.5 kg in volo.",
+  "lotto": "G1a-specchio"
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "hybrid": "Hybrid (motore a strisce + stoffa guidata; tolto)",
+    "strisce": "motore a strisce da solo (tolto)",
+    "stoffa": "stoffa libera (la vela di stoffa porta il pilota)"
+   }
+  },
+  {
+   "key": "lato",
+   "label": "Lato",
+   "valori": {
+    "dx": "destra",
+    "sx": "sinistra"
+   }
+  },
+  {
+   "key": "freno",
+   "label": "Freno",
+   "unit": "%"
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-stoffa-lato-dx-freno-25",
+   "file": "G1a_virata-freno_25_dx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "lato": "dx",
+    "freno": "25"
+   },
+   "misure": {
+    "pitchMax": 2.886,
+    "pitchMin": -6.692,
+    "pitchSwing": 9.578,
+    "gammaMax": -3.161,
+    "gammaMin": -12.962,
+    "altGain": 0.0,
+    "tasMin": 34.165,
+    "tasMax": 38.824,
+    "vzMin": -2.256,
+    "gMin": 0.941,
+    "gMax": 1.263,
+    "stallMax": 0.0,
+    "rollMax": 15.972,
+    "headingAbs": 181.746,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 11.95,
+   "dati": "passate/motore-stoffa-lato-dx-freno-25.json.gz"
+  },
+  {
+   "id": "motore-stoffa-lato-sx-freno-25",
+   "file": "G1a_virata-freno_25_sx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "lato": "sx",
+    "freno": "25"
+   },
+   "misure": {
+    "pitchMax": 2.886,
+    "pitchMin": -6.692,
+    "pitchSwing": 9.578,
+    "gammaMax": -3.161,
+    "gammaMin": -12.962,
+    "altGain": 0.0,
+    "tasMin": 34.165,
+    "tasMax": 38.824,
+    "vzMin": -2.256,
+    "gMin": 0.941,
+    "gMax": 1.263,
+    "stallMax": 0.0,
+    "rollMax": 15.972,
+    "headingAbs": 181.746,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 11.95,
+   "dati": "passate/motore-stoffa-lato-sx-freno-25.json.gz"
+  }
+ ],
+ "rapporti": {
+  "G1a_trim": "# G1a — Trim e simmetria destra/sinistra\n\nGradino 1, prova `G1a_trim`, manovra del catalogo `polare-speedbar`. Motore stoffa, vela school_ena_m.json, 88.5 kg in volo, aria calma.\n\nGesto: mani alte per 20 s; poi, in due passate separate, un freno al 25 % tenuto 12 s, a destra e a sinistra. Mani alte: media degli ultimi 8 s; con il freno: media degli ultimi 2 s. Errore di specchio: la misura del lotto L2 (rollio, imbardata e rateo di rollio opposti; beccheggio, caduta e velocità uguali), istante per istante.\n\nSono misure, non giudizi: si confrontano con un'altra versione con `python tools/confronta_gradini.py`.\n\n| Passata | Grandezza | Valore | Unità | Nota |\n| :--- | :--- | ---: | :--- | :--- |\n| mani-alte | velocità | 39.042 | km/h |  |\n| mani-alte | caduta | -1.284 | m/s |  |\n| mani-alte | efficienza | 8.386 |  |  |\n| mani-alte | beccheggio | -1.178 | ° |  |\n| mani-alte | carico | 1 | g |  |\n| mani-alte | velocità, oscillazione residua | 0.143 | km/h |  |\n| mani-alte | caduta, oscillazione residua | 0.077 | m/s |  |\n| mani-alte | quota di tempo in stallo | 0 |  |  |\n| mani-alte | chiusura massima delle celle | 0 |  |  |\n| mani-alte | tensione ai moschettoni su peso | 0.932 |  |  |\n| mani-alte | tensione moschettoni, destra meno sinistra | 0 | N |  |\n| mani-alte | rollio massimo (valore assoluto) | 0 | ° |  |\n| mani-alte | imbardata massima (valore assoluto) | 0 | °/s |  |\n| mani-alte | deriva di rotta | 0 | ° |  |\n| mani-alte | energia specifica, fine meno inizio | -251.188 | J/kg |  |\n| mani-alte | energia specifica, risalita massima | 0 | J/kg |  |\n| freno-dx | rotta girata | 181.92 | ° |  |\n| freno-dx | rollio a regime | 11.43 | ° |  |\n| freno-dx | velocità a regime | 36.368 | km/h |  |\n| freno-dx | energia specifica, fine meno inizio | -176.618 | J/kg |  |\n| freno-dx | energia specifica, risalita massima | 0 | J/kg |  |\n| freno-sx | rotta girata | -181.92 | ° |  |\n| freno-sx | rollio a regime | -11.43 | ° |  |\n| freno-sx | velocità a regime | 36.368 | km/h |  |\n| freno-sx | energia specifica, fine meno inizio | -176.618 | J/kg |  |\n| freno-sx | energia specifica, risalita massima | 0 | J/kg |  |\n| specchio | errore di specchio massimo | 0 | misto (°, °/s, m/s, km/h) |  |\n| specchio | rotta girata, destra più sinistra | 0 | ° |  |\n| specchio | rollio a regime, destra più sinistra | 0 | ° |  |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-14T22:53:22"
+}
