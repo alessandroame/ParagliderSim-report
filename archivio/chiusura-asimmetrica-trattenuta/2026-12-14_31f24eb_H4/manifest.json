@@ -1,0 +1,148 @@
+{
+ "manovra": "chiusura-asimmetrica-trattenuta",
+ "id": "2026-12-14_31f24eb_H4",
+ "versione": {
+  "commit": "31f24eb",
+  "data": "2026-12-14",
+  "ora": "23:42",
+  "branch": "claude/freno-apertura",
+  "worktree": "ParagliderSim-freno-apertura",
+  "modifiche": false,
+  "label": "lotti-31f24eb",
+  "lotto": "H4"
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+ "parametri": [
+  {
+   "key": "comando",
+   "label": "Comando della chiusura",
+   "valori": {
+    "gesto": "gesto del pilota",
+    "gradino": "gradino (vecchio)"
+   }
+  },
+  {
+   "key": "chiusura",
+   "label": "Chiusura",
+   "valori": {
+    "sx40_5s": "SX 40% tenuta 5 s",
+    "dx75_5s": "DX 75% tenuta 5 s"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "comando-gradino-chiusura-sx40-5s",
+   "file": "H4_sx40_5s_gradino",
+   "param": {
+    "comando": "gradino",
+    "chiusura": "sx40_5s"
+   },
+   "misure": {
+    "pitchMax": -2.739,
+    "pitchMin": -82.92,
+    "pitchSwing": 80.181,
+    "gammaMax": -6.536,
+    "gammaMin": -73.08,
+    "altGain": 0.0,
+    "tasMin": 39.597,
+    "tasMax": 60.491,
+    "vzMin": -14.815,
+    "gMin": 0.616,
+    "gMax": 2.106,
+    "stallMax": 0.67,
+    "rollMax": 179.993,
+    "headingAbs": 2413.425,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 16.94
+  },
+  {
+   "id": "comando-gesto-chiusura-sx40-5s",
+   "file": "H4_sx40_5s_gesto",
+   "param": {
+    "comando": "gesto",
+    "chiusura": "sx40_5s"
+   },
+   "misure": {
+    "pitchMax": 4.516,
+    "pitchMin": -83.623,
+    "pitchSwing": 88.139,
+    "gammaMax": -7.718,
+    "gammaMin": -68.103,
+    "altGain": 0.0,
+    "tasMin": 38.967,
+    "tasMax": 67.484,
+    "vzMin": -15.696,
+    "gMin": 0.597,
+    "gMax": 2.969,
+    "stallMax": 0.992,
+    "rollMax": 177.733,
+    "headingAbs": 620.77,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera collapseGesture=on decimation=2",
+   "durata": 16.94
+  },
+  {
+   "id": "comando-gradino-chiusura-dx75-5s",
+   "file": "H4_dx75_5s_gradino",
+   "param": {
+    "comando": "gradino",
+    "chiusura": "dx75_5s"
+   },
+   "misure": {
+    "pitchMax": -2.739,
+    "pitchMin": -88.013,
+    "pitchSwing": 85.273,
+    "gammaMax": -6.536,
+    "gammaMin": -76.189,
+    "altGain": 0.0,
+    "tasMin": 39.603,
+    "tasMax": 66.043,
+    "vzMin": -16.546,
+    "gMin": 0.612,
+    "gMax": 2.18,
+    "stallMax": 0.952,
+    "rollMax": 179.588,
+    "headingAbs": 2519.412,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 19.97
+  },
+  {
+   "id": "comando-gesto-chiusura-dx75-5s",
+   "file": "H4_dx75_5s_gesto",
+   "param": {
+    "comando": "gesto",
+    "chiusura": "dx75_5s"
+   },
+   "misure": {
+    "pitchMax": -2.134,
+    "pitchMin": -88.229,
+    "pitchSwing": 86.095,
+    "gammaMax": -7.341,
+    "gammaMin": -72.325,
+    "altGain": 0.0,
+    "tasMin": 38.967,
+    "tasMax": 69.553,
+    "vzMin": -15.802,
+    "gMin": 0.589,
+    "gMax": 2.569,
+    "stallMax": 0.742,
+    "rollMax": 179.991,
+    "headingAbs": 1226.545,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera collapseGesture=on decimation=2",
+   "durata": 19.97
+  }
+ ],
+ "rapporti": {
+  "H4_gesto_chiusura": "# H4: chiusura come gesto del pilota (stoffa libera 125 Hz)\n\nGradino: la chiusura dell'istruttore passa da 0 al valore in un passo e torna a 0 al rilascio (come fino a H3). Gesto: InstructorCollapseGesture, presa 0.12 s, tirata 0.45 s fino a +15 %, assestamento 0.35 s, rilascio 0.3 s.\nConfigurazione: stoffa libera 125 Hz, school_ena_m, 88,5 kg, mani alzate. Tempi dall'inizio della chiusura; \"1° s\" = primo secondo dall'inizio.\n10→90%: tempo per passare dal 10% al 90% del massimo raggiunto durante la chiusura. Velocità di chiusura: massima, media su 40 ms.\n\n## Chiusura\n\n| Caso | Comando | Comando 10→90% s | Celle 10→90% s | Tessuto 10→90% s | Velocità chiusura celle /s | Velocità chiusura tessuto /s | Salto max comando per passo | Rilascio comando s |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| SX 40% tenuta 5 s | gradino | 0.00 | mai | 0.09 | 0.00 | 8.33 | 0.400 | 0.00 |\n| SX 40% tenuta 5 s | gesto | 0.23 | mai | 0.14 | 0.00 | 6.68 | 0.020 | 0.30 |\n| DX 75% tenuta 5 s | gradino | 0.00 | mai | 0.10 | 0.00 | 8.33 | 0.750 | 0.00 |\n| DX 75% tenuta 5 s | gesto | 0.23 | mai | 0.10 | 0.00 | 8.33 | 0.037 | 0.30 |\n\n## Volo\n\n| Caso | Comando | Rollio max 1° s °/s | Imbardata max 1° s °/s | G max 1° s | Rotta in chiusura ° | Rotta in uscita ° | |Roll| max ° | Vz min m/s |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| SX 40% tenuta 5 s | gradino | 108.8 | 44.5 | 1.30 | -379 | -2034 | 180.0 | -14.82 |\n| SX 40% tenuta 5 s | gesto | 74.9 | 25.1 | 1.02 | -249 | -353 | 177.8 | -15.70 |\n| DX 75% tenuta 5 s | gradino | 108.8 | 43.6 | 1.30 | 436 | 2084 | 179.8 | -16.55 |\n| DX 75% tenuta 5 s | gesto | 88.5 | 24.3 | 1.05 | 350 | 877 | 180.0 | -15.80 |\n"
+ },
+ "dati": false,
+ "importato": "2026-12-14T23:58:48"
+}

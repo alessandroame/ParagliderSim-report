@@ -58,9 +58,7 @@
     "collapseMax": 1.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 16.94,
-   "dati": "passate/azione-neutro-mani-con.json.gz",
-   "mesh": "passate/azione-neutro-mani-con.mesh.gz"
+   "durata": 16.94
   },
   {
    "id": "azione-freno-sx-100-mani-con",
@@ -87,9 +85,7 @@
     "collapseMax": 1.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 16.94,
-   "dati": "passate/azione-freno-sx-100-mani-con.json.gz",
-   "mesh": "passate/azione-freno-sx-100-mani-con.mesh.gz"
+   "durata": 16.94
   },
   {
    "id": "azione-freno-sx-100-mani-senza",
@@ -116,9 +112,7 @@
     "collapseMax": 0.303
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid pilotHands=off decimation=2",
-   "durata": 16.94,
-   "dati": "passate/azione-freno-sx-100-mani-senza.json.gz",
-   "mesh": "passate/azione-freno-sx-100-mani-senza.mesh.gz"
+   "durata": 16.94
   },
   {
    "id": "azione-controfreno-dx-30-mani-con",
@@ -145,9 +139,7 @@
     "collapseMax": 1.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 16.94,
-   "dati": "passate/azione-controfreno-dx-30-mani-con.json.gz",
-   "mesh": "passate/azione-controfreno-dx-30-mani-con.mesh.gz"
+   "durata": 16.94
   },
   {
    "id": "azione-controfreno-dx-30-mani-senza",
@@ -174,9 +166,7 @@
     "collapseMax": 1.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid pilotHands=off decimation=2",
-   "durata": 16.94,
-   "dati": "passate/azione-controfreno-dx-30-mani-senza.json.gz",
-   "mesh": "passate/azione-controfreno-dx-30-mani-senza.mesh.gz"
+   "durata": 16.94
   },
   {
    "id": "azione-freno-sx-50-tenuto-mani-con",
@@ -203,14 +193,12 @@
     "collapseMax": 1.0
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid decimation=2",
-   "durata": 16.94,
-   "dati": "passate/azione-freno-sx-50-tenuto-mani-con.json.gz",
-   "mesh": "passate/azione-freno-sx-50-tenuto-mani-con.mesh.gz"
+   "durata": 16.94
   }
  ],
  "rapporti": {
   "H3_mani_chiusura": "# H3: mani del pilota durante la chiusura (Hybrid 125 Hz)\n\nChiusura istruttore a sinistra 40 % (Instructor.LeftCollapseRatio) per 5 s, poi 12 s di uscita a mani alzate (il caso \"tenuto\" tiene il freno SX al 50% per i primi 4 s dell'uscita).\nConfigurazione: wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=5.0s engine=Hybrid\n\nRotta con segno: positiva verso destra. Diff. da mani alzate: scarto massimo di rotta, rollio e beccheggio rispetto al caso a mani alzate durante la chiusura. Tempi dal rilascio della chiusura.\n\n## Mani e freni\n\n| Caso | Mano SX sulle A esterne | Mano DX sul freno | Freno SX che arriva (max) | Freno DX che arriva (min) | Tensione freno SX max N | Tensione freno DX max N | Diff. da mani alzate ° | Mano SX torna al freno s | Freno SX pieno s |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| Mani alzate | 100% | 100% | 0.00 | 1.00 | 1.9 | 3.1 | — | 0.00 | 0.75 |\n| Freno SX 100% (lato chiuso) | 100% | 100% | 0.00 | 1.00 | 1.9 | 3.1 | 0.00 | 0.00 | 0.75 |\n| Freno SX 100%, senza modello mani | 0% | 100% | 1.00 | 1.00 | 212.1 | 4.3 | 179.98 | 0.00 | 0.00 |\n| Controfreno DX 30% (lato aperto) | 100% | 100% | 0.00 | 1.00 | 2.0 | 23.3 | 88.61 | 0.00 | 0.75 |\n| Controfreno DX 30%, senza modello mani | 0% | 100% | 1.00 | 1.00 | 2.0 | 23.3 | 88.61 | 0.00 | 0.00 |\n| Freno SX 50% tenuto anche 4 s dopo il rilascio | 100% | 100% | 0.00 | 1.00 | 1.9 | 3.1 | 0.00 | 0.00 | 0.75 |\n\n## Volo\n\n| Caso | Rotta in chiusura ° | Rotta in uscita ° | |Roll| max ° | Vz min m/s | G max |\n| :--- | ---: | ---: | ---: | ---: | ---: |\n| Mani alzate | -71 | -203 | 37.6 | -4.77 | 1.32 |\n| Freno SX 100% (lato chiuso) | -71 | -203 | 37.6 | -4.77 | 1.32 |\n| Freno SX 100%, senza modello mani | -378 | 102 | 64.4 | -14.16 | 3.31 |\n| Controfreno DX 30% (lato aperto) | 17 | -116 | 36.3 | -5.02 | 1.41 |\n| Controfreno DX 30%, senza modello mani | 17 | -116 | 36.3 | -5.02 | 1.41 |\n| Freno SX 50% tenuto anche 4 s dopo il rilascio | -71 | -190 | 49.4 | -5.91 | 1.67 |\n"
  },
- "dati": true,
+ "dati": false,
  "importato": "2026-12-12T06:19:29"
 }
