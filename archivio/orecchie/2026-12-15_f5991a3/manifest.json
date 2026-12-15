@@ -1,0 +1,85 @@
+{
+ "manovra": "orecchie",
+ "id": "2026-12-15_f5991a3",
+ "versione": {
+  "commit": "f5991a3",
+  "data": "2026-12-15",
+  "ora": "09:14",
+  "branch": "claude/orecchie-base-bocca",
+  "worktree": "ParagliderSim-orecchie-base-bocca",
+  "modifiche": false,
+  "label": "orecchie-base-bocca",
+  "descrizione": "Base di confronto per il piano delle orecchie (passo 0), legge nuova della bocca (senza risucchio a naso sotto), fotografata dal ramo claude/legge-bocca non ancora unito. Stessa prova e stesse misure di forma della base con la legge di oggi. Da guardare: con le orecchie tenute la vela collassa (discesa oltre 10 m/s) e non si riprende. Va confrontata con la base sulla legge di oggi."
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+ "parametri": [
+  {
+   "key": "tenuta",
+   "label": "Tenuta",
+   "unit": "s"
+  }
+ ],
+ "passate": [
+  {
+   "id": "tenuta-5",
+   "file": "orecchie_tenuta-5s",
+   "param": {
+    "tenuta": "5"
+   },
+   "misure": {
+    "pitchMax": -0.641,
+    "pitchMin": -32.227,
+    "pitchSwing": 31.585,
+    "gammaMax": -7.422,
+    "gammaMin": -68.683,
+    "altGain": 0.0,
+    "tasMin": 36.467,
+    "tasMax": 50.573,
+    "vzMin": -12.821,
+    "gMin": 0.636,
+    "gMax": 1.232,
+    "stallMax": 0.97,
+    "rollMax": 131.873,
+    "headingAbs": 273.035,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 19.97,
+   "dati": "passate/tenuta-5.json.gz",
+   "mesh": "passate/tenuta-5.mesh.gz"
+  },
+  {
+   "id": "tenuta-10",
+   "file": "orecchie_tenuta-10s",
+   "param": {
+    "tenuta": "10"
+   },
+   "misure": {
+    "pitchMax": -0.641,
+    "pitchMin": -43.08,
+    "pitchSwing": 42.439,
+    "gammaMax": -7.422,
+    "gammaMin": -71.105,
+    "altGain": 0.0,
+    "tasMin": 36.467,
+    "tasMax": 50.423,
+    "vzMin": -13.087,
+    "gMin": 0.636,
+    "gMax": 1.186,
+    "stallMax": 0.967,
+    "rollMax": 118.527,
+    "headingAbs": 365.144,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 24.96,
+   "dati": "passate/tenuta-10.json.gz",
+   "mesh": "passate/tenuta-10.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "orecchie_grandi": "# H6: grandi orecchie (stoffa libera 125 Hz)\n\nGrandi orecchie (Instructor.BigEarsActive): per lato si tirano insieme il cordino delle orecchie e la A più esterna delle due. Tenute 5 e 10 s a mani alzate, poi rilascio e 15 s a mani alzate.\n- tenuta 5 s: wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera\n- tenuta 10 s: wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera\n\nValori \"orecchie\": media della seconda metà della tenuta. Apertura aperta: frazione dei 10 tratti di apertura con chiusura media delle celle < 0.15. Riapertura 90%: dal rilascio, finché l'apertura aperta resta ≥ 90% di quella in trim. Riapertura completa: tutte le celle sotto 0.1 fino alla fine.\n\n## Orecchie tenute\n\n| Tenuta s | Vz trim m/s | TAS trim km/h | Vz orecchie m/s | TAS orecchie km/h | Vz min m/s | Apertura aperta | Chiusura media | |Roll| max ° |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| 5 | -1.41 | 39.0 | -6.36 | 38.6 | -8.44 | 0.00 | mai | 13.3 |\n| 10 | -1.41 | 39.0 | -10.51 | 43.5 | -11.76 | 0.00 | mai | 33.8 |\n\n## Rilascio\n\n| Tenuta s | Pitch min ° | Pitch max ° | G max | Vz min m/s | Riapertura 90% s | Riapertura completa s | Vz a fine m/s |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| 5 | -32.2 | -18.0 | 1.23 | -12.82 | 0.00 | 0.00 | -10.42 |\n| 10 | -43.1 | -19.6 | 1.19 | -13.09 | 0.00 | 0.00 | -10.22 |\n\n## Forma della vela\n\nFra le punte: distanza fra i nasi delle due centine d'estremità. Larghezza: ingombro lungo l'apertura. Cassoni chiusi: volume sotto il 50 % di quello di riferimento (su 44). Pinna: di quanto il bordo d'uscita degli otto cassoni centrali sale sopra la retta fra i loro estremi. Punta: media dei cassoni dal 4° all'8° da ogni estremità.\n\n| Tenuta s | Istante | Fra le punte m | Larghezza m | Cassoni chiusi | Pinna cm | Pressione punta Pa | Incidenza punta ° | Pressione centro Pa |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| 5 | aperta | 8.82 | 9.13 | 0 | 8 | 60 | 0 | 65 |\n| 5 | tenuta, 1 s | 3.90 | 6.78 | 0 | 16 | 93 | -21 | 103 |\n| 5 | tenuta, 3 s | 1.82 | 3.53 | 16 | 41 | 13 | -15 | 90 |\n| 5 | fine tenuta | 2.06 | 3.20 | 26 | 26 | 9 | -17 | 74 |\n| 5 | 2 s dopo il rilascio | 1.52 | 3.53 | 30 | 19 | 10 | -26 | 86 |\n| 5 | 5 s dopo | 1.46 | 3.56 | 34 | 18 | 12 | -18 | 89 |\n| 5 | 10 s dopo | 1.70 | 3.55 | 35 | 19 | 21 | -7 | 101 |\n| 5 | fine | 1.18 | 4.37 | 27 | 18 | 17 | -33 | 83 |\n| 10 | aperta | 8.82 | 9.13 | 0 | 8 | 60 | 0 | 65 |\n| 10 | tenuta, 1 s | 3.90 | 6.78 | 0 | 16 | 93 | -21 | 103 |\n| 10 | tenuta, 3 s | 1.82 | 3.53 | 16 | 41 | 13 | -15 | 90 |\n| 10 | fine tenuta | 0.17 | 2.98 | 28 | 16 | 27 | -19 | 94 |\n| 10 | 2 s dopo il rilascio | 2.16 | 4.70 | 30 | 18 | 29 | -8 | 90 |\n| 10 | 5 s dopo | 2.59 | 4.87 | 28 | 21 | 21 | -22 | 83 |\n| 10 | 10 s dopo | 3.55 | 5.40 | 30 | 32 | 29 | -1 | 50 |\n| 10 | fine | 1.24 | 4.01 | 26 | 21 | 45 | 7 | 60 |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-15T09:14:32"
+}
