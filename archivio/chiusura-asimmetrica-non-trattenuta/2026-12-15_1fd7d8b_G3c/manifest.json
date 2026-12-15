@@ -1,0 +1,104 @@
+{
+ "manovra": "chiusura-asimmetrica-non-trattenuta",
+ "id": "2026-12-15_1fd7d8b_G3c",
+ "versione": {
+  "commit": "1fd7d8b",
+  "data": "2026-12-15",
+  "ora": "00:45",
+  "branch": "claude/freno-portanza06-soglia10",
+  "worktree": "ParagliderSim-freno-portanza06-soglia10",
+  "modifiche": false,
+  "label": "p06s10-1fd7d8b",
+  "nota": "Prove a gradini, gradino 3: chiusura asimmetrica, versione corta del lotto L6. motore stoffa, vela school_ena_m.json, 88.5 kg in volo.",
+  "descrizione": "Prova: tasca del freno oltre 10 gradi più portanza del freno alzata a 0,60 con la legge di oggi. Polare nel riferimento, ma l'uscita dallo stallo torna in volo solo 2 volte su 5. Superata dalla candidata 189198f. Vela school_ena_m, 88,5 kg, stoffa libera, aria calma.",
+  "lotto": "G3c"
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera collapseGesture=on decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "hybrid": "Hybrid (motore a strisce + stoffa guidata; tolto)",
+    "strisce": "motore a strisce da solo (tolto)",
+    "stoffa": "stoffa libera (la vela di stoffa porta il pilota)"
+   }
+  },
+  {
+   "key": "lato",
+   "label": "Lato",
+   "valori": {
+    "dx": "destra",
+    "sx": "sinistra"
+   }
+  },
+  {
+   "key": "chiusura",
+   "label": "Ala chiusa",
+   "unit": "%"
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-stoffa-lato-dx-chiusura-50",
+   "file": "G3c_chiusura_asimm_50_neutro",
+   "param": {
+    "motore": "stoffa",
+    "lato": "dx",
+    "chiusura": "50"
+   },
+   "misure": {
+    "pitchMax": 16.982,
+    "pitchMin": -79.784,
+    "pitchSwing": 96.767,
+    "gammaMax": 9.757,
+    "gammaMin": -70.628,
+    "altGain": 0.0,
+    "tasMin": 32.168,
+    "tasMax": 68.665,
+    "vzMin": -15.347,
+    "gMin": 0.591,
+    "gMax": 2.258,
+    "stallMax": 0.75,
+    "rollMax": 179.961,
+    "headingAbs": 423.802,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera collapseGesture=on decimation=2",
+   "durata": 26.45
+  },
+  {
+   "id": "motore-stoffa-lato-sx-chiusura-50",
+   "file": "G3c_chiusura_asimm_50_neutro_mirror",
+   "param": {
+    "motore": "stoffa",
+    "lato": "sx",
+    "chiusura": "50"
+   },
+   "misure": {
+    "pitchMax": -2.128,
+    "pitchMin": -80.116,
+    "pitchSwing": 77.987,
+    "gammaMax": -7.634,
+    "gammaMin": -76.012,
+    "altGain": 0.0,
+    "tasMin": 38.937,
+    "tasMax": 63.345,
+    "vzMin": -16.043,
+    "gMin": 0.591,
+    "gMax": 2.36,
+    "stallMax": 0.794,
+    "rollMax": 179.719,
+    "headingAbs": 3798.897,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera collapseGesture=on decimation=2",
+   "durata": 26.45
+  }
+ ],
+ "rapporti": {
+  "G3c_chiusure": "# G3c — Chiusure: asimmetrica al 50 % e frontale\n\nGradino 3, prova `G3c_chiusure`, manovra del catalogo `chiusura-asimmetrica-non-trattenuta`. Motore stoffa, vela school_ena_m.json, 88.5 kg in volo, aria calma.\n\nGesto: asimmetrica al 50 % tenuta 1,5 s e rilasciata, a destra e a sinistra; frontale con le A tirate a fondo per 1 s e rilasciate. Poi mani alte 25 s. La chiusura è tirata con il gesto del pilota sui cordini A, come nel simulatore. È la versione corta del lotto L6: stessi casi, solo l'uscita a mani alte (25 s). Le chiusure cambiano da una passata all'altra: una passata sola dice poco.\n\nSono misure, non giudizi: si confrontano con un'altra versione con `python tools/confronta_gradini.py`.\n\n| Passata | Grandezza | Valore | Unità | Nota |\n| :--- | :--- | ---: | :--- | :--- |\n| asimmetrica-50-dx | velocità a trim prima della manovra | 38.834 | km/h |  |\n| asimmetrica-50-dx | chiusura massima delle celle a trim, prima della manovra | 0 |  |  |\n| asimmetrica-50-dx | manovra: chiusura massima delle celle | 0 |  |  |\n| asimmetrica-50-dx | chiusura massima di una semiala secondo la stoffa | 1 |  |  |\n| asimmetrica-50-dx | manovra: caduta massima | -3.983 | m/s |  |\n| asimmetrica-50-dx | manovra: velocità minima | 38.93 | km/h |  |\n| asimmetrica-50-dx | manovra: beccheggio massimo | -2.127 | ° |  |\n| asimmetrica-50-dx | manovra: rotta girata (valore assoluto) | 22.393 | ° |  |\n| asimmetrica-50-dx | uscita: rotta girata fino all'assestamento | 401.105 | ° |  |\n| asimmetrica-50-dx | uscita: picchiata massima | -79.86 | ° |  |\n| asimmetrica-50-dx | uscita: cabrata massima | 16.994 | ° |  |\n| asimmetrica-50-dx | uscita: rollio massimo (valore assoluto) | 179.972 | ° |  |\n| asimmetrica-50-dx | uscita: caduta massima | -15.347 | m/s |  |\n| asimmetrica-50-dx | uscita: carico massimo | 2.258 | g |  |\n| asimmetrica-50-dx | uscita: tempo di riapertura | 0 | s | chiusura massima delle celle sotto 0,10 (definizione del lotto L6) |\n| asimmetrica-50-dx | uscita: chiusura massima delle celle negli ultimi 2 s | 0 |  |  |\n| asimmetrica-50-dx | uscita: tempo fino alla fine dello stallo | 0 | s |  |\n| asimmetrica-50-dx | uscita: assestamento laterale | – | s | non assestata entro 25 s |\n| asimmetrica-50-dx | uscita: assestamento longitudinale | – | s | non assestata entro 25 s |\n| asimmetrica-50-dx | uscita: velocità finale | 37.297 | km/h |  |\n| asimmetrica-50-dx | energia specifica, fine meno inizio | -1121.706 | J/kg |  |\n| asimmetrica-50-dx | energia specifica, risalita massima | 0.148 | J/kg |  |\n| asimmetrica-50-sx | velocità a trim prima della manovra | 38.834 | km/h |  |\n| asimmetrica-50-sx | chiusura massima delle celle a trim, prima della manovra | 0 |  |  |\n| asimmetrica-50-sx | manovra: chiusura massima delle celle | 0 |  |  |\n| asimmetrica-50-sx | chiusura massima di una semiala secondo la stoffa | 1 |  |  |\n| asimmetrica-50-sx | manovra: caduta massima | -3.98 | m/s |  |\n| asimmetrica-50-sx | manovra: velocità minima | 38.93 | km/h |  |\n| asimmetrica-50-sx | manovra: beccheggio massimo | -2.127 | ° |  |\n| asimmetrica-50-sx | manovra: rotta girata (valore assoluto) | 22.352 | ° |  |\n| asimmetrica-50-sx | uscita: rotta girata fino all'assestamento | 3776.182 | ° |  |\n| asimmetrica-50-sx | uscita: picchiata massima | -80.128 | ° |  |\n| asimmetrica-50-sx | uscita: cabrata massima | -7.854 | ° |  |\n| asimmetrica-50-sx | uscita: rollio massimo (valore assoluto) | 179.719 | ° |  |\n| asimmetrica-50-sx | uscita: caduta massima | -16.043 | m/s |  |\n| asimmetrica-50-sx | uscita: carico massimo | 2.36 | g |  |\n| asimmetrica-50-sx | uscita: tempo di riapertura | 0 | s | chiusura massima delle celle sotto 0,10 (definizione del lotto L6) |\n| asimmetrica-50-sx | uscita: chiusura massima delle celle negli ultimi 2 s | 0 |  |  |\n| asimmetrica-50-sx | uscita: tempo fino alla fine dello stallo | 0 | s |  |\n| asimmetrica-50-sx | uscita: assestamento laterale | – | s | non assestata entro 25 s |\n| asimmetrica-50-sx | uscita: assestamento longitudinale | – | s | non assestata entro 25 s |\n| asimmetrica-50-sx | uscita: velocità finale | 61.045 | km/h |  |\n| asimmetrica-50-sx | energia specifica, fine meno inizio | -3165.307 | J/kg |  |\n| asimmetrica-50-sx | energia specifica, risalita massima | 0 | J/kg |  |\n| asimmetrica-50-specchio | errore di specchio massimo | 510.305 | misto (°, °/s, m/s, km/h) |  |\n| frontale | velocità a trim prima della manovra | 38.834 | km/h |  |\n| frontale | chiusura massima delle celle a trim, prima della manovra | 0 |  |  |\n| frontale | manovra: chiusura massima delle celle | 0 |  |  |\n| frontale | chiusura massima di una semiala secondo la stoffa | 0 |  |  |\n| frontale | manovra: caduta massima | -8.387 | m/s |  |\n| frontale | manovra: velocità minima | 38.896 | km/h |  |\n| frontale | manovra: beccheggio massimo | -2.167 | ° |  |\n| frontale | manovra: rotta girata (valore assoluto) | 0 | ° |  |\n| frontale | uscita: rotta girata fino all'assestamento | 336.841 | ° |  |\n| frontale | uscita: picchiata massima | -42.893 | ° |  |\n| frontale | uscita: cabrata massima | -0.801 | ° |  |\n| frontale | uscita: rollio massimo (valore assoluto) | 180 | ° |  |\n| frontale | uscita: caduta massima | -15.859 | m/s |  |\n| frontale | uscita: carico massimo | 1.668 | g |  |\n| frontale | uscita: tempo di riapertura | 0 | s | chiusura massima delle celle sotto 0,10 (definizione del lotto L6) |\n| frontale | uscita: chiusura massima delle celle negli ultimi 2 s | 0 |  |  |\n| frontale | uscita: tempo fino alla fine dello stallo | – | s | ancora in stallo dopo 25 s |\n| frontale | uscita: assestamento laterale | – | s | non assestata entro 25 s |\n| frontale | uscita: assestamento longitudinale | – | s | non assestata entro 25 s |\n| frontale | uscita: velocità finale | 47.519 | km/h |  |\n| frontale | energia specifica, fine meno inizio | -3126.567 | J/kg |  |\n| frontale | energia specifica, risalita massima | 0 | J/kg |  |\n"
+ },
+ "dati": false,
+ "importato": "2026-12-15T01:19:09"
+}

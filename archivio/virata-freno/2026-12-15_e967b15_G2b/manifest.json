@@ -1,0 +1,106 @@
+{
+ "manovra": "virata-freno",
+ "id": "2026-12-15_e967b15_G2b",
+ "versione": {
+  "commit": "e967b15",
+  "data": "2026-12-15",
+  "ora": "01:04",
+  "branch": "claude/freno-satura-soglia5",
+  "worktree": "ParagliderSim-freno-satura-soglia5",
+  "modifiche": false,
+  "label": "sat5-e967b15",
+  "nota": "Prove a gradini, gradino 2: G2b — Rollio: ingresso in virata con un freno. motore stoffa, vela school_ena_m.json, 88.5 kg in volo.",
+  "descrizione": "Come la candidata 189198f ma con la tasca del freno che inizia a 5 gradi di piega invece di 10. Da confrontare con 189198f e 31f24eb. Vela school_ena_m, 88,5 kg, stoffa libera, aria calma.",
+  "lotto": "G2b"
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "hybrid": "Hybrid (motore a strisce + stoffa guidata; tolto)",
+    "strisce": "motore a strisce da solo (tolto)",
+    "stoffa": "stoffa libera (la vela di stoffa porta il pilota)"
+   }
+  },
+  {
+   "key": "lato",
+   "label": "Lato",
+   "valori": {
+    "dx": "destra",
+    "sx": "sinistra"
+   }
+  },
+  {
+   "key": "freno",
+   "label": "Freno",
+   "unit": "%"
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-stoffa-lato-dx-freno-50",
+   "file": "G2b_virata-freno_50_dx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "lato": "dx",
+    "freno": "50"
+   },
+   "misure": {
+    "pitchMax": 8.407,
+    "pitchMin": -8.59,
+    "pitchSwing": 16.996,
+    "gammaMax": 1.227,
+    "gammaMin": -16.255,
+    "altGain": 0.0,
+    "tasMin": 29.606,
+    "tasMax": 42.401,
+    "vzMin": -2.644,
+    "gMin": 0.904,
+    "gMax": 1.216,
+    "stallMax": 0.041,
+    "rollMax": 20.417,
+    "headingAbs": 222.086,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 19.97,
+   "dati": "passate/motore-stoffa-lato-dx-freno-50.json.gz"
+  },
+  {
+   "id": "motore-stoffa-lato-sx-freno-50",
+   "file": "G2b_virata-freno_50_sx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "lato": "sx",
+    "freno": "50"
+   },
+   "misure": {
+    "pitchMax": 8.407,
+    "pitchMin": -8.59,
+    "pitchSwing": 16.996,
+    "gammaMax": 1.227,
+    "gammaMin": -16.255,
+    "altGain": 0.0,
+    "tasMin": 29.606,
+    "tasMax": 42.401,
+    "vzMin": -2.644,
+    "gMin": 0.904,
+    "gMax": 1.216,
+    "stallMax": 0.041,
+    "rollMax": 20.417,
+    "headingAbs": 222.086,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 19.97,
+   "dati": "passate/motore-stoffa-lato-sx-freno-50.json.gz"
+  }
+ ],
+ "rapporti": {
+  "G2b_rollio-freno": "# G2b — Rollio: ingresso in virata con un freno\n\nGradino 2, prova `G2b_rollio-freno`, manovra del catalogo `virata-freno`. Motore stoffa, vela school_ena_m.json, 88.5 kg in volo, aria calma.\n\nGesto: da mani alte, un freno al 50 % della corsa utile in 0,5 s, tenuto fino a 10 s; poi mani alte di colpo per 10 s. Destra e sinistra. Il catalogo prevede livelli crescenti: qui un livello solo. Soglia del rilevatore di picchi 0,5°. Il rollio lo giudica il pilota.\n\nSono misure, non giudizi: si confrontano con un'altra versione con `python tools/confronta_gradini.py`.\n\n| Passata | Grandezza | Valore | Unità | Nota |\n| :--- | :--- | ---: | :--- | :--- |\n| dx | rollio a 1 s dal comando | 4.011 | ° |  |\n| dx | rollio a 2 s dal comando | 19.418 | ° |  |\n| dx | rollio a 3 s dal comando | 19.086 | ° |  |\n| dx | rateo di rollio massimo all'ingresso | 21.099 | °/s |  |\n| dx | rateo di imbardata a 1 s dal comando | 31.901 | °/s |  |\n| dx | rateo di imbardata a 2 s dal comando | 22.659 | °/s |  |\n| dx | rollio massimo (valore assoluto) | 20.419 | ° |  |\n| dx | rollio a regime | 13.834 | ° |  |\n| dx | rateo di virata a regime | 21.697 | °/s |  |\n| dx | rateo di imbardata a regime | 21.859 | °/s |  |\n| dx | caduta a regime | -1.624 | m/s |  |\n| dx | velocità a regime | 33.181 | km/h |  |\n| dx | carico a regime | 1.068 | g |  |\n| dx | rollio a regime, oscillazione residua | 2.74 | ° |  |\n| dx | derapata massima | 8.607 | ° |  |\n| dx | rotta girata con il comando | 209.324 | ° |  |\n| dx | quota di stallo massima delle semiali | 0.041 |  |  |\n| dx | rotta girata dopo il rilascio | 6.892 | ° |  |\n| dx | rollio dalla parte opposta dopo il rilascio | -5.365 | ° |  |\n| dx | tempo di assestamento dopo il rilascio | 3.76 | s | tempo dopo il quale rollio e imbardata restano sotto 5° e 5°/s (definizione del lotto L2) |\n| dx | rollio libero: picchi contati | 4 |  |  |\n| dx | rollio libero: periodo | 4.379 | s |  |\n| dx | rollio libero: smorzamento | -0.302 |  |  |\n| dx | rollio libero: prima escursione picco-picco | 1.041 | ° |  |\n| dx | energia specifica, fine meno inizio | -277.033 | J/kg |  |\n| dx | energia specifica, risalita massima | 0.015 | J/kg |  |\n| sx | rollio a 1 s dal comando | -4.011 | ° |  |\n| sx | rollio a 2 s dal comando | -19.418 | ° |  |\n| sx | rollio a 3 s dal comando | -19.086 | ° |  |\n| sx | rateo di rollio massimo all'ingresso | -21.099 | °/s |  |\n| sx | rateo di imbardata a 1 s dal comando | -31.901 | °/s |  |\n| sx | rateo di imbardata a 2 s dal comando | -22.659 | °/s |  |\n| sx | rollio massimo (valore assoluto) | 20.419 | ° |  |\n| sx | rollio a regime | -13.834 | ° |  |\n| sx | rateo di virata a regime | -21.697 | °/s |  |\n| sx | rateo di imbardata a regime | -21.859 | °/s |  |\n| sx | caduta a regime | -1.624 | m/s |  |\n| sx | velocità a regime | 33.181 | km/h |  |\n| sx | carico a regime | 1.068 | g |  |\n| sx | rollio a regime, oscillazione residua | 2.74 | ° |  |\n| sx | derapata massima | 8.607 | ° |  |\n| sx | rotta girata con il comando | -209.324 | ° |  |\n| sx | quota di stallo massima delle semiali | 0.041 |  |  |\n| sx | rotta girata dopo il rilascio | -6.892 | ° |  |\n| sx | rollio dalla parte opposta dopo il rilascio | 5.365 | ° |  |\n| sx | tempo di assestamento dopo il rilascio | 3.76 | s | tempo dopo il quale rollio e imbardata restano sotto 5° e 5°/s (definizione del lotto L2) |\n| sx | rollio libero: picchi contati | 4 |  |  |\n| sx | rollio libero: periodo | 4.379 | s |  |\n| sx | rollio libero: smorzamento | -0.302 |  |  |\n| sx | rollio libero: prima escursione picco-picco | 1.041 | ° |  |\n| sx | energia specifica, fine meno inizio | -277.033 | J/kg |  |\n| sx | energia specifica, risalita massima | 0.015 | J/kg |  |\n| specchio | errore di specchio massimo | 0 | misto (°, °/s, m/s, km/h) |  |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-15T01:18:29"
+}

@@ -1,0 +1,62 @@
+{
+ "manovra": "stallo-completo",
+ "id": "2026-12-15_e967b15_G3d",
+ "versione": {
+  "commit": "e967b15",
+  "data": "2026-12-15",
+  "ora": "01:06",
+  "branch": "claude/freno-satura-soglia5",
+  "worktree": "ParagliderSim-freno-satura-soglia5",
+  "modifiche": false,
+  "label": "sat5-e967b15",
+  "nota": "Prove a gradini, gradino 3: stallo completo, versione corta del lotto L6. motore stoffa, vela school_ena_m.json, 88.5 kg in volo.",
+  "descrizione": "Come la candidata 189198f ma con la tasca del freno che inizia a 5 gradi di piega invece di 10. Da confrontare con 189198f e 31f24eb. Vela school_ena_m, 88,5 kg, stoffa libera, aria calma.",
+  "lotto": "G3d"
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera collapseGesture=on decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "hybrid": "Hybrid (motore a strisce + stoffa guidata; tolto)",
+    "strisce": "motore a strisce da solo (tolto)",
+    "stoffa": "stoffa libera (la vela di stoffa porta il pilota)"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-stoffa",
+   "file": "G3d_stallo_completo_neutro",
+   "param": {
+    "motore": "stoffa"
+   },
+   "misure": {
+    "pitchMax": 19.996,
+    "pitchMin": -47.479,
+    "pitchSwing": 67.475,
+    "gammaMax": 1.7,
+    "gammaMin": -89.304,
+    "altGain": 0.0,
+    "tasMin": 22.362,
+    "tasMax": 56.113,
+    "vzMin": -10.093,
+    "gMin": 0.713,
+    "gMax": 2.773,
+    "stallMax": 1.0,
+    "rollMax": 18.291,
+    "headingAbs": 81.76,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera collapseGesture=on decimation=2",
+   "durata": 34.94,
+   "dati": "passate/motore-stoffa.json.gz"
+  }
+ ],
+ "rapporti": {
+  "G3d_stallo": "# G3d — Stallo completo\n\nGradino 3, prova `G3d_stallo`, manovra del catalogo `stallo-completo`. Motore stoffa, vela school_ena_m.json, 88.5 kg in volo, aria calma.\n\nGesto: i due freni a fondo di colpo, tenuti 10 s, rilasciati di colpo; poi mani alte 25 s. La chiusura è tirata con il gesto del pilota sui cordini A, come nel simulatore. È la versione corta del lotto L6: stessi casi, solo l'uscita a mani alte (25 s). Le chiusure cambiano da una passata all'altra: una passata sola dice poco.\n\nSono misure, non giudizi: si confrontano con un'altra versione con `python tools/confronta_gradini.py`.\n\n| Passata | Grandezza | Valore | Unità | Nota |\n| :--- | :--- | ---: | :--- | :--- |\n| stallo | velocità a trim prima della manovra | 38.806 | km/h |  |\n| stallo | chiusura massima delle celle a trim, prima della manovra | 0 |  |  |\n| stallo | manovra: chiusura massima delle celle | 0 |  |  |\n| stallo | chiusura massima di una semiala secondo la stoffa | 0 |  |  |\n| stallo | manovra: caduta massima | -10.021 | m/s |  |\n| stallo | manovra: velocità minima | 22.362 | km/h |  |\n| stallo | manovra: beccheggio massimo | 19.996 | ° |  |\n| stallo | manovra: rotta girata (valore assoluto) | 70.945 | ° |  |\n| stallo | uscita: rotta girata fino all'assestamento | 76.839 | ° |  |\n| stallo | uscita: picchiata massima | -47.479 | ° |  |\n| stallo | uscita: cabrata massima | 9.284 | ° |  |\n| stallo | uscita: rollio massimo (valore assoluto) | 18.291 | ° |  |\n| stallo | uscita: caduta massima | -10.093 | m/s |  |\n| stallo | uscita: carico massimo | 1.747 | g |  |\n| stallo | uscita: tempo di riapertura | 0 | s | chiusura massima delle celle sotto 0,10 (definizione del lotto L6) |\n| stallo | uscita: chiusura massima delle celle negli ultimi 2 s | 0 |  |  |\n| stallo | uscita: tempo fino alla fine dello stallo | 1.768 | s |  |\n| stallo | uscita: assestamento laterale | – | s | non assestata entro 25 s |\n| stallo | uscita: assestamento longitudinale | – | s | non assestata entro 25 s |\n| stallo | uscita: velocità finale | 35.718 | km/h |  |\n| stallo | energia specifica, fine meno inizio | -1389.099 | J/kg |  |\n| stallo | energia specifica, risalita massima | 0.029 | J/kg |  |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-15T01:18:32"
+}

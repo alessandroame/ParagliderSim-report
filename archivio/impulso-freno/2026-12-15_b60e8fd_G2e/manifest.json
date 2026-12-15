@@ -1,0 +1,97 @@
+{
+ "manovra": "impulso-freno",
+ "id": "2026-12-15_b60e8fd_G2e",
+ "versione": {
+  "commit": "b60e8fd",
+  "data": "2026-12-15",
+  "ora": "00:33",
+  "branch": "claude/freno-tasca-soglia15",
+  "worktree": "ParagliderSim-freno-tasca-soglia15",
+  "modifiche": false,
+  "label": "soglia15-b60e8fd",
+  "nota": "Prove a gradini, gradino 2: G2e — Imbardata: impulso di un freno. motore stoffa, vela school_ena_m.json, 88.5 kg in volo.",
+  "descrizione": "Prova: tasca del freno che inizia solo oltre 15 gradi di piega, portanza del freno come oggi. Il freno rallenta poco la vela. Da confrontare con 753877d. Vela school_ena_m, 88,5 kg, stoffa libera, aria calma.",
+  "lotto": "G2e"
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "hybrid": "Hybrid (motore a strisce + stoffa guidata; tolto)",
+    "strisce": "motore a strisce da solo (tolto)",
+    "stoffa": "stoffa libera (la vela di stoffa porta il pilota)"
+   }
+  },
+  {
+   "key": "lato",
+   "label": "Lato",
+   "valori": {
+    "dx": "destra",
+    "sx": "sinistra"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-stoffa-lato-dx",
+   "file": "G2e_impulso-freno_dx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "lato": "dx"
+   },
+   "misure": {
+    "pitchMax": 3.468,
+    "pitchMin": -6.053,
+    "pitchSwing": 9.52,
+    "gammaMax": -3.684,
+    "gammaMin": -11.751,
+    "altGain": 0.0,
+    "tasMin": 36.305,
+    "tasMax": 41.28,
+    "vzMin": -2.198,
+    "gMin": 0.895,
+    "gMax": 1.207,
+    "stallMax": 0.011,
+    "rollMax": 13.296,
+    "headingAbs": 23.581,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 14.98
+  },
+  {
+   "id": "motore-stoffa-lato-sx",
+   "file": "G2e_impulso-freno_sx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "lato": "sx"
+   },
+   "misure": {
+    "pitchMax": 3.468,
+    "pitchMin": -6.053,
+    "pitchSwing": 9.52,
+    "gammaMax": -3.684,
+    "gammaMin": -11.751,
+    "altGain": 0.0,
+    "tasMin": 36.305,
+    "tasMax": 41.28,
+    "vzMin": -2.198,
+    "gMin": 0.895,
+    "gMax": 1.207,
+    "stallMax": 0.011,
+    "rollMax": 13.296,
+    "headingAbs": 23.581,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 14.98
+  }
+ ],
+ "rapporti": {
+  "G2e_imbardata-impulso": "# G2e — Imbardata: impulso di un freno\n\nGradino 2, prova `G2e_imbardata-impulso`, manovra del catalogo `impulso-freno`. Motore stoffa, vela school_ena_m.json, 88.5 kg in volo, aria calma.\n\nGesto: da mani alte, un freno al 50 % della corsa utile in 0,2 s, tenuto fino a 1 s, poi rilasciato di colpo e mani alte 14 s. Destra e sinistra. Soglia del rilevatore di picchi 0,5° (o °/s). Il rollio lo giudica il pilota.\n\nSono misure, non giudizi: si confrontano con un'altra versione con `python tools/confronta_gradini.py`.\n\n| Passata | Grandezza | Valore | Unità | Nota |\n| :--- | :--- | ---: | :--- | :--- |\n| dx | rollio massimo dal lato del comando | 13.301 | ° |  |\n| dx | rollio massimo dal lato opposto | -4.571 | ° |  |\n| dx | rateo di rollio massimo | 19.906 | °/s |  |\n| dx | rateo di imbardata massimo dal lato del comando | 26.648 | °/s |  |\n| dx | rateo di imbardata massimo dal lato opposto | -11.594 | °/s |  |\n| dx | tempo del picco di imbardata dall'inizio del comando | 1.016 | s |  |\n| dx | derapata massima | 5.97 | ° |  |\n| dx | rotta girata in tutto | 18.91 | ° |  |\n| dx | tempo di assestamento dopo il rilascio | 2.224 | s | tempo dopo il quale rollio e imbardata restano sotto 5° e 5°/s (definizione del lotto L2) |\n| dx | rollio libero: picchi contati | 5 |  |  |\n| dx | rollio libero: periodo | 4.94 | s |  |\n| dx | rollio libero: smorzamento | 0.153 |  |  |\n| dx | rollio libero: prima escursione picco-picco | 10.236 | ° |  |\n| dx | imbardata libero: picchi contati | 6 |  |  |\n| dx | imbardata libero: periodo | 4.128 | s |  |\n| dx | imbardata libero: smorzamento | 0.236 |  |  |\n| dx | imbardata libero: prima escursione picco-picco | 33.489 | °/s |  |\n| dx | energia specifica, fine meno inizio | -191.917 | J/kg |  |\n| dx | energia specifica, risalita massima | 0 | J/kg |  |\n| sx | rollio massimo dal lato del comando | -13.301 | ° |  |\n| sx | rollio massimo dal lato opposto | 4.571 | ° |  |\n| sx | rateo di rollio massimo | -19.906 | °/s |  |\n| sx | rateo di imbardata massimo dal lato del comando | -26.648 | °/s |  |\n| sx | rateo di imbardata massimo dal lato opposto | 11.594 | °/s |  |\n| sx | tempo del picco di imbardata dall'inizio del comando | 1.016 | s |  |\n| sx | derapata massima | 5.97 | ° |  |\n| sx | rotta girata in tutto | -18.91 | ° |  |\n| sx | tempo di assestamento dopo il rilascio | 2.224 | s | tempo dopo il quale rollio e imbardata restano sotto 5° e 5°/s (definizione del lotto L2) |\n| sx | rollio libero: picchi contati | 5 |  |  |\n| sx | rollio libero: periodo | 4.94 | s |  |\n| sx | rollio libero: smorzamento | 0.153 |  |  |\n| sx | rollio libero: prima escursione picco-picco | 10.236 | ° |  |\n| sx | imbardata libero: picchi contati | 6 |  |  |\n| sx | imbardata libero: periodo | 4.128 | s |  |\n| sx | imbardata libero: smorzamento | 0.236 |  |  |\n| sx | imbardata libero: prima escursione picco-picco | 33.489 | °/s |  |\n| sx | energia specifica, fine meno inizio | -191.917 | J/kg |  |\n| sx | energia specifica, risalita massima | 0 | J/kg |  |\n| specchio | errore di specchio massimo | 0 | misto (°, °/s, m/s, km/h) |  |\n"
+ },
+ "dati": false,
+ "importato": "2026-12-15T01:18:54"
+}
