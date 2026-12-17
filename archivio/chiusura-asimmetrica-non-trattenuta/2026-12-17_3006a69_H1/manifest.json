@@ -1,0 +1,97 @@
+{
+ "manovra": "chiusura-asimmetrica-non-trattenuta",
+ "id": "2026-12-17_3006a69_H1",
+ "versione": {
+  "commit": "3006a69",
+  "data": "2026-12-17",
+  "ora": "23:53",
+  "branch": "",
+  "worktree": "ParagliderSim-prove",
+  "modifiche": false,
+  "label": "notte-3006a69",
+  "descrizione": "Giro completo di tutte le prove automatiche sul main del 17 dicembre sera (3006a69): stoffa libera, pressione dei cassoni a 2,6, pilota e cordini fermi, bretelle come costruite. Nessuna modifica al motore: è la fotografia di partenza dopo la pulizia dei piani, da confrontare con le pubblicazioni precedenti delle stesse manovre. Guardare soprattutto virate, pendolate, orecchie e chiusure, cioè le manovre della consegna del 15 gennaio.",
+  "lotto": "H1"
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "stoffa_125Hz": "stoffa libera 125 Hz",
+    "hybrid_125Hz": "Hybrid 125 Hz",
+    "hybrid_500Hz": "Hybrid 500 Hz",
+    "multistrip_500Hz": "MultiStrip 500 Hz"
+   }
+  },
+  {
+   "key": "lato",
+   "label": "Lato chiuso",
+   "valori": {
+    "destra": "destra 75 %",
+    "sinistra": "sinistra 75 %"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-stoffa-125hz-lato-destra",
+   "file": "H1_stoffa_125Hz",
+   "param": {
+    "motore": "stoffa_125Hz",
+    "lato": "destra"
+   },
+   "misure": {
+    "pitchMax": 16.656,
+    "pitchMin": -74.462,
+    "pitchSwing": 91.118,
+    "gammaMax": 7.026,
+    "gammaMin": -61.104,
+    "altGain": 0.0,
+    "tasMin": 32.881,
+    "tasMax": 74.615,
+    "vzMin": -15.226,
+    "gMin": 0.585,
+    "gMax": 2.549,
+    "stallMax": 0.726,
+    "rollMax": 91.627,
+    "headingAbs": 607.544,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 26.45
+  },
+  {
+   "id": "motore-stoffa-125hz-lato-sinistra",
+   "file": "H1_stoffa_125Hz_mirror",
+   "param": {
+    "motore": "stoffa_125Hz",
+    "lato": "sinistra"
+   },
+   "misure": {
+    "pitchMax": 8.9,
+    "pitchMin": -74.196,
+    "pitchSwing": 83.096,
+    "gammaMax": 1.365,
+    "gammaMin": -61.761,
+    "altGain": 0.0,
+    "tasMin": 36.006,
+    "tasMax": 78.567,
+    "vzMin": -17.695,
+    "gMin": 0.585,
+    "gMax": 2.884,
+    "stallMax": 0.733,
+    "rollMax": 121.435,
+    "headingAbs": 945.22,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 26.45
+  }
+ ],
+ "rapporti": {
+  "H1_asimm_75": "# H1: chiusura asimmetrica 75%, stoffa libera e motori di confronto\n\nChiusura asimmetrica destra 75 % (Instructor.RightCollapseRatio) per 1.5 s, poi 25 s a mani alzate.\n- stoffa_125Hz: wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera\n- stoffa_125Hz (sinistra): wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera\n\nApertura aperta: frazione dei 10 tratti di apertura con chiusura media delle celle < 0.15. 90% e completa (tratti): dal primo istante in cui l'apertura aperta resta ≥ 90% (o 100%) di quella in trim fino alla fine. Completa (celle): tutte le celle sotto 0.1 fino alla fine (definizione L6). Picco: istante di minima apertura aperta, dall'inizio della chiusura. Tessuto lato chiuso: ClothWorldFlightAdapter.CurrentRight/LeftCollapseRatio (media del semiala) a +2, +5, +11 s dal rilascio.\n\n## Riapertura\n\n| Variante | Aperto in trim | Chiusura max | Apertura aperta min | Picco s | 90% dal rilascio s | 90% dal picco s | Completa (tratti) s | Completa (celle < 0,10) s | Tratti centro→estremità s | Ordine | Tessuto lato chiuso a +2/+5/+11 s | Chiusura max a fine |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| stoffa_125Hz | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.50 | 0.00 | 0.00 | mai · mai · mai · mai · mai | incompleta | 0.00/0.00/0.00 | 0.00 |\n| stoffa_125Hz (sinistra) | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.50 | 0.00 | 0.00 | mai · mai · mai · mai · mai | incompleta | 0.00/0.00/0.00 | 0.00 |\n\n## Volo\n\n| Variante | Rotta induzione ° | Rotta fino ad assest. ° | Rotta uscita 25 s ° | |Roll| max ° | Pitch min ° | Pitch max ° | G max induzione | G max uscita | Vz min | Assest. lat. s | Mirror |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| stoffa_125Hz | 39 | 545 | 545 | 91.6 | -74.5 | 16.7 | 1.30 | 2.55 | -15.23 | mai | 1.6E+002 |\n| stoffa_125Hz (sinistra) | 38 | 884 | 883 | 121.4 | -74.2 | 8.9 | 1.30 | 2.88 | -17.70 | 19.9 | 1.6E+002 |\n"
+ },
+ "dati": false,
+ "importato": "2026-12-18T00:11:39"
+}

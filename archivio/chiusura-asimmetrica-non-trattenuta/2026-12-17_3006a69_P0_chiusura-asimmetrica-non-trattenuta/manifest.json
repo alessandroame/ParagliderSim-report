@@ -1,0 +1,57 @@
+{
+ "manovra": "chiusura-asimmetrica-non-trattenuta",
+ "id": "2026-12-17_3006a69_P0_chiusura-asimmetrica-non-trattenuta",
+ "versione": {
+  "commit": "3006a69",
+  "data": "2026-12-17",
+  "ora": "23:53",
+  "branch": "",
+  "worktree": "ParagliderSim-prove",
+  "modifiche": false,
+  "label": "notte-3006a69",
+  "nota": "P0: misura dell'aria nelle celle, nessuna modifica al volo",
+  "descrizione": "Giro completo di tutte le prove automatiche sul main del 17 dicembre sera (3006a69): stoffa libera, pressione dei cassoni a 2,6, pilota e cordini fermi, bretelle come costruite. Nessuna modifica al motore: è la fotografia di partenza dopo la pulizia dei piani, da confrontare con le pubblicazioni precedenti delle stesse manovre. Guardare soprattutto virate, pendolate, orecchie e chiusure, cioè le manovre della consegna del 15 gennaio.",
+  "lotto": "P0_chiusura-asimmetrica-non-trattenuta"
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera collapseGesture=on",
+ "parametri": [
+  {
+   "key": "peso",
+   "label": "Peso in volo",
+   "unit": "kg"
+  }
+ ],
+ "passate": [
+  {
+   "id": "peso-88-5",
+   "file": "chiusura-asimmetrica-non-trattenuta_P0_88_5kg",
+   "param": {
+    "peso": "88.5"
+   },
+   "misure": {
+    "pitchMax": 19.534,
+    "pitchMin": -66.346,
+    "pitchSwing": 85.88,
+    "gammaMax": 12.362,
+    "gammaMin": -54.835,
+    "altGain": 0.0,
+    "tasMin": 32.948,
+    "tasMax": 69.708,
+    "vzMin": -13.727,
+    "gMin": 0.603,
+    "gMax": 2.504,
+    "stallMax": 0.72,
+    "rollMax": 59.559,
+    "headingAbs": 452.458
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera collapseGesture=on",
+   "durata": 21.48,
+   "dati": "passate/peso-88-5.json.gz"
+  }
+ ],
+ "rapporti": {
+  "P0_chiusura-asimmetrica-non-trattenuta": "# P0, aria nelle celle: chiusura-asimmetrica-non-trattenuta\n\nUn file `*_celle.csv` per passata: una riga per cella ogni 0,1 s. Le colonne `kg_*` sono l'aria passata in quell'intervallo.\n\n- 88.5 kg: inizio manovra a t = 14.0 s\n"
+ },
+ "dati": true,
+ "importato": "2026-12-18T00:11:47"
+}

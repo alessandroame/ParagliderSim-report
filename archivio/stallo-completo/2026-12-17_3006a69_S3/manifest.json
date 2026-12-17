@@ -1,0 +1,158 @@
+{
+ "manovra": "stallo-completo",
+ "id": "2026-12-17_3006a69_S3",
+ "versione": {
+  "commit": "3006a69",
+  "data": "2026-12-17",
+  "ora": "23:58",
+  "branch": "",
+  "worktree": "ParagliderSim-prove",
+  "modifiche": false,
+  "label": "notte-3006a69",
+  "nota": "Azione del freno: freno di prima contro freno nuovo, tarato sui punti fermi EN-A (mani alte 37-38, speedbar ~48, caduta minima con poco freno, stallo vicino al fondo) e su una vela che va indietro di circa 30 gradi in una frenata decisa.",
+  "descrizione": "Giro completo di tutte le prove automatiche sul main del 17 dicembre sera (3006a69): stoffa libera, pressione dei cassoni a 2,6, pilota e cordini fermi, bretelle come costruite. Nessuna modifica al motore: è la fotografia di partenza dopo la pulizia dei piani, da confrontare con le pubblicazioni precedenti delle stesse manovre. Guardare soprattutto virate, pendolate, orecchie e chiusure, cioè le manovre della consegna del 15 gennaio.",
+  "lotto": "S3"
+ },
+ "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "freno-vecchio": "freno di prima (soprattutto resistenza)",
+    "freno-nuovo": "freno nuovo (più portanza, resistenza tardiva)"
+   }
+  },
+  {
+   "key": "prova",
+   "label": "Prova",
+   "valori": {
+    "attivo": "pilota attivo: tenuto 3 s, rilascio con la vela dietro",
+    "registrato": "comandi registrati dal pilota"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-freno-vecchio-prova-attivo",
+   "file": "S3_stallo_attivo_freno_vecchio",
+   "param": {
+    "motore": "freno-vecchio",
+    "prova": "attivo"
+   },
+   "misure": {
+    "pitchMax": 29.005,
+    "pitchMin": -58.533,
+    "pitchSwing": 87.538,
+    "gammaMax": 14.267,
+    "gammaMin": -68.82,
+    "altGain": 0.0,
+    "tasMin": 20.427,
+    "tasMax": 56.681,
+    "vzMin": -11.144,
+    "gMin": 0.364,
+    "gMax": 2.016,
+    "stallMax": 0.983,
+    "rollMax": 3.538,
+    "headingAbs": 8.242,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 21.94,
+   "dati": "passate/motore-freno-vecchio-prova-attivo.json.gz",
+   "mesh": "passate/motore-freno-vecchio-prova-attivo.mesh.gz"
+  },
+  {
+   "id": "motore-freno-nuovo-prova-attivo",
+   "file": "S3_stallo_attivo_freno_nuovo",
+   "param": {
+    "motore": "freno-nuovo",
+    "prova": "attivo"
+   },
+   "misure": {
+    "pitchMax": 29.005,
+    "pitchMin": -58.533,
+    "pitchSwing": 87.538,
+    "gammaMax": 14.267,
+    "gammaMin": -68.82,
+    "altGain": 0.0,
+    "tasMin": 20.427,
+    "tasMax": 56.681,
+    "vzMin": -11.144,
+    "gMin": 0.364,
+    "gMax": 2.016,
+    "stallMax": 0.983,
+    "rollMax": 3.538,
+    "headingAbs": 8.242,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 21.94,
+   "dati": "passate/motore-freno-nuovo-prova-attivo.json.gz",
+   "mesh": "passate/motore-freno-nuovo-prova-attivo.mesh.gz"
+  },
+  {
+   "id": "motore-freno-vecchio-prova-registrato",
+   "file": "S3_stallo_registrato_freno_vecchio",
+   "param": {
+    "motore": "freno-vecchio",
+    "prova": "registrato"
+   },
+   "misure": {
+    "pitchMax": 29.276,
+    "pitchMin": -34.156,
+    "pitchSwing": 63.432,
+    "gammaMax": 12.192,
+    "gammaMin": -43.192,
+    "altGain": 0.0,
+    "tasMin": 19.899,
+    "tasMax": 52.992,
+    "vzMin": -7.1,
+    "gMin": 0.587,
+    "gMax": 1.663,
+    "stallMax": 0.291,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=3",
+   "durata": 30.96,
+   "dati": "passate/motore-freno-vecchio-prova-registrato.json.gz",
+   "mesh": "passate/motore-freno-vecchio-prova-registrato.mesh.gz"
+  },
+  {
+   "id": "motore-freno-nuovo-prova-registrato",
+   "file": "S3_stallo_registrato_freno_nuovo",
+   "param": {
+    "motore": "freno-nuovo",
+    "prova": "registrato"
+   },
+   "misure": {
+    "pitchMax": 29.276,
+    "pitchMin": -34.156,
+    "pitchSwing": 63.432,
+    "gammaMax": 12.192,
+    "gammaMin": -43.192,
+    "altGain": 0.0,
+    "tasMin": 19.899,
+    "tasMax": 52.992,
+    "vzMin": -7.1,
+    "gMin": 0.587,
+    "gMax": 1.663,
+    "stallMax": 0.291,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=85.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=3",
+   "durata": 30.96,
+   "dati": "passate/motore-freno-nuovo-prova-registrato.json.gz",
+   "mesh": "passate/motore-freno-nuovo-prova-registrato.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "S3_abbattimento": "# S3 — Stallo completo e uscita: quanto si abbatte la vela\n\nVela scuola, 85 kg, stoffa libera 125 Hz. Il *pilota attivo* frena e rilascia guardando la vela (rilascio quando la vela smette di andare indietro; nella sequenza frena di nuovo quando la vela è tornata sopra la testa); *comandi registrati* sono i freni del pilota nel simulatore, ripetuti tali e quali: su un motore diverso arrivano fuori tempo, quindi dicono meno delle prove col pilota attivo.\n\n| Prova | Motore | Pitch max ° | Pitch min ° | Escursione ° | Rotazione in avanti max °/s | G min | G max | Velocità min km/h | Velocità max km/h | Chiusura max |\n| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| pilota attivo: tenuto 3 s, rilascio con la vela dietro | freno-vecchio | 29.0 | -58.5 | 87.5 | -69 | 0.36 | 2.02 | 20.4 | 56.7 | 0.00 |\n| pilota attivo: tenuto 3 s, rilascio con la vela dietro | freno-nuovo | 29.0 | -58.5 | 87.5 | -69 | 0.36 | 2.02 | 20.4 | 56.7 | 0.00 |\n| comandi registrati dal pilota | freno-vecchio | 29.3 | -34.2 | 63.4 | -46 | 0.58 | 1.66 | 19.9 | 53.0 | 0.00 |\n| comandi registrati dal pilota | freno-nuovo | 29.3 | -34.2 | 63.4 | -46 | 0.58 | 1.66 | 19.9 | 53.0 | 0.00 |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-18T00:12:12"
+}
