@@ -1,0 +1,90 @@
+{
+ "manovra": "impulso-freno",
+ "id": "2026-12-18_3006a69_impulso-freno_quiete-oggi",
+ "versione": {
+  "commit": "3006a69",
+  "data": "2026-12-18",
+  "ora": "09:58",
+  "branch": "",
+  "worktree": "ParagliderSim-prove",
+  "modifiche": false,
+  "label": "notte-3006a69-forma",
+  "nota": "Solo misura: quanto si muovono il pilota (rispetto alla vela), i nodi dei cordini e la pancia disegnata dei cordini a trim in aria calma, durante il gesto e dopo.",
+  "descrizione": "Giro completo di tutte le prove automatiche sul main del 17 dicembre sera (3006a69): stoffa libera, pressione dei cassoni a 2,6, pilota e cordini fermi, bretelle come costruite. Nessuna modifica al motore: è la fotografia di partenza dopo la pulizia dei piani e dell'archivio. Ogni passata ha la forma della vela, quindi la vela si vede muovere in tutte le manovre. Guardare soprattutto virate, pendolate, orecchie e chiusure, cioè le manovre della consegna del 15 gennaio.",
+  "lotto": "impulso-freno_quiete-oggi"
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera",
+ "parametri": [
+  {
+   "key": "impostazioni",
+   "label": "Impostazioni"
+  },
+  {
+   "key": "lato",
+   "label": "Lato del freno"
+  }
+ ],
+ "passate": [
+  {
+   "id": "impostazioni-motore-com-lato-dx",
+   "file": "impulso-freno_quiete-oggi-dx",
+   "param": {
+    "impostazioni": "motore com'è",
+    "lato": "dx"
+   },
+   "misure": {
+    "pitchMax": 5.631,
+    "pitchMin": -11.173,
+    "pitchSwing": 16.804,
+    "gammaMax": -1.142,
+    "gammaMin": -16.099,
+    "altGain": 0.0,
+    "tasMin": 34.663,
+    "tasMax": 43.492,
+    "vzMin": -2.984,
+    "gMin": 0.802,
+    "gMax": 1.196,
+    "stallMax": 0.086,
+    "rollMax": 15.018,
+    "headingAbs": 26.209
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera",
+   "durata": 15.96,
+   "dati": "passate/impostazioni-motore-com-lato-dx.json.gz",
+   "mesh": "passate/impostazioni-motore-com-lato-dx.mesh.gz"
+  },
+  {
+   "id": "impostazioni-motore-com-lato-sx",
+   "file": "impulso-freno_quiete-oggi-sx",
+   "param": {
+    "impostazioni": "motore com'è",
+    "lato": "sx"
+   },
+   "misure": {
+    "pitchMax": 5.631,
+    "pitchMin": -11.173,
+    "pitchSwing": 16.804,
+    "gammaMax": -1.142,
+    "gammaMin": -16.099,
+    "altGain": 0.0,
+    "tasMin": 34.663,
+    "tasMax": 43.492,
+    "vzMin": -2.984,
+    "gMin": 0.802,
+    "gMax": 1.196,
+    "stallMax": 0.086,
+    "rollMax": 15.018,
+    "headingAbs": 26.209
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera",
+   "durata": 15.96,
+   "dati": "passate/impostazioni-motore-com-lato-sx.json.gz",
+   "mesh": "passate/impostazioni-motore-com-lato-sx.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "impulso-freno_quiete-oggi": "# Quiete di pilota e cordini, passata «oggi», manovra impulso-freno\n\n- motore stoffa, vela school_ena_m.json, 88.5 kg in volo\n- impostazioni della passata: motore com'è\n- manovra: 14 s a mani alte, poi un freno al 50 % in 0,2 s tenuto fino a 1 s e rilasciato di colpo, poi 15 s a mani alte\n- finestre lette: «trim» = ultimi 6 s prima del gesto; «gesto» = mentre lo si tiene; «dopo» = da 3 s dopo il rilascio alla fine\n- assetto del pilota rispetto alla vela (gradi), tolta la tendenza; «resta» = ampiezza della seconda metà della finestra su quella della prima (sotto 1 si smorza)\n\n## Lato dx\n\n| finestra | asse del pilota | scarto | da picco a picco | frequenza | resta |\n| :--- | :--- | ---: | ---: | ---: | ---: |\n| trim | imbardata | 0.00° | 0.00° | 22.00 Hz | NaN |\n| trim | beccheggio | 0.07° | 0.20° | 0.17 Hz | 1.09 |\n| trim | rollio | 0.00° | 0.00° | 19.50 Hz | NaN |\n| gesto | imbardata | 0.33° | 1.09° | 1.01 Hz | 0.92 |\n| gesto | beccheggio | 0.20° | 0.78° | 3.02 Hz | 0.68 |\n| gesto | rollio | 0.41° | 1.53° | 2.02 Hz | 0.44 |\n| dopo | imbardata | 0.11° | 0.64° | 0.17 Hz | 0.20 |\n| dopo | beccheggio | 0.18° | 0.70° | 0.17 Hz | 0.56 |\n| dopo | rollio | 0.11° | 0.49° | 0.21 Hz | 0.12 |\n\n| finestra | cordini con pancia oltre 1 cm | pancia media | movimento mediano | movimento massimo | cordini che si muovono più di metà della loro pancia |\n| :--- | ---: | ---: | ---: | ---: | ---: |\n| trim | 0 | – | – | – | – |\n| gesto | 0 | – | – | – | – |\n| dopo | 0 | – | – | – | – |\n\n| finestra | nodi dei cordini | di lato: mediano | di lato: massimo | avanti-indietro: mediano | avanti-indietro: massimo | frequenza mediana |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: |\n| trim | 82 | 0.0 cm | 0.1 cm | 0.1 cm | 0.2 cm | 0.25 Hz |\n| gesto | 82 | 2.2 cm | 35.9 cm | 3.7 cm | 89.6 cm | 3.02 Hz |\n| dopo | 82 | 0.2 cm | 0.5 cm | 0.3 cm | 1.3 cm | 0.17 Hz |\n\n## Lato sx\n\n| finestra | asse del pilota | scarto | da picco a picco | frequenza | resta |\n| :--- | :--- | ---: | ---: | ---: | ---: |\n| trim | imbardata | 0.00° | 0.00° | 22.00 Hz | NaN |\n| trim | beccheggio | 0.07° | 0.20° | 0.17 Hz | 1.09 |\n| trim | rollio | 0.00° | 0.00° | 19.50 Hz | NaN |\n| gesto | imbardata | 0.33° | 1.09° | 1.01 Hz | 0.92 |\n| gesto | beccheggio | 0.20° | 0.78° | 3.02 Hz | 0.68 |\n| gesto | rollio | 0.41° | 1.53° | 2.02 Hz | 0.44 |\n| dopo | imbardata | 0.11° | 0.64° | 0.17 Hz | 0.20 |\n| dopo | beccheggio | 0.18° | 0.70° | 0.17 Hz | 0.56 |\n| dopo | rollio | 0.11° | 0.49° | 0.21 Hz | 0.12 |\n\n| finestra | cordini con pancia oltre 1 cm | pancia media | movimento mediano | movimento massimo | cordini che si muovono più di metà della loro pancia |\n| :--- | ---: | ---: | ---: | ---: | ---: |\n| trim | 0 | – | – | – | – |\n| gesto | 0 | – | – | – | – |\n| dopo | 0 | – | – | – | – |\n\n| finestra | nodi dei cordini | di lato: mediano | di lato: massimo | avanti-indietro: mediano | avanti-indietro: massimo | frequenza mediana |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: |\n| trim | 82 | 0.0 cm | 0.1 cm | 0.1 cm | 0.2 cm | 0.25 Hz |\n| gesto | 82 | 2.2 cm | 35.9 cm | 3.7 cm | 89.6 cm | 3.02 Hz |\n| dopo | 82 | 0.2 cm | 0.5 cm | 0.3 cm | 1.3 cm | 0.17 Hz |\n\nFile: `_pilota.csv` (assetto del pilota rispetto alla vela a ogni passo; t = 0 all'inizio dell'impulso), `_pance.csv` (pancia disegnata di ogni cordino nelle due finestre), `_nodi.csv` (quanto si sposta ogni nodo dei cordini nella terna pilota-vela).\n"
+ },
+ "dati": true,
+ "importato": "2026-12-18T10:02:54"
+}

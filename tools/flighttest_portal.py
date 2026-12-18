@@ -41,6 +41,9 @@ ARCH = os.path.join(ROOT, "archivio")
 HZ = 25.0
 MESH_Q_MM = 5
 KEEP_LAST = 3
+# Size limit of the runs of the whole archive, in MB. Above it the oldest runs are deleted, measures included.
+# FLIGHTTEST_ARCHIVIO_MAX_MB overrides it for one command.
+MAX_DATA_MB = 400
 
 COLS = ["cmdBrakeL", "cmdBrakeR", "cmdWs", "cmdSb", "rollDeg", "pitchDeg", "headingDeg", "rollRate", "pitchRate", "yawRate",
         "tasKmh", "vz", "loadG", "stallL", "stallR", "collapseMax", "clothCollapseL", "clothCollapseR",
@@ -315,28 +318,82 @@ def run_time(m):
     return v.get("ora") or (imp[11:16] if imp[:10] == v["data"] else None)
 
 
+def data_bytes(path):
+    total = 0
+    for base, _, files in os.walk(os.path.join(os.path.dirname(path), "passate")):
+        total += sum(os.path.getsize(os.path.join(base, f)) for f in files)
+    return total
+
+
+def drop_data(path, m):
+    """Removes the data files of one run and keeps its manifest with the measures."""
+    shutil.rmtree(os.path.join(os.path.dirname(path), "passate"), ignore_errors=True)
+    m["dati"] = False
+    for p in m["passate"]:
+        p.pop("dati", None)
+        p.pop("mesh", None)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(m, f, ensure_ascii=False, indent=1)
+
+
+def dir_bytes(folder):
+    total = 0
+    for base, _, files in os.walk(folder):
+        total += sum(os.path.getsize(os.path.join(base, f)) for f in files)
+    return total
+
+
+def enforce_size_limit(by_man):
+    """Above MAX_DATA_MB the oldest runs of the whole archive are deleted, measures included, oldest first.
+    Never deleted: named milestones and the newest engine version of each manoeuvre (every lot of that version)."""
+    limit = float(os.environ.get("FLIGHTTEST_ARCHIVIO_MAX_MB") or MAX_DATA_MB) * 1024 * 1024
+    order = lambda m: (m["versione"]["data"], run_time(m) or "", m.get("importato") or "", m["id"])
+    runs, protected = [], set()
+    for man, items in by_man.items():
+        if items:
+            newest = max(items, key=lambda pm: order(pm[1]))[1]["versione"]["commit"]
+            protected |= {pm[0] for pm in items if pm[1]["versione"]["commit"] == newest}
+        protected |= {pm[0] for pm in items if pm[1]["versione"].get("tappa")}
+        runs += [(order(m), path, m, man) for path, m in items]
+    sizes = {path: dir_bytes(os.path.dirname(path)) for _, path, _, _ in runs}
+    total = sum(sizes.values())
+    for _, path, m, man in sorted(runs, key=lambda r: r[0]):
+        if total <= limit:
+            break
+        if path in protected:
+            continue
+        shutil.rmtree(os.path.dirname(path), ignore_errors=True)
+        total -= sizes[path]
+        print("esecuzione eliminata per il limite di %d MB: %s/%s" % (limit / 1048576, man, m["id"]))
+    print("archivio: %.0f MB (limite %d MB)" % (total / 1048576, limit / 1048576))
+    if total > limit:
+        print("ATTENZIONE: sopra il limite anche dopo la pulizia: restano solo le versioni più recenti e le tappe")
+
+
 def cmd_build():
     by_man = {}
     for path, m in manifests():
         by_man.setdefault(m["manovra"], []).append((path, m))
-    # Retention: data files only for the last KEEP_LAST versions, named milestones and the first Hybrid version.
+    # Retention: data files only for the last KEEP_LAST engine versions, named milestones and the first Hybrid version.
     for man, items in by_man.items():
         items.sort(key=lambda pm: (pm[1]["versione"]["data"], run_time(pm[1]) or "", pm[1].get("importato") or "", pm[1]["id"]))
         hybrid = [pm for pm in items if "engine=Hybrid" in (pm[1].get("config") or "")]
-        keep = {pm[0] for pm in items[-KEEP_LAST:]} | {pm[0] for pm in items if pm[1]["versione"].get("tappa")}
+        # "Last versions" means engine versions, not runs: one version can publish several lots of the same manoeuvre.
+        recent = []
+        for pm in reversed(items):
+            c = pm[1]["versione"]["commit"]
+            if c not in recent:
+                recent.append(c)
+        recent = set(recent[:KEEP_LAST])
+        keep = {pm[0] for pm in items if pm[1]["versione"]["commit"] in recent} | {pm[0] for pm in items if pm[1]["versione"].get("tappa")}
         if hybrid:
             keep.add(hybrid[0][0])
         for path, m in items:
             if path in keep or not m.get("dati"):
                 continue
-            shutil.rmtree(os.path.join(os.path.dirname(path), "passate"), ignore_errors=True)
-            m["dati"] = False
-            for p in m["passate"]:
-                p.pop("dati", None)
-                p.pop("mesh", None)
-            with open(path, "w", encoding="utf-8") as f:
-                json.dump(m, f, ensure_ascii=False, indent=1)
+            drop_data(path, m)
             print("dati tolti (restano le misure): %s/%s" % (man, m["id"]))
+    enforce_size_limit(by_man)
     index = {"catalogo": load_catalog(), "misure": {k: {"label": l, "unit": u} for k, (l, u) in MISURE.items()},
              "esecuzioni": [], "generato": datetime.datetime.now().isoformat(timespec="seconds")}
     for path, m in manifests():

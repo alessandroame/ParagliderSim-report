@@ -1,0 +1,101 @@
+{
+ "manovra": "smorzamento-rollio",
+ "id": "2026-12-18_3006a69_G2d",
+ "versione": {
+  "commit": "3006a69",
+  "data": "2026-12-18",
+  "ora": "09:56",
+  "branch": "",
+  "worktree": "ParagliderSim-prove",
+  "modifiche": false,
+  "label": "notte-3006a69-forma",
+  "nota": "Prove a gradini, gradino 2: G2d — Rollio: oscillazione libera e smorzamento. motore stoffa, vela school_ena_m.json, 88.5 kg in volo.",
+  "descrizione": "Giro completo di tutte le prove automatiche sul main del 17 dicembre sera (3006a69): stoffa libera, pressione dei cassoni a 2,6, pilota e cordini fermi, bretelle come costruite. Nessuna modifica al motore: è la fotografia di partenza dopo la pulizia dei piani e dell'archivio. Ogni passata ha la forma della vela, quindi la vela si vede muovere in tutte le manovre. Guardare soprattutto virate, pendolate, orecchie e chiusure, cioè le manovre della consegna del 15 gennaio.",
+  "lotto": "G2d"
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "hybrid": "Hybrid (motore a strisce + stoffa guidata; tolto)",
+    "strisce": "motore a strisce da solo (tolto)",
+    "stoffa": "stoffa libera (la vela di stoffa porta il pilota)"
+   }
+  },
+  {
+   "key": "lato",
+   "label": "Lato",
+   "valori": {
+    "dx": "destra",
+    "sx": "sinistra"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-stoffa-lato-dx",
+   "file": "G2d_smorzamento-rollio_dx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "lato": "dx"
+   },
+   "misure": {
+    "pitchMax": -1.282,
+    "pitchMin": -3.028,
+    "pitchSwing": 1.746,
+    "gammaMax": -6.15,
+    "gammaMin": -8.243,
+    "altGain": 0.0,
+    "tasMin": 39.084,
+    "tasMax": 39.595,
+    "vzMin": -1.561,
+    "gMin": 0.916,
+    "gMax": 1.122,
+    "stallMax": 0.0,
+    "rollMax": 11.57,
+    "headingAbs": 18.916,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 15.46,
+   "dati": "passate/motore-stoffa-lato-dx.json.gz",
+   "mesh": "passate/motore-stoffa-lato-dx.mesh.gz"
+  },
+  {
+   "id": "motore-stoffa-lato-sx",
+   "file": "G2d_smorzamento-rollio_sx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "lato": "sx"
+   },
+   "misure": {
+    "pitchMax": -1.282,
+    "pitchMin": -3.028,
+    "pitchSwing": 1.746,
+    "gammaMax": -6.15,
+    "gammaMin": -8.243,
+    "altGain": 0.0,
+    "tasMin": 39.084,
+    "tasMax": 39.595,
+    "vzMin": -1.561,
+    "gMin": 0.916,
+    "gMax": 1.122,
+    "stallMax": 0.0,
+    "rollMax": 11.57,
+    "headingAbs": 18.916,
+    "collapseMax": 0.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 15.46,
+   "dati": "passate/motore-stoffa-lato-sx.json.gz",
+   "mesh": "passate/motore-stoffa-lato-sx.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "G2d_rollio-oscillazione": "# G2d — Rollio: oscillazione libera e smorzamento\n\nGradino 2, prova `G2d_rollio-oscillazione`, manovra del catalogo `smorzamento-rollio`. Motore stoffa, vela school_ena_m.json, 88.5 kg in volo, aria calma.\n\nGesto: da mani alte, tutto il peso da un lato in 0,3 s, tenuto fino a 1,5 s, poi peso al centro di colpo e mani alte 14 s: il rollio iniziale è quello che il colpo di peso lascia. Destra e sinistra. Soglia del rilevatore di picchi 0,5° (o °/s). Il rollio lo giudica il pilota.\n\nSono misure, non giudizi: si confrontano con un'altra versione con `python tools/confronta_gradini.py`.\n\n| Passata | Grandezza | Valore | Unità | Nota |\n| :--- | :--- | ---: | :--- | :--- |\n| dx | rollio massimo dal lato del comando | 11.57 | ° |  |\n| dx | rollio massimo dal lato opposto | -4.822 | ° |  |\n| dx | rateo di rollio massimo | 16.615 | °/s |  |\n| dx | rateo di imbardata massimo dal lato del comando | 8.324 | °/s |  |\n| dx | rateo di imbardata massimo dal lato opposto | -2.648 | °/s |  |\n| dx | tempo del picco di imbardata dall'inizio del comando | 1.92 | s |  |\n| dx | derapata massima | 1.795 | ° |  |\n| dx | rotta girata in tutto | 15.025 | ° |  |\n| dx | tempo di assestamento dopo il rilascio | 2.176 | s | tempo dopo il quale rollio e imbardata restano sotto 5° e 5°/s (definizione del lotto L2) |\n| dx | rollio libero: picchi contati | 6 |  |  |\n| dx | rollio libero: periodo | 3.939 | s |  |\n| dx | rollio libero: smorzamento | -0.051 |  |  |\n| dx | rollio libero: prima escursione picco-picco | 1.597 | ° |  |\n| dx | energia specifica, fine meno inizio | -198.302 | J/kg |  |\n| dx | energia specifica, risalita massima | 0 | J/kg |  |\n| sx | rollio massimo dal lato del comando | -11.57 | ° |  |\n| sx | rollio massimo dal lato opposto | 4.822 | ° |  |\n| sx | rateo di rollio massimo | -16.615 | °/s |  |\n| sx | rateo di imbardata massimo dal lato del comando | -8.324 | °/s |  |\n| sx | rateo di imbardata massimo dal lato opposto | 2.648 | °/s |  |\n| sx | tempo del picco di imbardata dall'inizio del comando | 1.92 | s |  |\n| sx | derapata massima | 1.795 | ° |  |\n| sx | rotta girata in tutto | -15.025 | ° |  |\n| sx | tempo di assestamento dopo il rilascio | 2.176 | s | tempo dopo il quale rollio e imbardata restano sotto 5° e 5°/s (definizione del lotto L2) |\n| sx | rollio libero: picchi contati | 6 |  |  |\n| sx | rollio libero: periodo | 3.939 | s |  |\n| sx | rollio libero: smorzamento | -0.051 |  |  |\n| sx | rollio libero: prima escursione picco-picco | 1.597 | ° |  |\n| sx | energia specifica, fine meno inizio | -198.302 | J/kg |  |\n| sx | energia specifica, risalita massima | 0 | J/kg |  |\n| specchio | errore di specchio massimo | 0 | misto (°, °/s, m/s, km/h) |  |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-18T10:01:56"
+}
