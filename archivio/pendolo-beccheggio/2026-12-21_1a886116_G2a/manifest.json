@@ -1,0 +1,138 @@
+{
+ "manovra": "pendolo-beccheggio",
+ "id": "2026-12-21_1a886116_G2a",
+ "versione": {
+  "commit": "1a886116",
+  "data": "2026-12-21",
+  "ora": "13:58",
+  "branch": "main",
+  "worktree": "ParagliderSim",
+  "modifiche": false,
+  "label": "pluto4s-regolazioni-pilota",
+  "nota": "Prove a gradini, gradino 2: pompata. motore stoffa, vela pluto_aame.json, 88.5 kg in volo.",
+  "descrizione": "Manovre della Fase 1 sulla Pluto 4 S con le regolazioni del pilota, 88,5 kg. Il motore è quello di sempre: cambia la vela, che finora nelle prove era la scuola M. Guardare: virata a freno e a peso, pompata, spirale, orecchie. Le chiusure e lo stallo sono la parte debole: dopo la frontale la vela non riparte, dopo l'asimmetrica al 50% si rovescia.",
+  "lotto": "G2a"
+ },
+ "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "hybrid": "Hybrid (motore a strisce + stoffa guidata; tolto)",
+    "strisce": "motore a strisce da solo (tolto)",
+    "stoffa": "stoffa libera (la vela di stoffa porta il pilota)"
+   }
+  },
+  {
+   "key": "pilota",
+   "label": "Pilota",
+   "valori": {
+    "attivo": "rilascia quando la vela smette di andare indietro",
+    "fisso": "comandi a tempo fisso"
+   }
+  },
+  {
+   "key": "freni",
+   "label": "Freni",
+   "unit": "%"
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-stoffa-pilota-attivo-freni-60",
+   "file": "G2a_pendolo-beccheggio_attivo-60_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "pilota": "attivo",
+    "freni": "60"
+   },
+   "misure": {
+    "pitchMax": 24.005,
+    "pitchMin": -40.505,
+    "pitchSwing": 64.51,
+    "gammaMax": 13.909,
+    "gammaMin": -43.0,
+    "altGain": 0.0,
+    "tasMin": 21.893,
+    "tasMax": 56.701,
+    "vzMin": -8.308,
+    "gMin": 0.533,
+    "gMax": 1.71,
+    "stallMax": 0.074,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.151
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 20.98,
+   "dati": "passate/motore-stoffa-pilota-attivo-freni-60.json.gz",
+   "mesh": "passate/motore-stoffa-pilota-attivo-freni-60.mesh.gz"
+  },
+  {
+   "id": "motore-stoffa-pilota-attivo-freni-80",
+   "file": "G2a_pendolo-beccheggio_attivo-80_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "pilota": "attivo",
+    "freni": "80"
+   },
+   "misure": {
+    "pitchMax": 25.239,
+    "pitchMin": -39.472,
+    "pitchSwing": 64.711,
+    "gammaMax": 13.473,
+    "gammaMin": -42.071,
+    "altGain": 0.0,
+    "tasMin": 23.649,
+    "tasMax": 56.359,
+    "vzMin": -8.134,
+    "gMin": 0.534,
+    "gMax": 1.691,
+    "stallMax": 0.426,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.168
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 20.98,
+   "dati": "passate/motore-stoffa-pilota-attivo-freni-80.json.gz",
+   "mesh": "passate/motore-stoffa-pilota-attivo-freni-80.mesh.gz"
+  },
+  {
+   "id": "motore-stoffa-pilota-fisso-freni-80",
+   "file": "G2a_pendolo-beccheggio_fisso-80_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "pilota": "fisso",
+    "freni": "80"
+   },
+   "misure": {
+    "pitchMax": 25.239,
+    "pitchMin": -48.739,
+    "pitchSwing": 73.978,
+    "gammaMax": 17.927,
+    "gammaMin": -50.273,
+    "altGain": 0.0,
+    "tasMin": 20.323,
+    "tasMax": 59.863,
+    "vzMin": -9.76,
+    "gMin": 0.326,
+    "gMax": 1.887,
+    "stallMax": 0.44,
+    "rollMax": 0.002,
+    "headingAbs": 0.002,
+    "collapseMax": 0.331
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 18.43,
+   "dati": "passate/motore-stoffa-pilota-fisso-freni-80.json.gz",
+   "mesh": "passate/motore-stoffa-pilota-fisso-freni-80.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "G2a_pompata": "# G2a — Beccheggio: una pompata\n\nGradino 2, prova `G2a_pompata`, manovra del catalogo `pendolo-beccheggio`. Motore stoffa, vela pluto_aame.json, 88.5 kg in volo, aria calma.\n\nGesto: mani alte 1 s; i due freni insieme fino al livello in 1 s. *Pilota attivo*: tenuti finché la vela va indietro, rilasciati di colpo (0,1 s) quando smette (rateo di beccheggio a zero con la vela oltre 3° indietro; al più tardi dopo 6 s). *Fisso*: tenuti fino a 3,5 s dall'inizio della frenata e rilasciati di colpo, uguale su ogni motore e versione. Poi mani alte 14 s. Freni in percentuale della corsa utile (gioco escluso). Periodo e smorzamento: dai picchi del beccheggio dopo la picchiata massima (soglia del rilevatore di picchi 0,5°). Il gesto del pilota attivo è quello del catalogo salvo il criterio di rilascio (catalogo: quando smette di salire). Il surge lo giudica il pilota.\n\nSono misure, non giudizi: si confrontano con un'altra versione con `python tools/confronta_gradini.py`.\n\n| Passata | Grandezza | Valore | Unità | Nota |\n| :--- | :--- | ---: | :--- | :--- |\n| attivo-60 | beccheggio a trim | -2.913 | ° |  |\n| attivo-60 | durata della frenata | 2.048 | s |  |\n| attivo-60 | cabrata massima | 24.005 | ° |  |\n| attivo-60 | picchiata massima dopo il rilascio | -40.505 | ° |  |\n| attivo-60 | escursione del beccheggio | 64.51 | ° |  |\n| attivo-60 | rateo di beccheggio in avanti massimo | -51.656 | °/s |  |\n| attivo-60 | tempo dal rilascio alla picchiata massima | 1.96 | s |  |\n| attivo-60 | carico minimo | 0.533 | g |  |\n| attivo-60 | carico massimo | 1.71 | g |  |\n| attivo-60 | velocità minima | 21.732 | km/h |  |\n| attivo-60 | velocità massima | 56.701 | km/h |  |\n| attivo-60 | salita massima frenando | 1.219 | m/s |  |\n| attivo-60 | risalita massima dal punto più basso | 4.609 | m |  |\n| attivo-60 | quota di stallo massima delle semiali | 0.074 |  |  |\n| attivo-60 | chiusura massima delle celle | 0.151 |  |  |\n| attivo-60 | beccheggio libero: picchi contati | 4 |  |  |\n| attivo-60 | beccheggio libero: periodo | 6.309 | s |  |\n| attivo-60 | beccheggio libero: smorzamento | 0.129 |  |  |\n| attivo-60 | beccheggio libero: prima escursione picco-picco | 35.662 | ° |  |\n| attivo-60 | energia specifica, fine meno inizio | -316.063 | J/kg |  |\n| attivo-60 | energia specifica, risalita massima | 0.224 | J/kg |  |\n| attivo-80 | beccheggio a trim | -2.913 | ° |  |\n| attivo-80 | durata della frenata | 1.744 | s |  |\n| attivo-80 | cabrata massima | 25.24 | ° |  |\n| attivo-80 | picchiata massima dopo il rilascio | -39.474 | ° |  |\n| attivo-80 | escursione del beccheggio | 64.713 | ° |  |\n| attivo-80 | rateo di beccheggio in avanti massimo | -67.76 | °/s |  |\n| attivo-80 | tempo dal rilascio alla picchiata massima | 1.92 | s |  |\n| attivo-80 | carico minimo | 0.533 | g |  |\n| attivo-80 | carico massimo | 1.691 | g |  |\n| attivo-80 | velocità minima | 23.649 | km/h |  |\n| attivo-80 | velocità massima | 56.359 | km/h |  |\n| attivo-80 | salita massima frenando | 0.363 | m/s |  |\n| attivo-80 | risalita massima dal punto più basso | 4.437 | m |  |\n| attivo-80 | quota di stallo massima delle semiali | 0.427 |  |  |\n| attivo-80 | chiusura massima delle celle | 0.168 |  |  |\n| attivo-80 | beccheggio libero: picchi contati | 4 |  |  |\n| attivo-80 | beccheggio libero: periodo | 6.304 | s |  |\n| attivo-80 | beccheggio libero: smorzamento | 0.129 |  |  |\n| attivo-80 | beccheggio libero: prima escursione picco-picco | 34.876 | ° |  |\n| attivo-80 | energia specifica, fine meno inizio | -324.744 | J/kg |  |\n| attivo-80 | energia specifica, risalita massima | 0.217 | J/kg |  |\n| fisso-80 | beccheggio a trim | -2.913 | ° |  |\n| fisso-80 | durata della frenata | 3.504 | s |  |\n| fisso-80 | cabrata massima | 25.24 | ° |  |\n| fisso-80 | picchiata massima dopo il rilascio | -48.739 | ° |  |\n| fisso-80 | escursione del beccheggio | 73.978 | ° |  |\n| fisso-80 | rateo di beccheggio in avanti massimo | -91.412 | °/s |  |\n| fisso-80 | tempo dal rilascio alla picchiata massima | 1.224 | s |  |\n| fisso-80 | carico minimo | 0.326 | g |  |\n| fisso-80 | carico massimo | 1.887 | g |  |\n| fisso-80 | velocità minima | 19.826 | km/h |  |\n| fisso-80 | velocità massima | 59.863 | km/h |  |\n| fisso-80 | salita massima frenando | 0.363 | m/s |  |\n| fisso-80 | risalita massima dal punto più basso | 6.211 | m |  |\n| fisso-80 | quota di stallo massima delle semiali | 0.44 |  |  |\n| fisso-80 | chiusura massima delle celle | 0.331 |  |  |\n| fisso-80 | beccheggio libero: picchi contati | 3 |  |  |\n| fisso-80 | beccheggio libero: periodo | 6.336 | s |  |\n| fisso-80 | beccheggio libero: smorzamento | 0.114 |  |  |\n| fisso-80 | beccheggio libero: prima escursione picco-picco | 42.987 | ° |  |\n| fisso-80 | energia specifica, fine meno inizio | -325.344 | J/kg |  |\n| fisso-80 | energia specifica, risalita massima | 0.29 | J/kg |  |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-21T14:01:54"
+}

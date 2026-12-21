@@ -1,0 +1,171 @@
+{
+ "manovra": "vite-negativa",
+ "id": "2026-12-21_1a886116_G3a",
+ "versione": {
+  "commit": "1a886116",
+  "data": "2026-12-21",
+  "ora": "13:59",
+  "branch": "main",
+  "worktree": "ParagliderSim",
+  "modifiche": false,
+  "label": "pluto4s-regolazioni-pilota",
+  "nota": "Prove a gradini, gradino 3: vite negativa, gesto proposto e non confermato dal pilota. motore stoffa, vela pluto_aame.json, 88.5 kg in volo.",
+  "descrizione": "Manovre della Fase 1 sulla Pluto 4 S con le regolazioni del pilota, 88,5 kg. Il motore è quello di sempre: cambia la vela, che finora nelle prove era la scuola M. Guardare: virata a freno e a peso, pompata, spirale, orecchie. Le chiusure e lo stallo sono la parte debole: dopo la frontale la vela non riparte, dopo l'asimmetrica al 50% si rovescia.",
+  "lotto": "G3a"
+ },
+ "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "hybrid": "Hybrid (motore a strisce + stoffa guidata; tolto)",
+    "strisce": "motore a strisce da solo (tolto)",
+    "stoffa": "stoffa libera (la vela di stoffa porta il pilota)"
+   }
+  },
+  {
+   "key": "ingresso",
+   "label": "Ingresso",
+   "valori": {
+    "trim": "da velocità di trim",
+    "lento": "da volo rallentato (freni al 50 %)"
+   }
+  },
+  {
+   "key": "lato",
+   "label": "Lato",
+   "valori": {
+    "dx": "destra",
+    "sx": "sinistra"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-stoffa-ingresso-trim-lato-dx",
+   "file": "G3a_vite-negativa_trim-dx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "ingresso": "trim",
+    "lato": "dx"
+   },
+   "misure": {
+    "pitchMax": 17.908,
+    "pitchMin": -87.464,
+    "pitchSwing": 105.372,
+    "gammaMax": 12.654,
+    "gammaMin": -77.026,
+    "altGain": 0.0,
+    "tasMin": 25.953,
+    "tasMax": 63.928,
+    "vzMin": -15.502,
+    "gMin": 0.211,
+    "gMax": 2.649,
+    "stallMax": 0.866,
+    "rollMax": 179.469,
+    "headingAbs": 868.99,
+    "collapseMax": 0.999
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 17.95,
+   "dati": "passate/motore-stoffa-ingresso-trim-lato-dx.json.gz",
+   "mesh": "passate/motore-stoffa-ingresso-trim-lato-dx.mesh.gz"
+  },
+  {
+   "id": "motore-stoffa-ingresso-trim-lato-sx",
+   "file": "G3a_vite-negativa_trim-sx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "ingresso": "trim",
+    "lato": "sx"
+   },
+   "misure": {
+    "pitchMax": 36.14,
+    "pitchMin": -87.24,
+    "pitchSwing": 123.38,
+    "gammaMax": 32.135,
+    "gammaMin": -78.38,
+    "altGain": 0.0,
+    "tasMin": 25.949,
+    "tasMax": 76.532,
+    "vzMin": -18.246,
+    "gMin": 0.216,
+    "gMax": 3.127,
+    "stallMax": 0.869,
+    "rollMax": 178.85,
+    "headingAbs": 881.156,
+    "collapseMax": 0.996
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 17.95,
+   "dati": "passate/motore-stoffa-ingresso-trim-lato-sx.json.gz",
+   "mesh": "passate/motore-stoffa-ingresso-trim-lato-sx.mesh.gz"
+  },
+  {
+   "id": "motore-stoffa-ingresso-lento-lato-dx",
+   "file": "G3a_vite-negativa_lento-dx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "ingresso": "lento",
+    "lato": "dx"
+   },
+   "misure": {
+    "pitchMax": 31.304,
+    "pitchMin": -81.485,
+    "pitchSwing": 112.789,
+    "gammaMax": 27.526,
+    "gammaMin": -68.44,
+    "altGain": 0.05,
+    "tasMin": 23.121,
+    "tasMax": 71.708,
+    "vzMin": -16.214,
+    "gMin": 0.608,
+    "gMax": 2.676,
+    "stallMax": 0.76,
+    "rollMax": 105.745,
+    "headingAbs": 655.405,
+    "collapseMax": 1.0
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 20.98,
+   "dati": "passate/motore-stoffa-ingresso-lento-lato-dx.json.gz",
+   "mesh": "passate/motore-stoffa-ingresso-lento-lato-dx.mesh.gz"
+  },
+  {
+   "id": "motore-stoffa-ingresso-lento-lato-sx",
+   "file": "G3a_vite-negativa_lento-sx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "ingresso": "lento",
+    "lato": "sx"
+   },
+   "misure": {
+    "pitchMax": 22.785,
+    "pitchMin": -79.986,
+    "pitchSwing": 102.772,
+    "gammaMax": 18.574,
+    "gammaMin": -68.299,
+    "altGain": 0.05,
+    "tasMin": 23.121,
+    "tasMax": 65.256,
+    "vzMin": -14.398,
+    "gMin": 0.685,
+    "gMax": 2.362,
+    "stallMax": 0.76,
+    "rollMax": 65.054,
+    "headingAbs": 656.302,
+    "collapseMax": 0.99
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 20.98,
+   "dati": "passate/motore-stoffa-ingresso-lento-lato-sx.json.gz",
+   "mesh": "passate/motore-stoffa-ingresso-lento-lato-sx.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "G3a_vite-negativa": "# G3a — Vite negativa (gesto proposto, da confermare dal pilota)\n\nGradino 3, prova `G3a_vite-negativa`, manovra del catalogo `vite-negativa`. Motore stoffa, vela pluto_aame.json, 88.5 kg in volo, aria calma.\n\nGesto PROPOSTO: da volo rettilineo a trim (1 s di mani alte) oppure rallentato (i due freni al 50 % della corsa utile in 1 s, tenuti fino a 4 s), un freno giù fino in fondo in un solo movimento deciso (0,2 s) mentre l'altro sale tutto; tenuto 5 s; poi mani alte di colpo per 12 s. Viene dalle sonde di vite negativa del pilota simulato (0 % / 100 % per 5 s da trim o da freni bassi) e dal video SIV di riferimento («in un unico movimento deciso», «mani alte subito»). Destra e sinistra. Se la vite non si innesca la prova lo registra e non fallisce.\n\nSono misure, non giudizi: si confrontano con un'altra versione con `python tools/confronta_gradini.py`.\n\n| Passata | Grandezza | Valore | Unità | Nota |\n| :--- | :--- | ---: | :--- | :--- |\n| trim-dx | velocità all'ingresso | 40.611 | km/h |  |\n| trim-dx | rateo di imbardata massimo verso il freno | 345.33 | °/s |  |\n| trim-dx | tempo del rateo di imbardata massimo | 2.104 | s |  |\n| trim-dx | rateo di imbardata medio negli ultimi 2 s | 149.638 | °/s |  |\n| trim-dx | rotazione con il freno tenuto | 602.288 | ° |  |\n| trim-dx | raggio minimo della traiettoria del pilota | 0.987 | m |  |\n| trim-dx | raggio minimo su semiapertura | 0.176 |  |  |\n| trim-dx | innescata | 1 | 1 = sì, 0 = no | criterio descrittivo delle sonde di vite negativa del pilota simulato (FEAT-070): raggio minimo sotto la semiapertura (5.62 m) e rotazione dal lato del freno |\n| trim-dx | velocità minima | 25.916 | km/h |  |\n| trim-dx | caduta massima | -10.036 | m/s |  |\n| trim-dx | carico minimo | 0.589 | g |  |\n| trim-dx | differenza di stallo massima, semiala frenata meno l'altra | 0.788 |  |  |\n| trim-dx | rollio massimo (valore assoluto) | 65.489 | ° |  |\n| trim-dx | chiusura massima delle celle | 0.901 |  |  |\n| trim-dx | uscita: picchiata massima | -87.464 | ° |  |\n| trim-dx | uscita: cabrata massima | 17.908 | ° |  |\n| trim-dx | uscita: rollio massimo (valore assoluto) | 179.875 | ° |  |\n| trim-dx | uscita: rotta girata | -47.579 | ° |  |\n| trim-dx | uscita: caduta massima | -15.502 | m/s |  |\n| trim-dx | uscita: carico massimo | 2.649 | g |  |\n| trim-dx | uscita: chiusura massima delle celle | 0.999 |  |  |\n| trim-dx | uscita: tempo fino alla fine dello stallo | 0 | s |  |\n| trim-dx | uscita: tempo di assestamento | 10.304 | s | rollio e imbardata sotto 5° e 5°/s (definizione del lotto L2) |\n| trim-dx | uscita: velocità finale | 41.961 | km/h |  |\n| trim-dx | uscita: caduta finale | -3.727 | m/s |  |\n| trim-dx | energia specifica, fine meno inizio | -760.486 | J/kg |  |\n| trim-dx | energia specifica, risalita massima | 0.201 | J/kg |  |\n| trim-sx | velocità all'ingresso | 40.611 | km/h |  |\n| trim-sx | rateo di imbardata massimo verso il freno | -344.897 | °/s |  |\n| trim-sx | tempo del rateo di imbardata massimo | 2.104 | s |  |\n| trim-sx | rateo di imbardata medio negli ultimi 2 s | -150.416 | °/s |  |\n| trim-sx | rotazione con il freno tenuto | -604.458 | ° |  |\n| trim-sx | raggio minimo della traiettoria del pilota | 0.988 | m |  |\n| trim-sx | raggio minimo su semiapertura | 0.176 |  |  |\n| trim-sx | innescata | 1 | 1 = sì, 0 = no | criterio descrittivo delle sonde di vite negativa del pilota simulato (FEAT-070): raggio minimo sotto la semiapertura (5.62 m) e rotazione dal lato del freno |\n| trim-sx | velocità minima | 25.917 | km/h |  |\n| trim-sx | caduta massima | -10.033 | m/s |  |\n| trim-sx | carico minimo | 0.589 | g |  |\n| trim-sx | differenza di stallo massima, semiala frenata meno l'altra | 0.79 |  |  |\n| trim-sx | rollio massimo (valore assoluto) | 65.475 | ° |  |\n| trim-sx | chiusura massima delle celle | 0.906 |  |  |\n| trim-sx | uscita: picchiata massima | -87.24 | ° |  |\n| trim-sx | uscita: cabrata massima | 36.146 | ° |  |\n| trim-sx | uscita: rollio massimo (valore assoluto) | 179.375 | ° |  |\n| trim-sx | uscita: rotta girata | 149.647 | ° |  |\n| trim-sx | uscita: caduta massima | -18.246 | m/s |  |\n| trim-sx | uscita: carico massimo | 3.128 | g |  |\n| trim-sx | uscita: chiusura massima delle celle | 0.997 |  |  |\n| trim-sx | uscita: tempo fino alla fine dello stallo | 0 | s |  |\n| trim-sx | uscita: tempo di assestamento | 10.904 | s | rollio e imbardata sotto 5° e 5°/s (definizione del lotto L2) |\n| trim-sx | uscita: velocità finale | 45.294 | km/h |  |\n| trim-sx | uscita: caduta finale | -6.196 | m/s |  |\n| trim-sx | energia specifica, fine meno inizio | -885.282 | J/kg |  |\n| trim-sx | energia specifica, risalita massima | 0.528 | J/kg |  |\n| trim-specchio | errore di specchio massimo | 934.626 | misto (°, °/s, m/s, km/h) |  |\n| lento-dx | velocità all'ingresso | 24.04 | km/h |  |\n| lento-dx | rateo di imbardata massimo verso il freno | 215.635 | °/s |  |\n| lento-dx | tempo del rateo di imbardata massimo | 2.384 | s |  |\n| lento-dx | rateo di imbardata medio negli ultimi 2 s | 148.604 | °/s |  |\n| lento-dx | rotazione con il freno tenuto | 605.206 | ° |  |\n| lento-dx | raggio minimo della traiettoria del pilota | 1.682 | m |  |\n| lento-dx | raggio minimo su semiapertura | 0.299 |  |  |\n| lento-dx | innescata | 1 | 1 = sì, 0 = no | criterio descrittivo delle sonde di vite negativa del pilota simulato (FEAT-070): raggio minimo sotto la semiapertura (5.62 m) e rotazione dal lato del freno |\n| lento-dx | velocità minima | 23.499 | km/h |  |\n| lento-dx | caduta massima | -8.86 | m/s |  |\n| lento-dx | carico minimo | 0.685 | g |  |\n| lento-dx | differenza di stallo massima, semiala frenata meno l'altra | 0.721 |  |  |\n| lento-dx | rollio massimo (valore assoluto) | 65.054 | ° |  |\n| lento-dx | chiusura massima delle celle | 0.959 |  |  |\n| lento-dx | uscita: picchiata massima | -81.485 | ° |  |\n| lento-dx | uscita: cabrata massima | 31.304 | ° |  |\n| lento-dx | uscita: rollio massimo (valore assoluto) | 105.75 | ° |  |\n| lento-dx | uscita: rotta girata | -246.679 | ° |  |\n| lento-dx | uscita: caduta massima | -16.214 | m/s |  |\n| lento-dx | uscita: carico massimo | 2.676 | g |  |\n| lento-dx | uscita: chiusura massima delle celle | 1 |  |  |\n| lento-dx | uscita: tempo fino alla fine dello stallo | 0 | s |  |\n| lento-dx | uscita: tempo di assestamento | 11.392 | s | rollio e imbardata sotto 5° e 5°/s (definizione del lotto L2) |\n| lento-dx | uscita: velocità finale | 35.345 | km/h |  |\n| lento-dx | uscita: caduta finale | 0.478 | m/s |  |\n| lento-dx | energia specifica, fine meno inizio | -922.564 | J/kg |  |\n| lento-dx | energia specifica, risalita massima | 0.446 | J/kg |  |\n| lento-sx | velocità all'ingresso | 24.04 | km/h |  |\n| lento-sx | rateo di imbardata massimo verso il freno | -215.607 | °/s |  |\n| lento-sx | tempo del rateo di imbardata massimo | 2.384 | s |  |\n| lento-sx | rateo di imbardata medio negli ultimi 2 s | -148.919 | °/s |  |\n| lento-sx | rotazione con il freno tenuto | -605.933 | ° |  |\n| lento-sx | raggio minimo della traiettoria del pilota | 1.679 | m |  |\n| lento-sx | raggio minimo su semiapertura | 0.299 |  |  |\n| lento-sx | innescata | 1 | 1 = sì, 0 = no | criterio descrittivo delle sonde di vite negativa del pilota simulato (FEAT-070): raggio minimo sotto la semiapertura (5.62 m) e rotazione dal lato del freno |\n| lento-sx | velocità minima | 23.499 | km/h |  |\n| lento-sx | caduta massima | -8.845 | m/s |  |\n| lento-sx | carico minimo | 0.685 | g |  |\n| lento-sx | differenza di stallo massima, semiala frenata meno l'altra | 0.721 |  |  |\n| lento-sx | rollio massimo (valore assoluto) | 65.054 | ° |  |\n| lento-sx | chiusura massima delle celle | 0.956 |  |  |\n| lento-sx | uscita: picchiata massima | -79.986 | ° |  |\n| lento-sx | uscita: cabrata massima | 22.785 | ° |  |\n| lento-sx | uscita: rollio massimo (valore assoluto) | 64.139 | ° |  |\n| lento-sx | uscita: rotta girata | -11.184 | ° |  |\n| lento-sx | uscita: caduta massima | -14.399 | m/s |  |\n| lento-sx | uscita: carico massimo | 2.365 | g |  |\n| lento-sx | uscita: chiusura massima delle celle | 0.99 |  |  |\n| lento-sx | uscita: tempo fino alla fine dello stallo | 0 | s |  |\n| lento-sx | uscita: tempo di assestamento | 7.84 | s | rollio e imbardata sotto 5° e 5°/s (definizione del lotto L2) |\n| lento-sx | uscita: velocità finale | 42.09 | km/h |  |\n| lento-sx | uscita: caduta finale | 0.584 | m/s |  |\n| lento-sx | energia specifica, fine meno inizio | -647.202 | J/kg |  |\n| lento-sx | energia specifica, risalita massima | 0.313 | J/kg |  |\n| lento-specchio | errore di specchio massimo | 187.714 | misto (°, °/s, m/s, km/h) |  |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-21T14:02:06"
+}

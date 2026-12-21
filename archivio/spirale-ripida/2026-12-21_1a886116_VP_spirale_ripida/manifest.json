@@ -1,0 +1,89 @@
+{
+ "manovra": "spirale-ripida",
+ "id": "2026-12-21_1a886116_VP_spirale_ripida",
+ "versione": {
+  "commit": "1a886116",
+  "data": "2026-12-21",
+  "ora": "13:58",
+  "branch": "main",
+  "worktree": "ParagliderSim",
+  "modifiche": false,
+  "label": "pluto4s-regolazioni-pilota",
+  "descrizione": "Manovre della Fase 1 sulla Pluto 4 S con le regolazioni del pilota, 88,5 kg. Il motore è quello di sempre: cambia la vela, che finora nelle prove era la scuola M. Guardare: virata a freno e a peso, pompata, spirale, orecchie. Le chiusure e lo stallo sono la parte debole: dopo la frontale la vela non riparte, dopo l'asimmetrica al 50% si rovescia.",
+  "lotto": "VP_spirale_ripida"
+ },
+ "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "uscita",
+   "label": "Tipo di uscita",
+   "valori": {
+    "uscita_decisa": "spirale 2 giri, uscita decisa (SIV 06)",
+    "uscita_morbida": "spirale 2 giri, uscita morbida (SIV 07)"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "uscita-uscita-decisa",
+   "file": "VP_spirale_ripida_uscita_decisa",
+   "param": {
+    "uscita": "uscita_decisa"
+   },
+   "misure": {
+    "pitchMax": 47.293,
+    "pitchMin": -59.722,
+    "pitchSwing": 107.015,
+    "gammaMax": 42.488,
+    "gammaMin": -51.822,
+    "altGain": 0.0,
+    "tasMin": 27.32,
+    "tasMax": 89.44,
+    "vzMin": -14.479,
+    "gMin": 0.494,
+    "gMax": 3.912,
+    "stallMax": 0.325,
+    "rollMax": 75.874,
+    "headingAbs": 1148.95,
+    "collapseMax": 0.75
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 37.06,
+   "dati": "passate/uscita-uscita-decisa.json.gz",
+   "mesh": "passate/uscita-uscita-decisa.mesh.gz"
+  },
+  {
+   "id": "uscita-uscita-morbida",
+   "file": "VP_spirale_ripida_uscita_morbida",
+   "param": {
+    "uscita": "uscita_morbida"
+   },
+   "misure": {
+    "pitchMax": 17.24,
+    "pitchMin": -59.722,
+    "pitchSwing": 76.962,
+    "gammaMax": 10.886,
+    "gammaMin": -51.822,
+    "altGain": 0.0,
+    "tasMin": 29.414,
+    "tasMax": 87.967,
+    "vzMin": -14.479,
+    "gMin": 0.659,
+    "gMax": 3.825,
+    "stallMax": 0.325,
+    "rollMax": 75.874,
+    "headingAbs": 3565.821,
+    "collapseMax": 0.75
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 57.79,
+   "dati": "passate/uscita-uscita-morbida.json.gz",
+   "mesh": "passate/uscita-uscita-morbida.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "VP_spirale_ripida": "# VP_spirale_ripida: spirale 2 giri con pilota virtuale (stoffa libera 125 Hz)\n\nPilota virtuale: spirale ripida da 2 giri con uscita decisa e con uscita morbida, eseguite sulla stoffa libera.\n- spirale 2 giri, uscita decisa (SIV 06): wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\n- spirale 2 giri, uscita morbida (SIV 07): wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\nCriterio bloccante: sole violazioni di invarianti (stato finito, tensioni non negative). Durata massima consentita dalla fase: 96.0 s, seguita da 5 s a mani alzate.\nNota giri: soglia di uscita e criterio portati da 3 a 2 giri (da 1080° a 720°). Il limite massimo di sicurezza dell'uscita decisa è stato portato da 1320° a 960° per mantenere lo stesso margine di 240° oltre i 2 giri; tutte le altre soglie sono rimaste invariate.\nChiusura della vela: letta dalla stoffa tramite CollapseMax, SpanCollapse e HalfCollapseL/R (da FlightTelemetry.Strips; 0 % aperta, 100 % tutta chiusa). ClothCollapseL/R è il comando dell'istruttore e non viene usato; FlightTelemetry.Cells è vuoto e LeftFoldHingeEta/RightFoldHingeEta sono fissi.\n\"Manovra finita\" vuol dire solo che il pilota virtuale è arrivato in fondo alle sue fasi. \"Criteri del pilota virtuale\" dice se la manovra è riuscita secondo le sue soglie, tarate sul vecchio motore e ancora da ricontrollare: è un'informazione, non un giudizio sul volo e non blocca la prova.\nFreni: il pilota virtuale comanda direttamente i metri di corsa, quindi la corsa a vuoto non si somma al comando (freePlay=ignored).\n\n## Misure spirale e uscita\n\n| Caso | Vz trim m/s | TAS trim km/h | Durata manovra s | Giri spirale (gradi) | |Roll| max ° | Vz min spirale m/s | G max spirale | Vz max uscita m/s | G min uscita | Pitch min/max uscita ° | Chiusura max % |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| spirale 2 giri, uscita decisa (SIV 06) | -1.41 | 40.3 | 32.10 | 2.35 (846°) | 75.9 | -14.48 | 3.92 | 9.43 | 0.49 | -48.3/47.3 | 75.0 |\n| spirale 2 giri, uscita morbida (SIV 07) | -1.41 | 40.3 | 52.82 | 8.22 (2960°) | 75.9 | -14.48 | 3.82 | 2.55 | 0.79 | -49.0/17.2 | 75.0 |\n\n## Stato pilota virtuale e fine volo\n\n| Caso | Fase VP | Manovra finita | Criteri del pilota virtuale | Vz fine m/s | TAS fine km/h | Chiusura residua SX/DX % | Dove si ferma / cosa manca | Riepilogo pilota virtuale |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| spirale 2 giri, uscita decisa (SIV 06) | 2 | sì | raggiunti | -2.21 | 42.4 | 0.0/0.0 | tutte le fasi completate; criteri raggiunti | Vite 846° (Roll 76°, MinSub2Roll 37°, Vz -14.5 m/s, 3.69 G) -> Uscita MaxVz +9.4 m/s, MinG 0.49, MinPitch -48.3° (t=16.6s) |\n| spirale 2 giri, uscita morbida (SIV 07) | 2 | sì | non raggiunti | -0.96 | 40.1 | 0.0/0.0 | fasi completate ma criteri non raggiunti: soglie su giri (720°), caduta (<= -8,5 m/s), carico (>= 2,0 G) o uscita senza campana (Vz max <= -0,30 m/s, carico min >= 0,72 G) non raggiunte | Vite 2960° (Roll 76°, MinSub2Roll 37°, Vz -14.5 m/s, 3.69 G) -> Uscita MaxVz +2.5 m/s, MinG 0.79, MinPitch -49.0° (t=37.3s) |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-21T14:02:30"
+}

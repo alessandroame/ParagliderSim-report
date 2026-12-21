@@ -1,0 +1,71 @@
+{
+ "manovra": "polare-speedbar",
+ "id": "2026-12-21_1a886116_G1c",
+ "versione": {
+  "commit": "1a886116",
+  "data": "2026-12-21",
+  "ora": "13:57",
+  "branch": "main",
+  "worktree": "ParagliderSim",
+  "modifiche": false,
+  "label": "pluto4s-regolazioni-pilota",
+  "nota": "Prove a gradini, gradino 1: polare con la pedalina. motore stoffa, vela pluto_aame.json, 88.5 kg in volo.",
+  "descrizione": "Manovre della Fase 1 sulla Pluto 4 S con le regolazioni del pilota, 88,5 kg. Il motore è quello di sempre: cambia la vela, che finora nelle prove era la scuola M. Guardare: virata a freno e a peso, pompata, spirale, orecchie. Le chiusure e lo stallo sono la parte debole: dopo la frontale la vela non riparte, dopo l'asimmetrica al 50% si rovescia.",
+  "lotto": "G1c"
+ },
+ "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "hybrid": "Hybrid (motore a strisce + stoffa guidata; tolto)",
+    "strisce": "motore a strisce da solo (tolto)",
+    "stoffa": "stoffa libera (la vela di stoffa porta il pilota)"
+   }
+  },
+  {
+   "key": "comando",
+   "label": "Comando",
+   "valori": {
+    "pedalina": "pedalina a passi"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-stoffa-comando-pedalina",
+   "file": "G1c_polare-speedbar_pedalina_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "comando": "pedalina"
+   },
+   "misure": {
+    "pitchMax": -3.519,
+    "pitchMin": -9.916,
+    "pitchSwing": 6.397,
+    "gammaMax": -6.804,
+    "gammaMin": -11.386,
+    "altGain": 0.0,
+    "tasMin": 40.347,
+    "tasMax": 50.209,
+    "vzMin": -2.658,
+    "gMin": 0.964,
+    "gMax": 1.035,
+    "stallMax": 0.0,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.001
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 47.95,
+   "dati": "passate/motore-stoffa-comando-pedalina.json.gz",
+   "mesh": "passate/motore-stoffa-comando-pedalina.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "G1c_polare-pedalina": "# G1c — Polare con la pedalina\n\nGradino 1, prova `G1c_polare-pedalina`, manovra del catalogo `polare-speedbar`. Motore stoffa, vela pluto_aame.json, 88.5 kg in volo, aria calma.\n\nGesto: mani alte, pedalina al 50 e al 100 % nella stessa passata; ogni livello raggiunto in 4 s e tenuto fino a 24 s. Valori a regime: media degli ultimi 8 s; l'oscillazione residua è il picco-picco nella stessa finestra.\n\nSono misure, non giudizi: si confrontano con un'altra versione con `python tools/confronta_gradini.py`.\n\n| Passata | Grandezza | Valore | Unità | Nota |\n| :--- | :--- | ---: | :--- | :--- |\n| pedalina-50 | velocità | 44.311 | km/h |  |\n| pedalina-50 | caduta | -1.628 | m/s |  |\n| pedalina-50 | efficienza | 7.489 |  |  |\n| pedalina-50 | beccheggio | -4.767 | ° |  |\n| pedalina-50 | carico | 1 | g |  |\n| pedalina-50 | velocità, oscillazione residua | 0.133 | km/h |  |\n| pedalina-50 | caduta, oscillazione residua | 0.063 | m/s |  |\n| pedalina-50 | quota di tempo in stallo | 0 |  |  |\n| pedalina-50 | chiusura massima delle celle | 0 |  |  |\n| pedalina-100 | velocità | 49.045 | km/h |  |\n| pedalina-100 | caduta | -2.094 | m/s |  |\n| pedalina-100 | efficienza | 6.425 |  |  |\n| pedalina-100 | beccheggio | -7.534 | ° |  |\n| pedalina-100 | carico | 0.999 | g |  |\n| pedalina-100 | velocità, oscillazione residua | 0.114 | km/h |  |\n| pedalina-100 | caduta, oscillazione residua | 0.08 | m/s |  |\n| pedalina-100 | quota di tempo in stallo | 0 |  |  |\n| pedalina-100 | chiusura massima delle celle | 0.001 |  |  |\n| tutta | energia specifica, fine meno inizio | -857.962 | J/kg |  |\n| tutta | energia specifica, risalita massima | 0 | J/kg |  |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-21T14:01:51"
+}

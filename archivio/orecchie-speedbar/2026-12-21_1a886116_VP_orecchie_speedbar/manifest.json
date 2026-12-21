@@ -1,0 +1,60 @@
+{
+ "manovra": "orecchie-speedbar",
+ "id": "2026-12-21_1a886116_VP_orecchie_speedbar",
+ "versione": {
+  "commit": "1a886116",
+  "data": "2026-12-21",
+  "ora": "13:56",
+  "branch": "main",
+  "worktree": "ParagliderSim",
+  "modifiche": false,
+  "label": "pluto4s-regolazioni-pilota",
+  "descrizione": "Manovre della Fase 1 sulla Pluto 4 S con le regolazioni del pilota, 88,5 kg. Il motore è quello di sempre: cambia la vela, che finora nelle prove era la scuola M. Guardare: virata a freno e a peso, pompata, spirale, orecchie. Le chiusure e lo stallo sono la parte debole: dopo la frontale la vela non riparte, dopo l'asimmetrica al 50% si rovescia.",
+  "lotto": "VP_orecchie_speedbar"
+ },
+ "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "pilota",
+   "label": "Pilota",
+   "valori": {
+    "siv_17_big_ears_plus_speedbar": "grandi orecchie con acceleratore (SIV 17)"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "pilota-siv-17-big-ears-plus-speedbar",
+   "file": "VP_orecchie_speedbar_siv17",
+   "param": {
+    "pilota": "siv_17_big_ears_plus_speedbar"
+   },
+   "misure": {
+    "pitchMax": 6.2,
+    "pitchMin": -11.445,
+    "pitchSwing": 17.645,
+    "gammaMax": -1.695,
+    "gammaMin": -24.394,
+    "altGain": 0.0,
+    "tasMin": 34.796,
+    "tasMax": 44.562,
+    "vzMin": -4.681,
+    "gMin": 0.735,
+    "gMax": 1.226,
+    "stallMax": 0.359,
+    "rollMax": 11.622,
+    "headingAbs": 28.907,
+    "collapseMax": 0.997
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 15.17,
+   "dati": "passate/pilota-siv-17-big-ears-plus-speedbar.json.gz",
+   "mesh": "passate/pilota-siv-17-big-ears-plus-speedbar.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "VP_orecchie_speedbar": "# VP_orecchie_speedbar: grandi orecchie con acceleratore (stoffa libera 125 Hz)\n\nPilota virtuale: grandi orecchie confermate, poi acceleratore all'85 % per 2,5 s, rilascio prima dell'acceleratore e poi dei cordini A esterni con pompate di riapertura.\nConfigurazione: wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\nCriterio bloccante: sole violazioni di invarianti (stato finito, tensioni non negative). Durata massima consentita dalla fase: 24.0 s, seguita da 5 s a mani alzate.\nChiusura della vela: letta dalla stoffa tramite CollapseMax, SpanCollapse e HalfCollapseL/R (da FlightTelemetry.Strips; 0 % aperta, 100 % tutta chiusa). ClothCollapseL/R è il comando dell'istruttore e non viene usato; FlightTelemetry.Cells è vuoto e LeftFoldHingeEta/RightFoldHingeEta sono fissi.\n\"Manovra finita\" vuol dire solo che il pilota virtuale è arrivato in fondo alle sue fasi. \"Criteri del pilota virtuale\" dice se la manovra è riuscita secondo le sue soglie, tarate sul vecchio motore e ancora da ricontrollare: è un'informazione, non un giudizio sul volo e non blocca la prova.\nFreni: il pilota virtuale comanda direttamente i metri di corsa, quindi la corsa a vuoto non si somma al comando (freePlay=ignored).\n\n## Misure in manovra\n\n| Manovra | Vz trim m/s | TAS trim km/h | Durata manovra s | Vz min m/s | TAS min/max km/h | Chiusura max cassone % | Chiusura max SX/DX % | |Roll| max ° | Pitch min/max ° | G max |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| Grandi orecchie + acceleratore (SIV 17) | -1.41 | 40.3 | 10.22 | -4.68 | 34.7/42.1 | 99.7 | 48.7/43.7 | 11.6 | -11.4/6.2 | 1.23 |\n\n## Stato pilota virtuale e fine volo\n\n| Caso | Fase VP | Manovra finita | Criteri del pilota virtuale | Vz fine m/s | TAS fine km/h | Chiusura residua SX/DX % | Dove si ferma / cosa manca | Riepilogo pilota virtuale |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| Grandi orecchie + acceleratore (SIV 17) | 3 | sì | raggiunti | -1.21 | 39.7 | 0.0/0.0 | tutte le fasi completate; criteri raggiunti | SeqBarPrima=OK · MaxTAS 41.4 km/h · Vz -4.62 m/s · Resid 2.5 % |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-21T14:02:23"
+}

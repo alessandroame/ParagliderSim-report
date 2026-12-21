@@ -1,0 +1,60 @@
+{
+ "manovra": "vite",
+ "id": "2026-12-21_1a886116_VP_vite",
+ "versione": {
+  "commit": "1a886116",
+  "data": "2026-12-21",
+  "ora": "13:56",
+  "branch": "main",
+  "worktree": "ParagliderSim",
+  "modifiche": false,
+  "label": "pluto4s-regolazioni-pilota",
+  "descrizione": "Manovre della Fase 1 sulla Pluto 4 S con le regolazioni del pilota, 88,5 kg. Il motore è quello di sempre: cambia la vela, che finora nelle prove era la scuola M. Guardare: virata a freno e a peso, pompata, spirale, orecchie. Le chiusure e lo stallo sono la parte debole: dopo la frontale la vela non riparte, dopo l'asimmetrica al 50% si rovescia.",
+  "lotto": "VP_vite"
+ },
+ "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "pilota",
+   "label": "Pilota",
+   "valori": {
+    "siv_14_asymmetric_stall_spin_entry": "stallo asimmetrico e ingresso in vite (SIV 14)"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "pilota-siv-14-asymmetric-stall-spin-entry",
+   "file": "VP_vite_siv14",
+   "param": {
+    "pilota": "siv_14_asymmetric_stall_spin_entry"
+   },
+   "misure": {
+    "pitchMax": 11.066,
+    "pitchMin": -88.574,
+    "pitchSwing": 99.64,
+    "gammaMax": 2.162,
+    "gammaMin": -73.844,
+    "altGain": 0.0,
+    "tasMin": 26.779,
+    "tasMax": 62.786,
+    "vzMin": -15.85,
+    "gMin": 0.426,
+    "gMax": 2.566,
+    "stallMax": 0.77,
+    "rollMax": 118.456,
+    "headingAbs": 170.672,
+    "collapseMax": 0.994
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 7.25,
+   "dati": "passate/pilota-siv-14-asymmetric-stall-spin-entry.json.gz",
+   "mesh": "passate/pilota-siv-14-asymmetric-stall-spin-entry.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "VP_vite": "# VP_vite: stallo asimmetrico e ingresso in vite (stoffa libera 125 Hz)\n\nPilota virtuale: rallentamento simmetrico seguito da un freno a fondo e l'altro rilasciato per indurre lo stallo asimmetrico e l'ingresso in vite, poi recupero.\nConfigurazione: wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\nCriterio bloccante: sole violazioni di invarianti (stato finito, tensioni non negative). Durata massima consentita dalla fase: 24.0 s, seguita da 5 s a mani alzate.\nChiusura della vela: letta dalla stoffa tramite CollapseMax, SpanCollapse e HalfCollapseL/R (da FlightTelemetry.Strips; 0 % aperta, 100 % tutta chiusa). ClothCollapseL/R è il comando dell'istruttore e non viene usato; FlightTelemetry.Cells è vuoto e LeftFoldHingeEta/RightFoldHingeEta sono fissi.\n\"Manovra finita\" vuol dire solo che il pilota virtuale è arrivato in fondo alle sue fasi. \"Criteri del pilota virtuale\" dice se la manovra è riuscita secondo le sue soglie, tarate sul vecchio motore e ancora da ricontrollare: è un'informazione, non un giudizio sul volo e non blocca la prova.\nFreni: il pilota virtuale comanda direttamente i metri di corsa, quindi la corsa a vuoto non si somma al comando (freePlay=ignored).\n\n## Misure vite e recupero\n\n| Manovra | TAS trim km/h | Vz trim m/s | Durata manovra s | Rotta girata ° | Velocità rotazione max °/s | ΔStallo max | Vz min m/s | TAS min/fine km/h | Pitch min/max uscita ° | Chiusura max % |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| Stallo asimmetrico e vite (SIV 14) | 40.3 | -1.41 | 2.26 | 163.1 | 170.9 | 0.74 | -5.21 | 26.6/56.3 | -88.6/8.3 | 52.4 |\n\n## Stato pilota virtuale e fine volo\n\n| Caso | Fase VP | Manovra finita | Criteri del pilota virtuale | Vz fine m/s | TAS fine km/h | Chiusura residua SX/DX % | Dove si ferma / cosa manca | Riepilogo pilota virtuale |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| Stallo asimmetrico e vite (SIV 14) | 2 | sì | raggiunti | -1.15 | 56.3 | 27.9/18.7 | tutte le fasi completate; criteri raggiunti | ΔStall 0.74 · MaxYawRate 95 °/s · Spin 101° -> 33.1 km/h |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-21T14:02:33"
+}

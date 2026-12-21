@@ -1,0 +1,157 @@
+{
+ "manovra": "chiusura-asimmetrica-trattenuta",
+ "id": "2026-12-21_1a886116_H4",
+ "versione": {
+  "commit": "1a886116",
+  "data": "2026-12-21",
+  "ora": "13:57",
+  "branch": "main",
+  "worktree": "ParagliderSim",
+  "modifiche": false,
+  "label": "pluto4s-regolazioni-pilota",
+  "descrizione": "Manovre della Fase 1 sulla Pluto 4 S con le regolazioni del pilota, 88,5 kg. Il motore è quello di sempre: cambia la vela, che finora nelle prove era la scuola M. Guardare: virata a freno e a peso, pompata, spirale, orecchie. Le chiusure e lo stallo sono la parte debole: dopo la frontale la vela non riparte, dopo l'asimmetrica al 50% si rovescia.",
+  "lotto": "H4"
+ },
+ "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "comando",
+   "label": "Comando della chiusura",
+   "valori": {
+    "gesto": "gesto del pilota",
+    "gradino": "gradino (vecchio)"
+   }
+  },
+  {
+   "key": "chiusura",
+   "label": "Chiusura",
+   "valori": {
+    "sx40_5s": "SX 40% tenuta 5 s",
+    "dx75_5s": "DX 75% tenuta 5 s"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "comando-gradino-chiusura-sx40-5s",
+   "file": "H4_sx40_5s_gradino",
+   "param": {
+    "comando": "gradino",
+    "chiusura": "sx40_5s"
+   },
+   "misure": {
+    "pitchMax": 31.031,
+    "pitchMin": -78.504,
+    "pitchSwing": 109.535,
+    "gammaMax": 25.902,
+    "gammaMin": -81.896,
+    "altGain": 0.0,
+    "tasMin": 33.622,
+    "tasMax": 69.262,
+    "vzMin": -15.853,
+    "gMin": 0.547,
+    "gMax": 3.531,
+    "stallMax": 0.728,
+    "rollMax": 179.249,
+    "headingAbs": 576.236,
+    "collapseMax": 1.0
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 16.94,
+   "dati": "passate/comando-gradino-chiusura-sx40-5s.json.gz",
+   "mesh": "passate/comando-gradino-chiusura-sx40-5s.mesh.gz"
+  },
+  {
+   "id": "comando-gesto-chiusura-sx40-5s",
+   "file": "H4_sx40_5s_gesto",
+   "param": {
+    "comando": "gesto",
+    "chiusura": "sx40_5s"
+   },
+   "misure": {
+    "pitchMax": 27.016,
+    "pitchMin": -72.402,
+    "pitchSwing": 99.417,
+    "gammaMax": 21.567,
+    "gammaMin": -76.318,
+    "altGain": 0.0,
+    "tasMin": 33.379,
+    "tasMax": 64.373,
+    "vzMin": -13.468,
+    "gMin": 0.592,
+    "gMax": 4.116,
+    "stallMax": 0.735,
+    "rollMax": 179.41,
+    "headingAbs": 388.136,
+    "collapseMax": 0.983
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera collapseGesture=on pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 16.94,
+   "dati": "passate/comando-gesto-chiusura-sx40-5s.json.gz",
+   "mesh": "passate/comando-gesto-chiusura-sx40-5s.mesh.gz"
+  },
+  {
+   "id": "comando-gradino-chiusura-dx75-5s",
+   "file": "H4_dx75_5s_gradino",
+   "param": {
+    "comando": "gradino",
+    "chiusura": "dx75_5s"
+   },
+   "misure": {
+    "pitchMax": 26.88,
+    "pitchMin": -70.609,
+    "pitchSwing": 97.489,
+    "gammaMax": 23.604,
+    "gammaMin": -82.46,
+    "altGain": 0.0,
+    "tasMin": 33.351,
+    "tasMax": 67.114,
+    "vzMin": -14.565,
+    "gMin": 0.541,
+    "gMax": 3.546,
+    "stallMax": 0.672,
+    "rollMax": 179.378,
+    "headingAbs": 652.308,
+    "collapseMax": 0.996
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 19.97,
+   "dati": "passate/comando-gradino-chiusura-dx75-5s.json.gz",
+   "mesh": "passate/comando-gradino-chiusura-dx75-5s.mesh.gz"
+  },
+  {
+   "id": "comando-gesto-chiusura-dx75-5s",
+   "file": "H4_dx75_5s_gesto",
+   "param": {
+    "comando": "gesto",
+    "chiusura": "dx75_5s"
+   },
+   "misure": {
+    "pitchMax": 23.078,
+    "pitchMin": -83.85,
+    "pitchSwing": 106.928,
+    "gammaMax": 16.943,
+    "gammaMin": -72.815,
+    "altGain": 0.0,
+    "tasMin": 34.39,
+    "tasMax": 71.129,
+    "vzMin": -16.226,
+    "gMin": 0.568,
+    "gMax": 3.678,
+    "stallMax": 0.773,
+    "rollMax": 175.396,
+    "headingAbs": 591.968,
+    "collapseMax": 0.997
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera collapseGesture=on pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 19.97,
+   "dati": "passate/comando-gesto-chiusura-dx75-5s.json.gz",
+   "mesh": "passate/comando-gesto-chiusura-dx75-5s.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "H4_gesto_chiusura": "# H4: chiusura come gesto del pilota (stoffa libera 125 Hz)\n\nGradino: la chiusura dell'istruttore passa da 0 al valore in un passo e torna a 0 al rilascio (come fino a H3). Gesto: InstructorCollapseGesture, presa 0.12 s, tirata 0.45 s fino a +15 %, assestamento 0.35 s, rilascio 0.3 s.\nConfigurazione: stoffa libera 125 Hz, pluto_aame.json, 88.5 kg, mani alzate. Tempi dall'inizio della chiusura; \"1° s\" = primo secondo dall'inizio.\n10→90%: tempo per passare dal 10% al 90% del massimo raggiunto durante la chiusura. Velocità di chiusura: massima, media su 40 ms. Celle: il cassone più chiuso; semiala: media dei cassoni del lato chiuso.\n\n## Chiusura\n\n| Caso | Comando | Comando 10→90% s | Celle 10→90% s | Semiala 10→90% s | Velocità chiusura celle /s | Velocità chiusura semiala /s | Salto max comando per passo | Rilascio comando s |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| SX 40% tenuta 5 s | gradino | 0.00 | 1.98 | 1.62 | 1.40 | 0.75 | 0.400 | 0.00 |\n| SX 40% tenuta 5 s | gesto | 0.23 | 1.88 | 1.82 | 1.34 | 0.87 | 0.020 | 0.30 |\n| DX 75% tenuta 5 s | gradino | 0.00 | 1.97 | 1.67 | 1.49 | 0.72 | 0.750 | 0.00 |\n| DX 75% tenuta 5 s | gesto | 0.23 | 1.07 | 1.42 | 1.96 | 0.90 | 0.037 | 0.30 |\n\n## Volo\n\n| Caso | Comando | Rollio max 1° s °/s | Imbardata max 1° s °/s | G max 1° s | Rotta in chiusura ° | Rotta in uscita ° | |Roll| max ° | Vz min m/s |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| SX 40% tenuta 5 s | gradino | 82.0 | 53.4 | 1.26 | -331 | -244 | 179.2 | -15.85 |\n| SX 40% tenuta 5 s | gesto | 68.7 | 24.0 | 1.03 | -292 | -96 | 179.4 | -13.47 |\n| DX 75% tenuta 5 s | gradino | 82.0 | 50.9 | 1.26 | 352 | 231 | 179.4 | -14.57 |\n| DX 75% tenuta 5 s | gesto | 70.4 | 29.4 | 1.07 | 299 | 288 | 178.4 | -16.23 |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-21T14:02:16"
+}

@@ -1,0 +1,60 @@
+{
+ "manovra": "pendolo-freni",
+ "id": "2026-12-21_1a886116_VP_pendolo_freni",
+ "versione": {
+  "commit": "1a886116",
+  "data": "2026-12-21",
+  "ora": "13:56",
+  "branch": "main",
+  "worktree": "ParagliderSim",
+  "modifiche": false,
+  "label": "pluto4s-regolazioni-pilota",
+  "descrizione": "Manovre della Fase 1 sulla Pluto 4 S con le regolazioni del pilota, 88,5 kg. Il motore è quello di sempre: cambia la vela, che finora nelle prove era la scuola M. Guardare: virata a freno e a peso, pompata, spirale, orecchie. Le chiusure e lo stallo sono la parte debole: dopo la frontale la vela non riparte, dopo l'asimmetrica al 50% si rovescia.",
+  "lotto": "VP_pendolo_freni"
+ },
+ "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "pilota",
+   "label": "Pilota",
+   "valori": {
+    "siv_02_brake_pendulums": "Spendolate solo freno (SIV 02)"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "pilota-siv-02-brake-pendulums",
+   "file": "VP_pendolo_freni_siv02",
+   "param": {
+    "pilota": "siv_02_brake_pendulums"
+   },
+   "misure": {
+    "pitchMax": 3.045,
+    "pitchMin": -11.985,
+    "pitchSwing": 15.03,
+    "gammaMax": -1.134,
+    "gammaMin": -18.186,
+    "altGain": 0.0,
+    "tasMin": 35.944,
+    "tasMax": 45.203,
+    "vzMin": -3.542,
+    "gMin": 0.808,
+    "gMax": 1.332,
+    "stallMax": 0.0,
+    "rollMax": 34.887,
+    "headingAbs": 28.682,
+    "collapseMax": 0.28
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 24.19,
+   "dati": "passate/pilota-siv-02-brake-pendulums.json.gz",
+   "mesh": "passate/pilota-siv-02-brake-pendulums.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "VP_pendolo_freni": "# VP_pendolo_freni: spendolate solo di freno con pilota virtuale (stoffa libera 125 Hz)\n\nPilota virtuale: spendolate solo di freno (peso al centro), eseguite sulla stoffa libera senza modificare soglie o tempi.\nConfigurazione: wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\nCriterio bloccante: sole violazioni di invarianti (stato finito, tensioni non negative). Durata massima consentita dalla fase: 60.0 s, seguita da 5 s a mani alzate.\nChiusura della vela: letta dalla stoffa tramite CollapseMax, SpanCollapse e HalfCollapseL/R (da FlightTelemetry.Strips; 0 % aperta, 100 % tutta chiusa). ClothCollapseL/R è il comando dell'istruttore e non viene usato; FlightTelemetry.Cells è vuoto e LeftFoldHingeEta/RightFoldHingeEta sono fissi.\n\"Manovra finita\" vuol dire solo che il pilota virtuale è arrivato in fondo alle sue fasi. \"Criteri del pilota virtuale\" dice se la manovra è riuscita secondo le sue soglie, tarate sul vecchio motore e ancora da ricontrollare: è un'informazione, non un giudizio sul volo e non blocca la prova.\nFreni: il pilota virtuale comanda direttamente i metri di corsa, quindi la corsa a vuoto non si somma al comando (freePlay=ignored).\n\n## Misure in manovra\n\n| Manovra | TAS trim km/h | Vz trim m/s | Durata manovra s | |Roll| max ° | Pitch min ° | Pitch max ° | Vz min m/s | G max | TAS min km/h | TAS max km/h | Stallo max | Chiusura max % | Fase VP | Manovra finita | Criteri del pilota virtuale |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| Spendolate solo freno (SIV 02) | 40.3 | -1.41 | 19.22 | 34.9 | -12.0 | 3.0 | -3.54 | 1.33 | 35.9 | 45.2 | 0.00 | 28.0 | 9 | sì | raggiunti |\n\n## Uscita e riepilogo pilota virtuale\n\n| Fase finale | |Roll| max neutro ° | Pitch min neutro ° | Pitch max neutro ° | Vz fine m/s | TAS fine km/h | Dove si ferma / cosa manca | Riepilogo pilota virtuale |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| neutro (5 s) | 2.2 | -5.0 | 0.1 | -1.46 | 40.2 | tutte le fasi completate; criteri raggiunti. Ritmo: la vela cambia lato in media ogni 3.1 s; i criteri non guardano il ritmo | Picchi 1..8: 15/24/32/35 -> 11/5/0/0 deg · Stall 0.00 · Catch 0.00 (MinP -12.0°) · t=19.2s |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-21T14:02:26"
+}

@@ -1,0 +1,89 @@
+{
+ "manovra": "orecchie",
+ "id": "2026-12-21_1a886116_VP_orecchie",
+ "versione": {
+  "commit": "1a886116",
+  "data": "2026-12-21",
+  "ora": "13:57",
+  "branch": "main",
+  "worktree": "ParagliderSim",
+  "modifiche": false,
+  "label": "pluto4s-regolazioni-pilota",
+  "descrizione": "Manovre della Fase 1 sulla Pluto 4 S con le regolazioni del pilota, 88,5 kg. Il motore è quello di sempre: cambia la vela, che finora nelle prove era la scuola M. Guardare: virata a freno e a peso, pompata, spirale, orecchie. Le chiusure e lo stallo sono la parte debole: dopo la frontale la vela non riparte, dopo l'asimmetrica al 50% si rovescia.",
+  "lotto": "VP_orecchie"
+ },
+ "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "tipo",
+   "label": "Ampiezza orecchie",
+   "valori": {
+    "orecchie": "orecchie (1 cordino A esterno, SIV 08)",
+    "grandi_orecchie": "grandi orecchie (2 cordini A esterni, SIV 09)"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "tipo-orecchie",
+   "file": "VP_orecchie_orecchie",
+   "param": {
+    "tipo": "orecchie"
+   },
+   "misure": {
+    "pitchMax": 3.619,
+    "pitchMin": -11.19,
+    "pitchSwing": 14.809,
+    "gammaMax": -1.342,
+    "gammaMin": -15.575,
+    "altGain": 0.0,
+    "tasMin": 35.728,
+    "tasMax": 44.816,
+    "vzMin": -3.022,
+    "gMin": 0.84,
+    "gMax": 1.233,
+    "stallMax": 0.212,
+    "rollMax": 9.202,
+    "headingAbs": 25.32,
+    "collapseMax": 0.997
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 13.68,
+   "dati": "passate/tipo-orecchie.json.gz",
+   "mesh": "passate/tipo-orecchie.mesh.gz"
+  },
+  {
+   "id": "tipo-grandi-orecchie",
+   "file": "VP_orecchie_grandi_orecchie",
+   "param": {
+    "tipo": "grandi_orecchie"
+   },
+   "misure": {
+    "pitchMax": 8.302,
+    "pitchMin": -23.173,
+    "pitchSwing": 31.475,
+    "gammaMax": 4.412,
+    "gammaMin": -30.007,
+    "altGain": 0.0,
+    "tasMin": 35.249,
+    "tasMax": 48.952,
+    "vzMin": -5.262,
+    "gMin": 0.686,
+    "gMax": 1.472,
+    "stallMax": 0.635,
+    "rollMax": 39.564,
+    "headingAbs": 121.762,
+    "collapseMax": 0.998
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 15.89,
+   "dati": "passate/tipo-grandi-orecchie.json.gz",
+   "mesh": "passate/tipo-grandi-orecchie.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "VP_orecchie": "# VP_orecchie: orecchie e grandi orecchie con pilota virtuale (stoffa libera 125 Hz)\n\nPilota virtuale: SIV 08 (orecchie, 1 cordino A esterno) e SIV 09 (grandi orecchie, 2 cordini A esterni), eseguiti sulla stoffa libera senza modificare soglie o tempi.\n- orecchie (1 cordino A esterno, SIV 08): wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\n- grandi orecchie (2 cordini A esterni, SIV 09): wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\nCriterio bloccante: sole violazioni di invarianti (stato finito, tensioni non negative). Durata massima consentita dalla fase: 24.0 s, seguita da 5 s a mani alzate.\nChiusura della vela: letta dalla stoffa tramite CollapseMax, SpanCollapse e HalfCollapseL/R (da FlightTelemetry.Strips; 0 % aperta, 100 % tutta chiusa). ClothCollapseL/R è il comando dell'istruttore e non viene usato; FlightTelemetry.Cells è vuoto e LeftFoldHingeEta/RightFoldHingeEta sono fissi.\n\"Manovra finita\" vuol dire solo che il pilota virtuale è arrivato in fondo alle sue fasi. \"Criteri del pilota virtuale\" dice se la manovra è riuscita secondo le sue soglie, tarate sul vecchio motore e ancora da ricontrollare: è un'informazione, non un giudizio sul volo e non blocca la prova.\nFreni: il pilota virtuale comanda direttamente i metri di corsa, quindi la corsa a vuoto non si somma al comando (freePlay=ignored).\n\n## Misure in manovra\n\n| Caso | Vz trim m/s | TAS trim km/h | Durata manovra s | Vz min m/s | TAS min/max km/h | Chiusura max SX/DX % | |Roll| max ° | Pitch min/max ° | G max |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| orecchie (1 cordino A esterno, SIV 08) | -1.41 | 40.3 | 8.72 | -2.90 | 35.7/41.0 | 30.0/28.1 | 8.8 | -5.6/3.6 | 1.23 |\n| grandi orecchie (2 cordini A esterni, SIV 09) | -1.41 | 40.3 | 10.90 | -5.26 | 35.2/47.0 | 51.6/53.6 | 39.6 | -23.2/5.1 | 1.47 |\n\n## Stato pilota virtuale e fine volo\n\n| Caso | Fase VP | Manovra finita | Criteri del pilota virtuale | Vz fine m/s | TAS fine km/h | Chiusura residua SX/DX % | Dove si ferma / cosa manca | Riepilogo pilota virtuale |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| orecchie (1 cordino A esterno, SIV 08) | 2 | sì | raggiunti | -0.56 | 43.1 | 0.0/0.0 | tutte le fasi completate; criteri raggiunti | Tenuta 5.00s · Vz min -2.89 m/s (Hinge -1.00) · Pompate SX/DX 2/2 · Resid 0.1 % |\n| grandi orecchie (2 cordini A esterni, SIV 09) | 2 | sì | raggiunti | -1.44 | 38.7 | 0.0/0.0 | tutte le fasi completate; criteri raggiunti | Tenuta 5.00s · Vz min -5.26 m/s (Hinge -1.00) · Pompate SX/DX 0/9 · Resid 1.9 % |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-21T14:02:23"
+}

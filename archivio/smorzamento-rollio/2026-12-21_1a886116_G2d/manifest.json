@@ -1,0 +1,101 @@
+{
+ "manovra": "smorzamento-rollio",
+ "id": "2026-12-21_1a886116_G2d",
+ "versione": {
+  "commit": "1a886116",
+  "data": "2026-12-21",
+  "ora": "13:58",
+  "branch": "main",
+  "worktree": "ParagliderSim",
+  "modifiche": false,
+  "label": "pluto4s-regolazioni-pilota",
+  "nota": "Prove a gradini, gradino 2: G2d — Rollio: oscillazione libera e smorzamento. motore stoffa, vela pluto_aame.json, 88.5 kg in volo.",
+  "descrizione": "Manovre della Fase 1 sulla Pluto 4 S con le regolazioni del pilota, 88,5 kg. Il motore è quello di sempre: cambia la vela, che finora nelle prove era la scuola M. Guardare: virata a freno e a peso, pompata, spirale, orecchie. Le chiusure e lo stallo sono la parte debole: dopo la frontale la vela non riparte, dopo l'asimmetrica al 50% si rovescia.",
+  "lotto": "G2d"
+ },
+ "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "hybrid": "Hybrid (motore a strisce + stoffa guidata; tolto)",
+    "strisce": "motore a strisce da solo (tolto)",
+    "stoffa": "stoffa libera (la vela di stoffa porta il pilota)"
+   }
+  },
+  {
+   "key": "lato",
+   "label": "Lato",
+   "valori": {
+    "dx": "destra",
+    "sx": "sinistra"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-stoffa-lato-dx",
+   "file": "G2d_smorzamento-rollio_dx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "lato": "dx"
+   },
+   "misure": {
+    "pitchMax": -0.221,
+    "pitchMin": -4.609,
+    "pitchSwing": 4.388,
+    "gammaMax": -4.28,
+    "gammaMin": -9.956,
+    "altGain": 0.0,
+    "tasMin": 40.192,
+    "tasMax": 42.571,
+    "vzMin": -2.01,
+    "gMin": 0.63,
+    "gMax": 1.471,
+    "stallMax": 0.0,
+    "rollMax": 22.397,
+    "headingAbs": 33.446,
+    "collapseMax": 0.057
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 15.46,
+   "dati": "passate/motore-stoffa-lato-dx.json.gz",
+   "mesh": "passate/motore-stoffa-lato-dx.mesh.gz"
+  },
+  {
+   "id": "motore-stoffa-lato-sx",
+   "file": "G2d_smorzamento-rollio_sx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "lato": "sx"
+   },
+   "misure": {
+    "pitchMax": -0.221,
+    "pitchMin": -4.609,
+    "pitchSwing": 4.388,
+    "gammaMax": -4.28,
+    "gammaMin": -9.956,
+    "altGain": 0.0,
+    "tasMin": 40.192,
+    "tasMax": 42.571,
+    "vzMin": -2.01,
+    "gMin": 0.63,
+    "gMax": 1.471,
+    "stallMax": 0.0,
+    "rollMax": 22.397,
+    "headingAbs": 33.446,
+    "collapseMax": 0.057
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 15.46,
+   "dati": "passate/motore-stoffa-lato-sx.json.gz",
+   "mesh": "passate/motore-stoffa-lato-sx.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "G2d_rollio-oscillazione": "# G2d — Rollio: oscillazione libera e smorzamento\n\nGradino 2, prova `G2d_rollio-oscillazione`, manovra del catalogo `smorzamento-rollio`. Motore stoffa, vela pluto_aame.json, 88.5 kg in volo, aria calma.\n\nGesto: da mani alte, tutto il peso da un lato in 0,3 s, tenuto fino a 1,5 s, poi peso al centro di colpo e mani alte 14 s: il rollio iniziale è quello che il colpo di peso lascia. Destra e sinistra. Soglia del rilevatore di picchi 0,5° (o °/s). Il rollio lo giudica il pilota.\n\nSono misure, non giudizi: si confrontano con un'altra versione con `python tools/confronta_gradini.py`.\n\n| Passata | Grandezza | Valore | Unità | Nota |\n| :--- | :--- | ---: | :--- | :--- |\n| dx | rollio massimo dal lato del comando | 22.397 | ° |  |\n| dx | rollio massimo dal lato opposto | -8.255 | ° |  |\n| dx | rateo di rollio massimo | 36.128 | °/s |  |\n| dx | rateo di imbardata massimo dal lato del comando | 13.785 | °/s |  |\n| dx | rateo di imbardata massimo dal lato opposto | -6.796 | °/s |  |\n| dx | tempo del picco di imbardata dall'inizio del comando | 3.272 | s |  |\n| dx | derapata massima | 3.33 | ° |  |\n| dx | rotta girata in tutto | 27.543 | ° |  |\n| dx | tempo di assestamento dopo il rilascio | 4.928 | s | tempo dopo il quale rollio e imbardata restano sotto 5° e 5°/s (definizione del lotto L2) |\n| dx | rollio libero: picchi contati | 7 |  |  |\n| dx | rollio libero: periodo | 4.189 | s |  |\n| dx | rollio libero: smorzamento | 0.009 |  |  |\n| dx | rollio libero: prima escursione picco-picco | 3.28 | ° |  |\n| dx | energia specifica, fine meno inizio | -206.81 | J/kg |  |\n| dx | energia specifica, risalita massima | 0 | J/kg |  |\n| sx | rollio massimo dal lato del comando | -22.397 | ° |  |\n| sx | rollio massimo dal lato opposto | 8.255 | ° |  |\n| sx | rateo di rollio massimo | -36.128 | °/s |  |\n| sx | rateo di imbardata massimo dal lato del comando | -13.785 | °/s |  |\n| sx | rateo di imbardata massimo dal lato opposto | 6.796 | °/s |  |\n| sx | tempo del picco di imbardata dall'inizio del comando | 3.272 | s |  |\n| sx | derapata massima | 3.33 | ° |  |\n| sx | rotta girata in tutto | -27.543 | ° |  |\n| sx | tempo di assestamento dopo il rilascio | 4.928 | s | tempo dopo il quale rollio e imbardata restano sotto 5° e 5°/s (definizione del lotto L2) |\n| sx | rollio libero: picchi contati | 7 |  |  |\n| sx | rollio libero: periodo | 4.189 | s |  |\n| sx | rollio libero: smorzamento | 0.009 |  |  |\n| sx | rollio libero: prima escursione picco-picco | 3.28 | ° |  |\n| sx | energia specifica, fine meno inizio | -206.81 | J/kg |  |\n| sx | energia specifica, risalita massima | 0 | J/kg |  |\n| specchio | errore di specchio massimo | 0 | misto (°, °/s, m/s, km/h) |  |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-21T14:02:00"
+}

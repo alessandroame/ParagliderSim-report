@@ -1,0 +1,60 @@
+{
+ "manovra": "b-stall",
+ "id": "2026-12-21_1a886116_VP_b_stall",
+ "versione": {
+  "commit": "1a886116",
+  "data": "2026-12-21",
+  "ora": "13:56",
+  "branch": "main",
+  "worktree": "ParagliderSim",
+  "modifiche": false,
+  "label": "pluto4s-regolazioni-pilota",
+  "descrizione": "Manovre della Fase 1 sulla Pluto 4 S con le regolazioni del pilota, 88,5 kg. Il motore è quello di sempre: cambia la vela, che finora nelle prove era la scuola M. Guardare: virata a freno e a peso, pompata, spirale, orecchie. Le chiusure e lo stallo sono la parte debole: dopo la frontale la vela non riparte, dopo l'asimmetrica al 50% si rovescia.",
+  "lotto": "VP_b_stall"
+ },
+ "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "pilota",
+   "label": "Pilota",
+   "valori": {
+    "siv_13_b_line_stall": "Stallo di B (SIV 13)"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "pilota-siv-13-b-line-stall",
+   "file": "VP_b_stall_siv13",
+   "param": {
+    "pilota": "siv_13_b_line_stall"
+   },
+   "misure": {
+    "pitchMax": 22.352,
+    "pitchMin": -23.507,
+    "pitchSwing": 45.859,
+    "gammaMax": 8.661,
+    "gammaMin": -27.265,
+    "altGain": 0.924,
+    "tasMin": 23.094,
+    "tasMax": 50.223,
+    "vzMin": -5.3,
+    "gMin": 0.258,
+    "gMax": 1.661,
+    "stallMax": 0.408,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.209
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 28.94,
+   "dati": "passate/pilota-siv-13-b-line-stall.json.gz",
+   "mesh": "passate/pilota-siv-13-b-line-stall.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "VP_b_stall": "# VP_b_stall: stallo di B con pilota virtuale (stoffa libera 125 Hz)\n\nPilota virtuale: trazione simmetrica delle bretelle B a freni liberi fino alla discesa verticale stabile, poi rilascio simmetrico di colpo.\nConfigurazione: wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\nCriterio bloccante: sole violazioni di invarianti (stato finito, tensioni non negative). Durata massima consentita dalla fase: 24.0 s, seguita da 5 s a mani alzate.\nFinestra di uscita: la fase di rilascio non è stata raggiunta entro il tempo massimo; le colonne di uscita mostrano il solo tratto neutro finale.\nChiusura della vela: letta dalla stoffa tramite CollapseMax, SpanCollapse e HalfCollapseL/R (da FlightTelemetry.Strips; 0 % aperta, 100 % tutta chiusa). ClothCollapseL/R è il comando dell'istruttore e non viene usato; FlightTelemetry.Cells è vuoto e LeftFoldHingeEta/RightFoldHingeEta sono fissi.\n\"Manovra finita\" vuol dire solo che il pilota virtuale è arrivato in fondo alle sue fasi. \"Criteri del pilota virtuale\" dice se la manovra è riuscita secondo le sue soglie, tarate sul vecchio motore e ancora da ricontrollare: è un'informazione, non un giudizio sul volo e non blocca la prova.\nFreni: il pilota virtuale comanda direttamente i metri di corsa, quindi la corsa a vuoto non si somma al comando (freePlay=ignored).\n\n## Misure stallo e uscita\n\n| Manovra | TAS trim km/h | Vz trim m/s | Durata manovra s | Vz min m/s | TAS min km/h | TAS fine km/h | Pitch min/max manovra ° | Pitch min/max uscita ° | Stallo max | Chiusura max cassone % | Chiusura max SX/DX % |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| Stallo di B (SIV 13) | 40.3 | -1.41 | 23.99 | -2.88 | 23.1 | 44.3 | -5.8/22.4 | -23.5/9.8 | 0.41 | 20.9 | 14.6/14.6 |\n\n## Stato pilota virtuale e fine volo\n\n| Caso | Fase VP | Manovra finita | Criteri del pilota virtuale | Vz fine m/s | TAS fine km/h | Chiusura residua SX/DX % | Dove si ferma / cosa manca | Riepilogo pilota virtuale |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| Stallo di B (SIV 13) | 0 | no | non raggiunti | 0.90 | 44.3 | 0.0/0.0 | ferma alla fase 0 allo scadere di 24 s: non arriva al rilascio delle B: serve Vz <= -4,8 m/s stabile e incidenza verticale alta (WindUp >= 0,55) per 0,80 s (Vz min -2.88 m/s) | Stallo B Vz 0.00 m/s · WindUp 0.37 · Recupero 26.5 km/h |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-21T14:02:19"
+}

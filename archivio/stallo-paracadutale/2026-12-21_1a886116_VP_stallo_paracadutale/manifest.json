@@ -1,0 +1,60 @@
+{
+ "manovra": "stallo-paracadutale",
+ "id": "2026-12-21_1a886116_VP_stallo_paracadutale",
+ "versione": {
+  "commit": "1a886116",
+  "data": "2026-12-21",
+  "ora": "13:57",
+  "branch": "main",
+  "worktree": "ParagliderSim",
+  "modifiche": false,
+  "label": "pluto4s-regolazioni-pilota",
+  "descrizione": "Manovre della Fase 1 sulla Pluto 4 S con le regolazioni del pilota, 88,5 kg. Il motore è quello di sempre: cambia la vela, che finora nelle prove era la scuola M. Guardare: virata a freno e a peso, pompata, spirale, orecchie. Le chiusure e lo stallo sono la parte debole: dopo la frontale la vela non riparte, dopo l'asimmetrica al 50% si rovescia.",
+  "lotto": "VP_stallo_paracadutale"
+ },
+ "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "pilota",
+   "label": "Pilota",
+   "valori": {
+    "siv_11_pre_stall_wingtips_back": "Pre-stallo punte indietro (SIV 11)"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "pilota-siv-11-pre-stall-wingtips-back",
+   "file": "VP_stallo_paracadutale_siv11",
+   "param": {
+    "pilota": "siv_11_pre_stall_wingtips_back"
+   },
+   "misure": {
+    "pitchMax": 18.992,
+    "pitchMin": -20.848,
+    "pitchSwing": 39.84,
+    "gammaMax": 4.236,
+    "gammaMin": -25.058,
+    "altGain": 0.0,
+    "tasMin": 33.619,
+    "tasMax": 49.097,
+    "vzMin": -4.817,
+    "gMin": 0.54,
+    "gMax": 1.484,
+    "stallMax": 0.283,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.154
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 6.53,
+   "dati": "passate/pilota-siv-11-pre-stall-wingtips-back.json.gz",
+   "mesh": "passate/pilota-siv-11-pre-stall-wingtips-back.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "VP_stallo_paracadutale": "# VP_stallo_paracadutale: pre-stallo con punte indietro (stoffa libera 125 Hz)\n\nPilota virtuale: avvicinamento lento allo stallo fino alla separazione delle punte e rilascio di colpo, eseguito sulla stoffa libera senza modificare soglie o tempi.\nConfigurazione: wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\nCriterio bloccante: sole violazioni di invarianti (stato finito, tensioni non negative). Durata massima consentita dalla fase: 20.0 s, seguita da 5 s a mani alzate.\nFinestra di uscita: misurata dall'ingresso nella fase di rilascio del pilota virtuale fino alla fine del tratto neutro.\nChiusura della vela: letta dalla stoffa tramite CollapseMax, SpanCollapse e HalfCollapseL/R (da FlightTelemetry.Strips; 0 % aperta, 100 % tutta chiusa). ClothCollapseL/R è il comando dell'istruttore e non viene usato; FlightTelemetry.Cells è vuoto e LeftFoldHingeEta/RightFoldHingeEta sono fissi.\n\"Manovra finita\" vuol dire solo che il pilota virtuale è arrivato in fondo alle sue fasi. \"Criteri del pilota virtuale\" dice se la manovra è riuscita secondo le sue soglie, tarate sul vecchio motore e ancora da ricontrollare: è un'informazione, non un giudizio sul volo e non blocca la prova.\nFreni: il pilota virtuale comanda direttamente i metri di corsa, quindi la corsa a vuoto non si somma al comando (freePlay=ignored).\n\n## Misure stallo e uscita\n\n| Manovra | TAS trim km/h | Vz trim m/s | Durata manovra s | Vz min m/s | TAS min km/h | TAS fine km/h | Pitch min/max manovra ° | Pitch min/max uscita ° | Stallo max | Chiusura max cassone % | Chiusura max SX/DX % |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| Pre-stallo punte indietro (SIV 11) | 40.3 | -1.41 | 1.54 | -1.53 | 33.5 | 43.3 | -3.5/19.0 | -20.8/19.0 | 0.28 | 15.4 | 10.4/10.4 |\n\n## Stato pilota virtuale e fine volo\n\n| Caso | Fase VP | Manovra finita | Criteri del pilota virtuale | Vz fine m/s | TAS fine km/h | Chiusura residua SX/DX % | Dove si ferma / cosa manca | Riepilogo pilota virtuale |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| Pre-stallo punte indietro (SIV 11) | 2 | sì | raggiunti | 0.69 | 43.3 | 0.0/0.0 | tutte le fasi completate; criteri raggiunti | Rilascio a tipStall 0.26 (Centro 0.22) · MinTAS 33.5 -> 38.8 km/h |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-21T14:02:32"
+}

@@ -1,0 +1,216 @@
+{
+ "manovra": "vite-negativa",
+ "id": "2026-12-21_1a886116_VP_vite_negativa",
+ "versione": {
+  "commit": "1a886116",
+  "data": "2026-12-21",
+  "ora": "13:58",
+  "branch": "main",
+  "worktree": "ParagliderSim",
+  "modifiche": false,
+  "label": "pluto4s-regolazioni-pilota",
+  "descrizione": "Manovre della Fase 1 sulla Pluto 4 S con le regolazioni del pilota, 88,5 kg. Il motore è quello di sempre: cambia la vela, che finora nelle prove era la scuola M. Guardare: virata a freno e a peso, pompata, spirale, orecchie. Le chiusure e lo stallo sono la parte debole: dopo la frontale la vela non riparte, dopo l'asimmetrica al 50% si rovescia.",
+  "lotto": "VP_vite_negativa"
+ },
+ "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "sonda",
+   "label": "Ingresso",
+   "valori": {
+    "65_50_100": "freni 65 % -> 50 % / 100 %",
+    "75_0_100": "freni 75 % -> 0 % / 100 %",
+    "trim_0_100": "trim 0 % -> 0 % / 100 %"
+   }
+  },
+  {
+   "key": "lato",
+   "label": "Lato",
+   "valori": {
+    "dx": "destra",
+    "sx": "sinistra"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "sonda-65-50-100-lato-dx",
+   "file": "VP_vite_negativa_65_50_100_dx",
+   "param": {
+    "sonda": "65_50_100",
+    "lato": "dx"
+   },
+   "misure": {
+    "pitchMax": 21.776,
+    "pitchMin": -58.379,
+    "pitchSwing": 80.155,
+    "gammaMax": 7.267,
+    "gammaMin": -57.417,
+    "altGain": 0.093,
+    "tasMin": 21.803,
+    "tasMax": 56.687,
+    "vzMin": -11.061,
+    "gMin": 0.608,
+    "gMax": 2.119,
+    "stallMax": 1.0,
+    "rollMax": 35.252,
+    "headingAbs": 325.128,
+    "collapseMax": 0.983
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 15.55,
+   "dati": "passate/sonda-65-50-100-lato-dx.json.gz",
+   "mesh": "passate/sonda-65-50-100-lato-dx.mesh.gz"
+  },
+  {
+   "id": "sonda-65-50-100-lato-sx",
+   "file": "VP_vite_negativa_65_50_100_sx",
+   "param": {
+    "sonda": "65_50_100",
+    "lato": "sx"
+   },
+   "misure": {
+    "pitchMax": 21.776,
+    "pitchMin": -58.146,
+    "pitchSwing": 79.921,
+    "gammaMax": 7.267,
+    "gammaMin": -57.509,
+    "altGain": 0.093,
+    "tasMin": 21.803,
+    "tasMax": 58.119,
+    "vzMin": -11.385,
+    "gMin": 0.664,
+    "gMax": 2.3,
+    "stallMax": 1.0,
+    "rollMax": 38.695,
+    "headingAbs": 319.185,
+    "collapseMax": 0.996
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 15.46,
+   "dati": "passate/sonda-65-50-100-lato-sx.json.gz",
+   "mesh": "passate/sonda-65-50-100-lato-sx.mesh.gz"
+  },
+  {
+   "id": "sonda-75-0-100-lato-dx",
+   "file": "VP_vite_negativa_75_0_100_dx",
+   "param": {
+    "sonda": "75_0_100",
+    "lato": "dx"
+   },
+   "misure": {
+    "pitchMax": 22.86,
+    "pitchMin": -71.484,
+    "pitchSwing": 94.344,
+    "gammaMax": 12.544,
+    "gammaMin": -62.253,
+    "altGain": 0.0,
+    "tasMin": 21.782,
+    "tasMax": 61.716,
+    "vzMin": -13.176,
+    "gMin": 0.747,
+    "gMax": 2.268,
+    "stallMax": 0.785,
+    "rollMax": 66.466,
+    "headingAbs": 658.465,
+    "collapseMax": 0.974
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 16.13,
+   "dati": "passate/sonda-75-0-100-lato-dx.json.gz",
+   "mesh": "passate/sonda-75-0-100-lato-dx.mesh.gz"
+  },
+  {
+   "id": "sonda-75-0-100-lato-sx",
+   "file": "VP_vite_negativa_75_0_100_sx",
+   "param": {
+    "sonda": "75_0_100",
+    "lato": "sx"
+   },
+   "misure": {
+    "pitchMax": 22.86,
+    "pitchMin": -70.986,
+    "pitchSwing": 93.846,
+    "gammaMax": 5.797,
+    "gammaMin": -62.275,
+    "altGain": 0.0,
+    "tasMin": 21.782,
+    "tasMax": 61.032,
+    "vzMin": -13.052,
+    "gMin": 0.747,
+    "gMax": 2.276,
+    "stallMax": 0.785,
+    "rollMax": 66.447,
+    "headingAbs": 654.456,
+    "collapseMax": 0.998
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 16.03,
+   "dati": "passate/sonda-75-0-100-lato-sx.json.gz",
+   "mesh": "passate/sonda-75-0-100-lato-sx.mesh.gz"
+  },
+  {
+   "id": "sonda-trim-0-100-lato-dx",
+   "file": "VP_vite_negativa_trim_0_100_dx",
+   "param": {
+    "sonda": "trim_0_100",
+    "lato": "dx"
+   },
+   "misure": {
+    "pitchMax": 25.921,
+    "pitchMin": -75.634,
+    "pitchSwing": 101.555,
+    "gammaMax": 21.628,
+    "gammaMin": -69.355,
+    "altGain": 0.0,
+    "tasMin": 25.779,
+    "tasMax": 64.759,
+    "vzMin": -14.236,
+    "gMin": 0.519,
+    "gMax": 2.883,
+    "stallMax": 0.875,
+    "rollMax": 72.922,
+    "headingAbs": 766.279,
+    "collapseMax": 0.959
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 13.68,
+   "dati": "passate/sonda-trim-0-100-lato-dx.json.gz",
+   "mesh": "passate/sonda-trim-0-100-lato-dx.mesh.gz"
+  },
+  {
+   "id": "sonda-trim-0-100-lato-sx",
+   "file": "VP_vite_negativa_trim_0_100_sx",
+   "param": {
+    "sonda": "trim_0_100",
+    "lato": "sx"
+   },
+   "misure": {
+    "pitchMax": 27.343,
+    "pitchMin": -75.628,
+    "pitchSwing": 102.971,
+    "gammaMax": 23.75,
+    "gammaMin": -69.009,
+    "altGain": 0.0,
+    "tasMin": 25.78,
+    "tasMax": 65.581,
+    "vzMin": -14.189,
+    "gMin": 0.545,
+    "gMax": 2.912,
+    "stallMax": 0.874,
+    "rollMax": 72.195,
+    "headingAbs": 763.448,
+    "collapseMax": 0.971
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 13.63,
+   "dati": "passate/sonda-trim-0-100-lato-sx.json.gz",
+   "mesh": "passate/sonda-trim-0-100-lato-sx.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "VP_vite_negativa": "# VP_vite_negativa: sonde di vite negativa con pilota virtuale (stoffa libera 125 Hz)\n\nPilota virtuale: tre sonde di vite negativa su entrambi i lati (destra e sinistra), eseguite sulla stoffa libera senza modificare soglie o tempi.\n- freni 65 % -> 50 % / 100 % (destra): wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\n- freni 65 % -> 50 % / 100 % (sinistra): wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\n- freni 75 % -> 0 % / 100 % (destra): wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\n- freni 75 % -> 0 % / 100 % (sinistra): wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\n- trim 0 % -> 0 % / 100 % (destra): wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\n- trim 0 % -> 0 % / 100 % (sinistra): wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\nCriterio bloccante: sole violazioni di invarianti (stato finito, tensioni non negative). Durata massima consentita dalla fase: 27.0 s, seguita da 5 s a mani alzate.\nChiusura della vela: letta dalla stoffa tramite CollapseMax, SpanCollapse e HalfCollapseL/R (da FlightTelemetry.Strips; 0 % aperta, 100 % tutta chiusa). ClothCollapseL/R è il comando dell'istruttore e non viene usato; FlightTelemetry.Cells è vuoto e LeftFoldHingeEta/RightFoldHingeEta sono fissi.\n\"Manovra finita\" vuol dire solo che il pilota virtuale è arrivato in fondo alle sue fasi. \"Criteri del pilota virtuale\" dice se la manovra è riuscita secondo le sue soglie, tarate sul vecchio motore e ancora da ricontrollare: è un'informazione, non un giudizio sul volo e non blocca la prova.\nFreni: il pilota virtuale comanda direttamente i metri di corsa, quindi la corsa a vuoto non si somma al comando (freePlay=ignored).\n\n## Misure vite negativa e recupero\n\n| Caso | Durata s | Rotta girata ° | Velocità rotazione picco °/s (segno) | Raggio min m | ΔStallo max | Vz min m/s | TAS min/fine km/h | Pitch min/max uscita ° | Chiusura max % |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| freni 65 % -> 50 % / 100 % (destra) | 10.58 | 324.8 | 88.6 (+88.6) | 3.4 | 0.81 | -9.61 | 21.8/39.2 | -58.4/9.0 | 91.3 |\n| freni 65 % -> 50 % / 100 % (sinistra) | 10.50 | -318.9 | 88.6 (-88.6) | 3.4 | 0.81 | -8.94 | 21.8/37.0 | -58.1/14.3 | 93.2 |\n| freni 75 % -> 0 % / 100 % (destra) | 11.14 | 645.5 | 226.1 (+226.1) | 1.6 | 0.74 | -13.18 | 21.8/38.1 | -71.5/17.8 | 97.5 |\n| freni 75 % -> 0 % / 100 % (sinistra) | 11.08 | -637.2 | 226.1 (-226.1) | 1.6 | 0.74 | -13.05 | 21.8/39.4 | -71.0/10.6 | 98.4 |\n| trim 0 % -> 0 % / 100 % (destra) | 8.70 | 735.4 | 344.8 (+344.8) | 1.0 | 0.80 | -12.06 | 25.8/35.4 | -75.0/25.9 | 93.7 |\n| trim 0 % -> 0 % / 100 % (sinistra) | 8.68 | -733.3 | 344.6 (-344.6) | 1.0 | 0.80 | -11.93 | 25.8/35.5 | -75.4/27.3 | 94.9 |\n\n## Stato pilota virtuale e fine volo\n\n| Caso | Fase VP | Manovra finita | Criteri del pilota virtuale | Vz fine m/s | TAS fine km/h | Chiusura residua SX/DX % | Dove si ferma / cosa manca | Riepilogo pilota virtuale |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| freni 65 % -> 50 % / 100 % (destra) | 2 | sì | raggiunti | -0.90 | 39.2 | 8.0/1.8 | tutte le fasi completate; criteri raggiunti | Side DX · Rmin 3.4 m · MaxYaw 88.6 °/s · ΔStall 0.81 · TAS 42.6 km/h |\n| freni 65 % -> 50 % / 100 % (sinistra) | 2 | sì | raggiunti | 0.45 | 37.0 | 13.9/19.0 | tutte le fasi completate; criteri raggiunti | Side SX · Rmin 3.4 m · MaxYaw 88.6 °/s · ΔStall 0.81 · TAS 39.8 km/h |\n| freni 75 % -> 0 % / 100 % (destra) | 2 | sì | raggiunti | -2.34 | 38.1 | 0.0/0.0 | tutte le fasi completate; criteri raggiunti | Side DX · Rmin 1.6 m · MaxYaw 226.1 °/s · ΔStall 0.74 · TAS 61.2 km/h |\n| freni 75 % -> 0 % / 100 % (sinistra) | 2 | sì | raggiunti | -1.74 | 39.4 | 0.0/0.0 | tutte le fasi completate; criteri raggiunti | Side SX · Rmin 1.6 m · MaxYaw 226.1 °/s · ΔStall 0.74 · TAS 60.5 km/h |\n| trim 0 % -> 0 % / 100 % (destra) | 2 | sì | raggiunti | 0.82 | 35.4 | 0.0/1.2 | tutte le fasi completate; criteri raggiunti | Side DX · Rmin 1.0 m · MaxYaw 344.8 °/s · ΔStall 0.80 · TAS 46.2 km/h |\n| trim 0 % -> 0 % / 100 % (sinistra) | 2 | sì | raggiunti | 1.46 | 35.5 | 0.0/0.0 | tutte le fasi completate; criteri raggiunti | Side SX · Rmin 1.0 m · MaxYaw 344.6 °/s · ΔStall 0.80 · TAS 45.8 km/h |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-21T14:02:37"
+}

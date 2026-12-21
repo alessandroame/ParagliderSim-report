@@ -1,0 +1,122 @@
+{
+ "manovra": "termica-ingresso-dritto",
+ "id": "2026-12-21_1a886116_termica-dritto",
+ "versione": {
+  "commit": "1a886116",
+  "data": "2026-12-21",
+  "ora": "13:59",
+  "branch": "main",
+  "worktree": "ParagliderSim",
+  "modifiche": false,
+  "label": "pluto4s-regolazioni-pilota",
+  "descrizione": "Manovre della Fase 1 sulla Pluto 4 S con le regolazioni del pilota, 88,5 kg. Il motore è quello di sempre: cambia la vela, che finora nelle prove era la scuola M. Guardare: virata a freno e a peso, pompata, spirale, orecchie. Le chiusure e lo stallo sono la parte debole: dopo la frontale la vela non riparte, dopo l'asimmetrica al 50% si rovescia.",
+  "lotto": "termica-dritto"
+ },
+ "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=10.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "vento_apertura",
+   "label": "Vento lungo apertura",
+   "unit": ""
+  },
+  {
+   "key": "termica",
+   "label": "Termica",
+   "unit": ""
+  }
+ ],
+ "passate": [
+  {
+   "id": "vento-apertura-spento-termica-calma",
+   "file": "termica_calma_off",
+   "param": {
+    "vento_apertura": "spento",
+    "termica": "calma"
+   },
+   "misure": {
+    "pitchMax": -0.529,
+    "pitchMin": -3.722,
+    "pitchSwing": 3.193,
+    "gammaMax": -4.914,
+    "gammaMin": -8.147,
+    "altGain": 0.0,
+    "tasMin": 40.218,
+    "tasMax": 41.992,
+    "vzMin": -1.595,
+    "gMin": 0.969,
+    "gMax": 1.048,
+    "stallMax": 0.0,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=10.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 27.94,
+   "dati": "passate/vento-apertura-spento-termica-calma.json.gz",
+   "mesh": "passate/vento-apertura-spento-termica-calma.mesh.gz"
+  },
+  {
+   "id": "vento-apertura-spento-termica-5m-s-r38m",
+   "file": "termica_t5r38_dritto_off",
+   "param": {
+    "vento_apertura": "spento",
+    "termica": "5m/s R38m"
+   },
+   "misure": {
+    "pitchMax": 8.201,
+    "pitchMin": -11.83,
+    "pitchSwing": 20.03,
+    "gammaMax": 24.542,
+    "gammaMin": -23.945,
+    "altGain": 0.0,
+    "tasMin": 35.42,
+    "tasMax": 47.671,
+    "vzMin": -4.461,
+    "gMin": 0.701,
+    "gMax": 1.31,
+    "stallMax": 0.0,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=10.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 27.94,
+   "dati": "passate/vento-apertura-spento-termica-5m-s-r38m.json.gz",
+   "mesh": "passate/vento-apertura-spento-termica-5m-s-r38m.mesh.gz"
+  },
+  {
+   "id": "vento-apertura-spento-termica-3-5m-s-r55m",
+   "file": "termica_t35r55_dritto_off",
+   "param": {
+    "vento_apertura": "spento",
+    "termica": "3.5m/s R55m"
+   },
+   "misure": {
+    "pitchMax": 0.032,
+    "pitchMin": -4.606,
+    "pitchSwing": 4.638,
+    "gammaMax": 13.081,
+    "gammaMin": -12.711,
+    "altGain": 0.0,
+    "tasMin": 38.229,
+    "tasMax": 43.306,
+    "vzMin": -2.459,
+    "gMin": 0.876,
+    "gMax": 1.129,
+    "stallMax": 0.0,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=10.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 27.94,
+   "dati": "passate/vento-apertura-spento-termica-3-5m-s-r55m.json.gz",
+   "mesh": "passate/vento-apertura-spento-termica-3-5m-s-r55m.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "termica_vento_apertura": "﻿# Prove in termica: vento lungo l'apertura\n\nModalità provate: off. Extra (8 m/s R40m, turbolenza moderata): no.\nConfigurazione prima passata: wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=10.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\n\n| Modo | Passata | Termica | Scost. | Roll picco ° | |Roll| max ° | dRotta ° | Rotta vers. est. ° | dX m | dX vers. est. m | Pitch min/max ° | Esc. pitch ° | g min/max | Chiusura max | Chius. sx/dx | Chius. fine | Riapertura s | dW estremità max m/s | Viol. |\n| :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |\n| off | calma | calma | – | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | -3.72/-0.53 | 3.19 | 0.969/1.049 | 0.000 | 0.000/0.000 | 0.000 | – | 0.000 (0.00) | no |\n| off | t5r38_dritto | 5m/s R38m | 0.0R | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | -11.83/8.20 | 20.03 | 0.701/1.310 | 0.000 | 0.000/0.000 | 0.000 | – | 0.000 (0.00) | no |\n| off | t5r38_lato10_dx | 5m/s R38m | +1.0R | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | -7.37/1.95 | 9.32 | 0.902/1.131 | 0.000 | 0.000/0.000 | 0.000 | – | 1.201 (+1.20) | no |\n| off | t5r38_lato10_sx | 5m/s R38m | -1.0R | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | -7.37/1.95 | 9.32 | 0.902/1.131 | 0.000 | 0.000/0.000 | 0.000 | – | 1.201 (-1.20) | no |\n| off | t5r38_lato07_dx | 5m/s R38m | +0.7R | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | -8.43/3.58 | 12.01 | 0.793/1.170 | 0.000 | 0.000/0.000 | 0.000 | – | 1.500 (+1.50) | no |\n| off | t5r38_lato07_sx | 5m/s R38m | -0.7R | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | -8.43/3.58 | 12.01 | 0.793/1.170 | 0.000 | 0.000/0.000 | 0.000 | – | 1.500 (-1.50) | no |\n| off | t35r55_dritto | 3.5m/s R55m | 0.0R | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | -4.61/0.03 | 4.64 | 0.876/1.129 | 0.000 | 0.000/0.000 | 0.000 | – | 0.000 (0.00) | no |\n| off | t35r55_lato10_dx | 3.5m/s R55m | +1.0R | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | -3.66/-0.53 | 3.13 | 0.950/1.049 | 0.000 | 0.000/0.000 | 0.000 | – | 0.610 (+0.61) | no |\n| off | t35r55_lato10_sx | 3.5m/s R55m | -1.0R | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | -3.66/-0.53 | 3.13 | 0.950/1.049 | 0.000 | 0.000/0.000 | 0.000 | – | 0.610 (-0.61) | no |\n| off | t35r55_lato07_dx | 3.5m/s R55m | +0.7R | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | -4.18/-0.53 | 3.65 | 0.935/1.081 | 0.000 | 0.000/0.000 | 0.000 | – | 0.730 (+0.73) | no |\n| off | t35r55_lato07_sx | 3.5m/s R55m | -0.7R | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | -4.18/-0.53 | 3.65 | 0.935/1.081 | 0.000 | 0.000/0.000 | 0.000 | – | 0.730 (-0.73) | no |\n\n## Confronto speculare destra / sinistra\n\n| Modo | Coppia | |dRoll| ° | |dRotta| ° | |dX| m | dPitch esc. ° | dg max |\n| :--- | :--- | ---: | ---: | ---: | ---: | ---: |\n| off | t5r38_lato10_dx / t5r38_lato10_sx | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |\n| off | t5r38_lato07_dx / t5r38_lato07_sx | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |\n| off | t35r55_lato10_dx / t35r55_lato10_sx | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |\n| off | t35r55_lato07_dx / t35r55_lato07_sx | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-21T14:02:43"
+}

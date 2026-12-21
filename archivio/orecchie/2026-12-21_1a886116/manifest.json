@@ -1,0 +1,85 @@
+{
+ "manovra": "orecchie",
+ "id": "2026-12-21_1a886116",
+ "versione": {
+  "commit": "1a886116",
+  "data": "2026-12-21",
+  "ora": "13:57",
+  "branch": "main",
+  "worktree": "ParagliderSim",
+  "modifiche": false,
+  "label": "pluto4s-regolazioni-pilota",
+  "descrizione": "Manovre della Fase 1 sulla Pluto 4 S con le regolazioni del pilota, 88,5 kg. Il motore è quello di sempre: cambia la vela, che finora nelle prove era la scuola M. Guardare: virata a freno e a peso, pompata, spirale, orecchie. Le chiusure e lo stallo sono la parte debole: dopo la frontale la vela non riparte, dopo l'asimmetrica al 50% si rovescia."
+ },
+ "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "tenuta",
+   "label": "Tenuta",
+   "unit": "s"
+  }
+ ],
+ "passate": [
+  {
+   "id": "tenuta-5",
+   "file": "orecchie_tenuta-5s",
+   "param": {
+    "tenuta": "5"
+   },
+   "misure": {
+    "pitchMax": 8.756,
+    "pitchMin": -21.214,
+    "pitchSwing": 29.97,
+    "gammaMax": 4.229,
+    "gammaMin": -30.168,
+    "altGain": 0.0,
+    "tasMin": 33.446,
+    "tasMax": 51.162,
+    "vzMin": -5.179,
+    "gMin": 0.674,
+    "gMax": 1.5,
+    "stallMax": 0.43,
+    "rollMax": 40.701,
+    "headingAbs": 172.22,
+    "collapseMax": 0.998
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 19.97,
+   "dati": "passate/tenuta-5.json.gz",
+   "mesh": "passate/tenuta-5.mesh.gz"
+  },
+  {
+   "id": "tenuta-10",
+   "file": "orecchie_tenuta-10s",
+   "param": {
+    "tenuta": "10"
+   },
+   "misure": {
+    "pitchMax": 7.288,
+    "pitchMin": -12.001,
+    "pitchSwing": 19.29,
+    "gammaMax": -4.605,
+    "gammaMin": -30.168,
+    "altGain": 0.0,
+    "tasMin": 33.446,
+    "tasMax": 44.1,
+    "vzMin": -5.179,
+    "gMin": 0.674,
+    "gMax": 1.382,
+    "stallMax": 0.43,
+    "rollMax": 31.08,
+    "headingAbs": 153.943,
+    "collapseMax": 0.998
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 24.96,
+   "dati": "passate/tenuta-10.json.gz",
+   "mesh": "passate/tenuta-10.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "orecchie_grandi": "# H6: grandi orecchie (stoffa libera 125 Hz)\n\nGrandi orecchie (Instructor.BigEarsActive): per lato si tirano insieme il cordino delle orecchie e la A più esterna delle due. Tenute 5 e 10 s a mani alzate, poi rilascio e 15 s a mani alzate.\n- tenuta 5 s: wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\n- tenuta 10 s: wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\n\nValori \"orecchie\": media della seconda metà della tenuta. Apertura aperta: frazione dei 10 tratti di apertura con chiusura media delle celle < 0.15. Riapertura 90%: dal rilascio, finché l'apertura aperta resta ≥ 90% di quella in trim. Riapertura completa: tutte le celle sotto 0.1 fino alla fine.\n\n## Orecchie tenute\n\n| Tenuta s | Vz trim m/s | TAS trim km/h | Vz orecchie m/s | TAS orecchie km/h | Vz min m/s | Apertura aperta | Chiusura media | |Roll| max ° |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| 5 | -1.41 | 40.3 | -4.29 | 36.6 | -5.18 | 0.37 | 0.417 | 7.6 |\n| 10 | -1.41 | 40.3 | -3.33 | 40.7 | -5.18 | 0.40 | 0.390 | 14.9 |\n\n## Rilascio\n\n| Tenuta s | Pitch min ° | Pitch max ° | G max | Vz min m/s | Riapertura 90% s | Riapertura completa s | Vz a fine m/s |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| 5 | -21.2 | 8.8 | 1.50 | -5.11 | 7.10 | 7.64 | -1.18 |\n| 10 | -9.1 | -0.5 | 1.22 | -2.87 | 7.48 | 8.30 | -1.51 |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-21T14:02:39"
+}

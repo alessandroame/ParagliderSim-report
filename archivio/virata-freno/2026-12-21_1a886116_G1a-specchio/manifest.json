@@ -1,0 +1,108 @@
+{
+ "manovra": "virata-freno",
+ "id": "2026-12-21_1a886116_G1a-specchio",
+ "versione": {
+  "commit": "1a886116",
+  "data": "2026-12-21",
+  "ora": "13:57",
+  "branch": "main",
+  "worktree": "ParagliderSim",
+  "modifiche": false,
+  "label": "pluto4s-regolazioni-pilota",
+  "nota": "Prove a gradini, gradino 1: simmetria destra/sinistra con un freno. motore stoffa, vela pluto_aame.json, 88.5 kg in volo.",
+  "descrizione": "Manovre della Fase 1 sulla Pluto 4 S con le regolazioni del pilota, 88,5 kg. Il motore è quello di sempre: cambia la vela, che finora nelle prove era la scuola M. Guardare: virata a freno e a peso, pompata, spirale, orecchie. Le chiusure e lo stallo sono la parte debole: dopo la frontale la vela non riparte, dopo l'asimmetrica al 50% si rovescia.",
+  "lotto": "G1a-specchio"
+ },
+ "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "hybrid": "Hybrid (motore a strisce + stoffa guidata; tolto)",
+    "strisce": "motore a strisce da solo (tolto)",
+    "stoffa": "stoffa libera (la vela di stoffa porta il pilota)"
+   }
+  },
+  {
+   "key": "lato",
+   "label": "Lato",
+   "valori": {
+    "dx": "destra",
+    "sx": "sinistra"
+   }
+  },
+  {
+   "key": "freno",
+   "label": "Freno",
+   "unit": "%"
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-stoffa-lato-dx-freno-25",
+   "file": "G1a_virata-freno_25_dx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "lato": "dx",
+    "freno": "25"
+   },
+   "misure": {
+    "pitchMax": 1.604,
+    "pitchMin": -11.024,
+    "pitchSwing": 12.628,
+    "gammaMax": -2.736,
+    "gammaMin": -15.508,
+    "altGain": 0.0,
+    "tasMin": 34.873,
+    "tasMax": 41.537,
+    "vzMin": -2.882,
+    "gMin": 0.929,
+    "gMax": 1.23,
+    "stallMax": 0.001,
+    "rollMax": 23.272,
+    "headingAbs": 243.672,
+    "collapseMax": 0.104
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 11.95,
+   "dati": "passate/motore-stoffa-lato-dx-freno-25.json.gz",
+   "mesh": "passate/motore-stoffa-lato-dx-freno-25.mesh.gz"
+  },
+  {
+   "id": "motore-stoffa-lato-sx-freno-25",
+   "file": "G1a_virata-freno_25_sx_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "lato": "sx",
+    "freno": "25"
+   },
+   "misure": {
+    "pitchMax": 1.604,
+    "pitchMin": -11.024,
+    "pitchSwing": 12.628,
+    "gammaMax": -2.736,
+    "gammaMin": -15.508,
+    "altGain": 0.0,
+    "tasMin": 34.873,
+    "tasMax": 41.537,
+    "vzMin": -2.882,
+    "gMin": 0.929,
+    "gMax": 1.23,
+    "stallMax": 0.001,
+    "rollMax": 23.272,
+    "headingAbs": 243.672,
+    "collapseMax": 0.104
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 11.95,
+   "dati": "passate/motore-stoffa-lato-sx-freno-25.json.gz",
+   "mesh": "passate/motore-stoffa-lato-sx-freno-25.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "G1a_trim": "# G1a — Trim e simmetria destra/sinistra\n\nGradino 1, prova `G1a_trim`, manovra del catalogo `polare-speedbar`. Motore stoffa, vela pluto_aame.json, 88.5 kg in volo, aria calma.\n\nGesto: mani alte per 20 s; poi, in due passate separate, un freno al 25 % tenuto 12 s, a destra e a sinistra. Mani alte: media degli ultimi 8 s; con il freno: media degli ultimi 2 s. Errore di specchio: la misura del lotto L2 (rollio, imbardata e rateo di rollio opposti; beccheggio, caduta e velocità uguali), istante per istante.\n\nSono misure, non giudizi: si confrontano con un'altra versione con `python tools/confronta_gradini.py`.\n\n| Passata | Grandezza | Valore | Unità | Nota |\n| :--- | :--- | ---: | :--- | :--- |\n| mani-alte | velocità | 40.59 | km/h |  |\n| mani-alte | caduta | -1.352 | m/s |  |\n| mani-alte | efficienza | 8.276 |  |  |\n| mani-alte | beccheggio | -2.476 | ° |  |\n| mani-alte | carico | 1 | g |  |\n| mani-alte | velocità, oscillazione residua | 0.196 | km/h |  |\n| mani-alte | caduta, oscillazione residua | 0.082 | m/s |  |\n| mani-alte | quota di tempo in stallo | 0 |  |  |\n| mani-alte | chiusura massima delle celle | 0 |  |  |\n| mani-alte | tensione ai moschettoni su peso | 0.89 |  |  |\n| mani-alte | tensione moschettoni, destra meno sinistra | 0 | N |  |\n| mani-alte | rollio massimo (valore assoluto) | 0 | ° |  |\n| mani-alte | imbardata massima (valore assoluto) | 0 | °/s |  |\n| mani-alte | deriva di rotta | -0 | ° |  |\n| mani-alte | energia specifica, fine meno inizio | -263.973 | J/kg |  |\n| mani-alte | energia specifica, risalita massima | 0 | J/kg |  |\n| freno-dx | rotta girata | 243.972 | ° |  |\n| freno-dx | rollio a regime | 17.918 | ° |  |\n| freno-dx | velocità a regime | 38.246 | km/h |  |\n| freno-dx | energia specifica, fine meno inizio | -194.232 | J/kg |  |\n| freno-dx | energia specifica, risalita massima | 0 | J/kg |  |\n| freno-sx | rotta girata | -243.972 | ° |  |\n| freno-sx | rollio a regime | -17.918 | ° |  |\n| freno-sx | velocità a regime | 38.246 | km/h |  |\n| freno-sx | energia specifica, fine meno inizio | -194.232 | J/kg |  |\n| freno-sx | energia specifica, risalita massima | 0 | J/kg |  |\n| specchio | errore di specchio massimo | 0 | misto (°, °/s, m/s, km/h) |  |\n| specchio | rotta girata, destra più sinistra | 0 | ° |  |\n| specchio | rollio a regime, destra più sinistra | 0 | ° |  |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-21T14:01:44"
+}

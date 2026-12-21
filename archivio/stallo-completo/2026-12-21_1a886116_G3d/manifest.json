@@ -1,0 +1,63 @@
+{
+ "manovra": "stallo-completo",
+ "id": "2026-12-21_1a886116_G3d",
+ "versione": {
+  "commit": "1a886116",
+  "data": "2026-12-21",
+  "ora": "13:58",
+  "branch": "main",
+  "worktree": "ParagliderSim",
+  "modifiche": false,
+  "label": "pluto4s-regolazioni-pilota",
+  "nota": "Prove a gradini, gradino 3: stallo completo, versione corta del lotto L6. motore stoffa, vela pluto_aame.json, 88.5 kg in volo.",
+  "descrizione": "Manovre della Fase 1 sulla Pluto 4 S con le regolazioni del pilota, 88,5 kg. Il motore è quello di sempre: cambia la vela, che finora nelle prove era la scuola M. Guardare: virata a freno e a peso, pompata, spirale, orecchie. Le chiusure e lo stallo sono la parte debole: dopo la frontale la vela non riparte, dopo l'asimmetrica al 50% si rovescia.",
+  "lotto": "G3d"
+ },
+ "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera collapseGesture=on pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "hybrid": "Hybrid (motore a strisce + stoffa guidata; tolto)",
+    "strisce": "motore a strisce da solo (tolto)",
+    "stoffa": "stoffa libera (la vela di stoffa porta il pilota)"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-stoffa",
+   "file": "G3d_stallo_completo_neutro",
+   "param": {
+    "motore": "stoffa"
+   },
+   "misure": {
+    "pitchMax": 38.646,
+    "pitchMin": -36.238,
+    "pitchSwing": 74.884,
+    "gammaMax": -1.988,
+    "gammaMin": -89.812,
+    "altGain": 0.0,
+    "tasMin": 20.61,
+    "tasMax": 47.098,
+    "vzMin": -9.721,
+    "gMin": 0.716,
+    "gMax": 2.604,
+    "stallMax": 1.0,
+    "rollMax": 32.021,
+    "headingAbs": 278.763,
+    "collapseMax": 1.0
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera collapseGesture=on pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 34.94,
+   "dati": "passate/motore-stoffa.json.gz",
+   "mesh": "passate/motore-stoffa.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "G3d_stallo": "# G3d — Stallo completo\n\nGradino 3, prova `G3d_stallo`, manovra del catalogo `stallo-completo`. Motore stoffa, vela pluto_aame.json, 88.5 kg in volo, aria calma.\n\nGesto: i due freni a fondo di colpo, tenuti 10 s, rilasciati di colpo; poi mani alte 25 s. La chiusura è tirata con il gesto del pilota sui cordini A, come nel simulatore. È la versione corta del lotto L6: stessi casi, solo l'uscita a mani alte (25 s). Le chiusure cambiano da una passata all'altra: una passata sola dice poco.\n\nSono misure, non giudizi: si confrontano con un'altra versione con `python tools/confronta_gradini.py`.\n\n| Passata | Grandezza | Valore | Unità | Nota |\n| :--- | :--- | ---: | :--- | :--- |\n| stallo | velocità a trim prima della manovra | 40.257 | km/h |  |\n| stallo | chiusura massima delle celle a trim, prima della manovra | 0 |  |  |\n| stallo | manovra: chiusura massima delle celle | 0.998 |  |  |\n| stallo | chiusura massima di una semiala (media dei cassoni) | 0.7 |  |  |\n| stallo | manovra: caduta massima | -7.771 | m/s |  |\n| stallo | manovra: velocità minima | 20.609 | km/h |  |\n| stallo | manovra: beccheggio massimo | 38.659 | ° |  |\n| stallo | manovra: rotta girata (valore assoluto) | 2.347 | ° |  |\n| stallo | uscita: rotta girata fino all'assestamento | 281.109 | ° |  |\n| stallo | uscita: picchiata massima | -36.241 | ° |  |\n| stallo | uscita: cabrata massima | 3.919 | ° |  |\n| stallo | uscita: rollio massimo (valore assoluto) | 32.021 | ° |  |\n| stallo | uscita: caduta massima | -9.722 | m/s |  |\n| stallo | uscita: carico massimo | 1.345 | g |  |\n| stallo | uscita: tempo di riapertura | – | s | la chiusura massima delle celle non scende sotto 0,10 entro 25 s (definizione del lotto L6): guardare anche il valore a trim e quello finale |\n| stallo | uscita: chiusura massima delle celle negli ultimi 2 s | 0.992 |  |  |\n| stallo | uscita: tempo fino alla fine dello stallo | 5.264 | s |  |\n| stallo | uscita: assestamento laterale | – | s | non assestata entro 25 s |\n| stallo | uscita: assestamento longitudinale | – | s | non assestata entro 25 s |\n| stallo | uscita: velocità finale | 39.623 | km/h |  |\n| stallo | energia specifica, fine meno inizio | -1809.564 | J/kg |  |\n| stallo | energia specifica, risalita massima | 0.375 | J/kg |  |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-21T14:02:13"
+}

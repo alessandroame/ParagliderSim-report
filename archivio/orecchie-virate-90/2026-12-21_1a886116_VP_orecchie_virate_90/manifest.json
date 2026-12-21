@@ -1,0 +1,60 @@
+{
+ "manovra": "orecchie-virate-90",
+ "id": "2026-12-21_1a886116_VP_orecchie_virate_90",
+ "versione": {
+  "commit": "1a886116",
+  "data": "2026-12-21",
+  "ora": "13:56",
+  "branch": "main",
+  "worktree": "ParagliderSim",
+  "modifiche": false,
+  "label": "pluto4s-regolazioni-pilota",
+  "descrizione": "Manovre della Fase 1 sulla Pluto 4 S con le regolazioni del pilota, 88,5 kg. Il motore è quello di sempre: cambia la vela, che finora nelle prove era la scuola M. Guardare: virata a freno e a peso, pompata, spirale, orecchie. Le chiusure e lo stallo sono la parte debole: dopo la frontale la vela non riparte, dopo l'asimmetrica al 50% si rovescia.",
+  "lotto": "VP_orecchie_virate_90"
+ },
+ "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "pilota",
+   "label": "Pilota",
+   "valori": {
+    "siv_10_big_ears_90_turns_and_clearing": "grandi orecchie con virate di 90° (SIV 10)"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "pilota-siv-10-big-ears-90-turns-and-clearing",
+   "file": "VP_orecchie_virate_90_siv10",
+   "param": {
+    "pilota": "siv_10_big_ears_90_turns_and_clearing"
+   },
+   "misure": {
+    "pitchMax": 5.308,
+    "pitchMin": -40.045,
+    "pitchSwing": 45.353,
+    "gammaMax": -4.173,
+    "gammaMin": -39.733,
+    "altGain": 0.0,
+    "tasMin": 34.997,
+    "tasMax": 52.133,
+    "vzMin": -8.889,
+    "gMin": 0.676,
+    "gMax": 1.659,
+    "stallMax": 0.469,
+    "rollMax": 52.433,
+    "headingAbs": 104.605,
+    "collapseMax": 0.998
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 21.79,
+   "dati": "passate/pilota-siv-10-big-ears-90-turns-and-clearing.json.gz",
+   "mesh": "passate/pilota-siv-10-big-ears-90-turns-and-clearing.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "VP_orecchie_virate_90": "# VP_orecchie_virate_90: grandi orecchie con virate di 90° (stoffa libera 125 Hz)\n\nPilota virtuale: grandi orecchie (due cordini A esterni per lato) con virata di 90° a destra e rientro di 90° a sinistra solo con lo spostamento di peso, seguite da rilascio e pompate di riapertura.\nConfigurazione: wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\nCriterio bloccante: sole violazioni di invarianti (stato finito, tensioni non negative). Durata massima consentita dalla fase: 96.0 s, seguita da 5 s a mani alzate.\nChiusura della vela: letta dalla stoffa tramite CollapseMax, SpanCollapse e HalfCollapseL/R (da FlightTelemetry.Strips; 0 % aperta, 100 % tutta chiusa). ClothCollapseL/R è il comando dell'istruttore e non viene usato; FlightTelemetry.Cells è vuoto e LeftFoldHingeEta/RightFoldHingeEta sono fissi.\n\"Manovra finita\" vuol dire solo che il pilota virtuale è arrivato in fondo alle sue fasi. \"Criteri del pilota virtuale\" dice se la manovra è riuscita secondo le sue soglie, tarate sul vecchio motore e ancora da ricontrollare: è un'informazione, non un giudizio sul volo e non blocca la prova.\nFreni: il pilota virtuale comanda direttamente i metri di corsa, quindi la corsa a vuoto non si somma al comando (freePlay=ignored).\n\n## Misure in manovra\n\n| Manovra | Vz trim m/s | TAS trim km/h | Durata manovra s | Virata DX max ° | Rotta fine manovra ° | |Roll| max ° | Vz min m/s | TAS min/max km/h | Chiusura max cassone % | Chiusura max SX/DX % | Pitch min/max ° |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| Grandi orecchie + virate 90° (SIV 10) | -1.41 | 40.3 | 16.85 | 104.6 | -32.5 | 52.4 | -8.89 | 35.0/52.1 | 99.8 | 40.8/71.0 | -40.1/5.3 |\n\n## Stato pilota virtuale e fine volo\n\n| Caso | Fase VP | Manovra finita | Criteri del pilota virtuale | Vz fine m/s | TAS fine km/h | Chiusura residua SX/DX % | Dove si ferma / cosa manca | Riepilogo pilota virtuale |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| Grandi orecchie + virate 90° (SIV 10) | 3 | sì | raggiunti | -1.02 | 40.0 | 9.9/4.8 | tutte le fasi completate; criteri raggiunti. Attenzione: il rientro è solo l'istante in cui la rotta ripassa dal valore iniziale; a fine manovra la rotta è a -32°, con rollio fino a 52° e Vz min -8.9 m/s, che i criteri non guardano | Virata DX +88.2° -> Rientro 2.3° · Pompate SX/DX 5/4 · Resid 2.5 % |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-21T14:02:24"
+}
