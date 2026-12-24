@@ -1,0 +1,60 @@
+{
+ "manovra": "pendolo-beccheggio-risonanza",
+ "id": "2026-12-24_7886b1f0_VP_pendolo_beccheggio_risonanza",
+ "versione": {
+  "commit": "7886b1f0",
+  "data": "2026-12-24",
+  "ora": "13:16",
+  "branch": "claude/pilota-automatico-manovre-3-5",
+  "worktree": "ParagliderSim-pilota-3-5",
+  "modifiche": false,
+  "label": "vp35-dopo-pluto",
+  "descrizione": "Manovre 3 e 5 del pilota automatico corrette, Pluto 4 S a 88,5 kg; il motore del volo non cambia, cambia il gesto. Inversioni: i comandi aspettano il pendolo, bersaglio di partenza 55 gradi; picchi 13/35/47/59/60/60, pilota sopra l'estremita interna di 0,4 m a 47 gradi e di 1,6-1,7 m a 60. Delfinate: freni tirati e tenuti, rilascio di colpo, cinque cicli; NON riuscite, il limite del quasi pre-stallo scatta dopo mezzo secondo e i tuffi non crescono (19/11/13/12/13 gradi, prima 15/23/35). Confrontare con 4a8b48ac.",
+  "lotto": "VP_pendolo_beccheggio_risonanza"
+ },
+ "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "pilota",
+   "label": "Pilota",
+   "valori": {
+    "siv_05_dolphin_pitch_pendulums": "delfino (pompata di beccheggio, SIV 05)"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "pilota-siv-05-dolphin-pitch-pendulums",
+   "file": "VP_pendolo_beccheggio_risonanza_siv05",
+   "param": {
+    "pilota": "siv_05_dolphin_pitch_pendulums"
+   },
+   "misure": {
+    "pitchMax": 18.042,
+    "pitchMin": -18.645,
+    "pitchSwing": 36.687,
+    "gammaMax": 2.405,
+    "gammaMin": -22.854,
+    "altGain": 0.0,
+    "tasMin": 35.071,
+    "tasMax": 47.848,
+    "vzMin": -4.351,
+    "gMin": 0.617,
+    "gMax": 1.938,
+    "stallMax": 0.295,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.176
+   },
+   "config": "wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 20.11,
+   "dati": "passate/pilota-siv-05-dolphin-pitch-pendulums.json.gz",
+   "mesh": "passate/pilota-siv-05-dolphin-pitch-pendulums.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "VP_pendolo_beccheggio_risonanza": "# VP_pendolo_beccheggio_risonanza: delfino con pilota virtuale (stoffa libera 125 Hz)\n\nPilota virtuale: delfino (tre pompate consecutive in risonanza di beccheggio con frenata sulla picchiata finale), eseguito sulla stoffa libera senza modificare soglie o tempi.\nConfigurazione: wing=pluto_aame.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.640 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\nCriterio bloccante: sole violazioni di invarianti (stato finito, tensioni non negative). Durata massima consentita dalla fase: 60.0 s, seguita da 5 s a mani alzate.\nChiusura della vela: letta dalla stoffa tramite CollapseMax, SpanCollapse e HalfCollapseL/R (da FlightTelemetry.Strips; 0 % aperta, 100 % tutta chiusa). ClothCollapseL/R è il comando dell'istruttore e non viene usato; FlightTelemetry.Cells è vuoto e LeftFoldHingeEta/RightFoldHingeEta sono fissi.\n\"Manovra finita\" vuol dire solo che il pilota virtuale è arrivato in fondo alle sue fasi. \"Criteri del pilota virtuale\" dice se la manovra è riuscita secondo le sue soglie, tarate sul vecchio motore e ancora da ricontrollare: è un'informazione, non un giudizio sul volo e non blocca la prova.\nFreni: il pilota virtuale comanda direttamente i metri di corsa, quindi la corsa a vuoto non si somma al comando (freePlay=ignored).\n\n## Misure in manovra\n\n| Manovra | TAS trim km/h | Vz trim m/s | Durata manovra s | Escursione pitch ° | Pitch min/max ° | TAS min/max km/h | Vz min/max m/s | G min/max | Stallo max | Chiusura max % |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| Delfino in risonanza (SIV 05) | 40.3 | -1.41 | 15.14 | 36.7 | -18.6/18.0 | 35.0/47.8 | -4.35/0.50 | 0.62/1.94 | 0.30 | 17.6 |\n\n## Stato pilota virtuale e fine volo\n\n| Caso | Fase VP | Manovra finita | Criteri del pilota virtuale | Vz fine m/s | TAS fine km/h | Chiusura residua SX/DX % | Dove si ferma / cosa manca | Riepilogo pilota virtuale |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| Delfino in risonanza (SIV 05) | 2 | sì | non raggiunti | -1.14 | 41.3 | 0.0/0.0 | fasi completate ma criteri non raggiunti: 3 tuffi crescenti (ultimo <= -11°), cabrata >= 8° o frenata finale mancanti | Tuffi 1..5: -18.6/-10.6/-13.3/-12.3/-12.7° · MaxCabrata +18.0° · Freno max 1.15 · Rilasci al quasi pre-stallo 5/5 (tipStall max 0.19, TAS min al rilascio 38.0 km/h) · CatchTuffo -12.6° |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-24T13:21:27"
+}

@@ -18,7 +18,7 @@
      "misure": ["pitchSwing", "pitchMax", "pitchMin", "gammaMax", "gammaMin", "altGain", "tasMin", "gMin", "gMax", "stallMax"],
      "rif": {"pitchSwing": [90, 100]}},
     {"id": "pendolo-beccheggio-risonanza", "gruppo": "Beccheggio", "titolo": "Pendolo di beccheggio in risonanza (pompata)", "en": "non EN",
-     "descrizione": "Pompata ripetuta per amplificare il pendolo: si frena in fondo alla picchiata e si rilascia in cima, per 5 cicli. Freni in 1 s, tenuti finché sale, rilascio in 0,1 s. Si frena appena la vela smette di avanzare (vela davanti) oppure quando la velocità smette di crescere (velocità max).",
+     "descrizione": "Pompata ripetuta per amplificare il pendolo: si frena in fondo alla picchiata e si rilascia in cima, per 5 cicli. Freni in 1 s, tenuti finché sale, rilascio in 0,1 s. Indicazione del pilota (24 dicembre 2026): il freno si tira e si tiene fino a portare la vela quasi al pre-stallo, poi si rilascia bruscamente; così le spendolate crescono e diventano ampie. Si frena appena la vela smette di avanzare (vela davanti) oppure quando la velocità smette di crescere (velocità max).",
      "variabile": "freni % e momento della frenata",
      "misure": ["pitchSwing", "pitchMax", "pitchMin", "gammaMax", "gammaMin", "altGain", "tasMax", "tasMin", "gMax", "stallMax"]},
     {"id": "uscita-accelerata", "gruppo": "Beccheggio", "titolo": "Uscita dall'accelerato", "en": "4.4.5–4.4.6",
@@ -42,7 +42,7 @@
      "riferimento": "Giudizio dell'utente: oscillazioni spente in 1–2 cicli, periodo circa 4–6 s.",
      "misure": ["rollMax", "headingAbs"]},
     {"id": "inversioni-rollio", "gruppo": "Rollio", "titolo": "Inversioni di rollio", "en": "non EN",
-     "descrizione": "Freno alternato destro e sinistro in fase con il rollio per arrivare a grandi inclinazioni.",
+     "descrizione": "Freno alternato destro e sinistro in fase con il rollio per arrivare a grandi inclinazioni. Ogni comando aspetta la risposta della vela: si inverte sul pendolo, non in rapida successione. Indicazione del pilota (24 dicembre 2026): all'apice dell'inversione il pilota deve trovarsi poco più in alto dell'estremità alare interna.",
      "variabile": "freno %", "misure": ["rollMax", "gMax"]},
 
     {"id": "virata-freno", "gruppo": "Virate", "titolo": "Virata a freno", "en": "4.4.8",
