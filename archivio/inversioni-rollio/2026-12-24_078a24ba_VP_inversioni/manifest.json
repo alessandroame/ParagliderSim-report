@@ -1,0 +1,60 @@
+{
+ "manovra": "inversioni-rollio",
+ "id": "2026-12-24_078a24ba_VP_inversioni",
+ "versione": {
+  "commit": "078a24ba",
+  "data": "2026-12-24",
+  "ora": "11:34",
+  "branch": "claude/spendolate-pilota-automatico",
+  "worktree": "ParagliderSim-spendolate",
+  "modifiche": false,
+  "label": "spendolate-vp-base",
+  "descrizione": "Pilota automatico prima della correzione delle spendolate (motore invariato, vela scuola M a 88,5 kg con le regolazioni del pilota). Spendolate a solo peso, a soli freni e inversioni di rollio. A solo peso il pilota automatico insegue il dondolio rapido della vela e chiude dopo 3,7 s: è il riferimento da confrontare con d0ca1807.",
+  "lotto": "VP_inversioni"
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+ "parametri": [
+  {
+   "key": "pilota",
+   "label": "Pilota",
+   "valori": {
+    "siv_03_coordinated_roll_inversions": "pilota virtuale (inversioni coordinate, SIV 03)"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "pilota-siv-03-coordinated-roll-inversions",
+   "file": "VP_inversioni_siv03",
+   "param": {
+    "pilota": "siv_03_coordinated_roll_inversions"
+   },
+   "misure": {
+    "pitchMax": 11.136,
+    "pitchMin": -22.913,
+    "pitchSwing": 34.049,
+    "gammaMax": 10.522,
+    "gammaMin": -30.181,
+    "altGain": 0.0,
+    "tasMin": 30.408,
+    "tasMax": 48.001,
+    "vzMin": -5.586,
+    "gMin": 0.526,
+    "gMax": 1.953,
+    "stallMax": 0.14,
+    "rollMax": 61.471,
+    "headingAbs": 37.011,
+    "collapseMax": 0.419
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=2",
+   "durata": 26.45,
+   "dati": "passate/pilota-siv-03-coordinated-roll-inversions.json.gz",
+   "mesh": "passate/pilota-siv-03-coordinated-roll-inversions.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "VP_inversioni_rollio": "# VP_inversioni: inversioni di rollio con pilota virtuale (stoffa libera 125 Hz)\n\nPilota virtuale: SIV 03 (inversioni coordinate peso + freno), eseguito sulla stoffa libera senza modificare soglie o tempi.\nConfigurazione: wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=ignored (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera pilotSettings={brakeScoopDragCd:2,collapsedPartPushScale:1.75,keelSideForceScale:0.7,lateralFlowCutRatio:0.45,lineWholeContact:1,pilotMassKg:88.5,riserWebbingAsBuilt:1,spanwiseWind:1,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3}\nCriterio bloccante: sole violazioni di invarianti (stato finito, tensioni non negative). Durata massima consentita dalla fase: 60.0 s, seguita da 5 s a mani alzate.\nChiusura della vela: letta dalla stoffa tramite CollapseMax, SpanCollapse e HalfCollapseL/R (da FlightTelemetry.Strips; 0 % aperta, 100 % tutta chiusa). ClothCollapseL/R è il comando dell'istruttore e non viene usato; FlightTelemetry.Cells è vuoto e LeftFoldHingeEta/RightFoldHingeEta sono fissi.\n\"Manovra finita\" vuol dire solo che il pilota virtuale è arrivato in fondo alle sue fasi. \"Criteri del pilota virtuale\" dice se la manovra è riuscita secondo le sue soglie, tarate sul vecchio motore e ancora da ricontrollare: è un'informazione, non un giudizio sul volo e non blocca la prova.\nFreni: il pilota virtuale comanda direttamente i metri di corsa, quindi la corsa a vuoto non si somma al comando (freePlay=ignored).\n\n## Misure in manovra\n\n| Manovra | TAS trim km/h | Vz trim m/s | Durata manovra s | |Roll| max ° | Pitch min ° | Pitch max ° | Vz min m/s | G max | TAS min km/h | TAS max km/h | Stallo max | Fase VP | Manovra finita | Criteri del pilota virtuale |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| SIV 03 inversioni coordinate | 38.4 | -1.36 | 21.50 | 61.5 | -22.9 | 11.1 | -5.59 | 1.95 | 30.4 | 48.0 | 0.14 | 11 | sì | non raggiunti |\n\n## Uscita e riepilogo pilota virtuale\n\n| Fase finale | |Roll| max neutro ° | Pitch min neutro ° | Pitch max neutro ° | Vz fine m/s | TAS fine km/h | Dove si ferma / cosa manca | Riepilogo pilota virtuale |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| neutro (5 s) | 1.3 | -5.5 | 2.9 | -1.69 | 38.1 | fasi completate ma criteri non raggiunti: ampiezza o crescita monotona dei picchi di rollio sotto le soglie del pilota virtuale (o stallo oltre il limite). Ritmo: la vela cambia lato in media ogni 2.9 s; i criteri non guardano il ritmo | Picchi 1..10: 6/9/8/35/47/61 -> 15/6/0/0 deg · Stall 0.14 · Catch 0.08 (MinP -17.8°) · t=21.5s |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-24T11:39:07"
+}
