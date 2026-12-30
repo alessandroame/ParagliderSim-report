@@ -1,0 +1,115 @@
+{
+ "manovra": "chiusura-frontale",
+ "id": "2026-12-30_50a87029_mod-4b7bba_frontale-pulsante",
+ "versione": {
+  "commit": "50a87029",
+  "data": "2026-12-30",
+  "ora": "11:41",
+  "branch": "claude/frontale-piega",
+  "worktree": "ParagliderSim-frontale",
+  "modifiche": true,
+  "label": "frontale-telo-non-spinge",
+  "suffisso": "mod-4b7bba",
+  "descrizione": "Chiusura frontale tenuta 1,5 s, tirando le A, con i valori del pilota del 30 dicembre (mani a 1 m/s, pressione dei cassoni 0,5, forza dell'aria 1, corsa delle A 0,2 m). Tre passate: 0 = impostazione nuova spenta; 1 = «Il telo non spinge la vela verso il basso» accesa; 2 = spenta ma con la corsa delle A a 1 m. Da guardare di lato: il naso si chiude per primo, poi tutta la vela si inclina in avanti e si chiude; con l'impostazione accesa cambia poco. La versione contiene anche modifiche senza commit al carico delle braccia.",
+  "lotto": "frontale-pulsante"
+ },
+ "config": "wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera pilotConfiguration=\"Prova contro il serpeggio\" pilotSettings={bStallPullMeters:1,brakeScoopDragCd:2.25,brakeScoopOnBentAttachedChord:1,brakeStallShiftRad:0.25,cellPressureScale:1.05,collapsedPartDragScale:0.55,collapsedPartPushScale:2,contactNearPairsOnly:1,contactThreads:8,frontalPullMeters:0.2,frontalPullSpeedMps:1,gomanKhrabrovStallAoaDeg:17,lineWholeContact:1,mouthNegativeSlope:3.4,mouthOpenScale:3.35,normalAddedMassScale:0.65,pilotMassKg:88.5,rearChordOwnAttitude:1,riserWebbingAsBuilt:1,spanwiseWind:1,tailChordOwnAttitude:1,tipTwistDeg:6,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=10",
+ "parametri": [
+  {
+   "key": "passata",
+   "label": "Passata",
+   "unit": ""
+  }
+ ],
+ "passate": [
+  {
+   "id": "passata-0",
+   "file": "chiusura-frontale_frontale-0",
+   "param": {
+    "passata": "0"
+   },
+   "misure": {
+    "pitchMax": -4.111,
+    "pitchMin": -89.53,
+    "pitchSwing": 85.419,
+    "gammaMax": -7.121,
+    "gammaMin": -89.514,
+    "altGain": 0.0,
+    "tasMin": 37.989,
+    "tasMax": 64.712,
+    "vzMin": -17.552,
+    "gMin": 0.34,
+    "gMax": 1.217,
+    "stallMax": 0.993,
+    "rollMax": 179.956,
+    "headingAbs": 2193.575,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera pilotConfiguration=\"Prova contro il serpeggio\" pilotSettings={bStallPullMeters:1,brakeScoopDragCd:2.25,brakeScoopOnBentAttachedChord:1,brakeStallShiftRad:0.25,cellPressureScale:1.05,collapsedPartDragScale:0.55,collapsedPartPushScale:2,contactNearPairsOnly:1,contactThreads:8,frontalPullMeters:0.2,frontalPullSpeedMps:1,gomanKhrabrovStallAoaDeg:17,lineWholeContact:1,mouthNegativeSlope:3.4,mouthOpenScale:3.35,normalAddedMassScale:0.65,pilotMassKg:88.5,rearChordOwnAttitude:1,riserWebbingAsBuilt:1,spanwiseWind:1,tailChordOwnAttitude:1,tipTwistDeg:6,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=10",
+   "durata": 14.96,
+   "dati": "passate/passata-0.json.gz",
+   "mesh": "passate/passata-0.mesh.gz"
+  },
+  {
+   "id": "passata-1",
+   "file": "chiusura-frontale_frontale-1",
+   "param": {
+    "passata": "1"
+   },
+   "misure": {
+    "pitchMax": -4.111,
+    "pitchMin": -89.382,
+    "pitchSwing": 85.271,
+    "gammaMax": -7.121,
+    "gammaMin": -89.871,
+    "altGain": 0.0,
+    "tasMin": 37.989,
+    "tasMax": 74.708,
+    "vzMin": -20.734,
+    "gMin": 0.353,
+    "gMax": 1.174,
+    "stallMax": 0.983,
+    "rollMax": 179.973,
+    "headingAbs": 2017.399,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera pilotConfiguration=\"Prova contro il serpeggio\" pilotSettings={bStallPullMeters:1,brakeScoopDragCd:2.25,brakeScoopOnBentAttachedChord:1,brakeStallShiftRad:0.25,cellPressureScale:1.05,collapsedPartDragScale:0.55,collapsedPartPushScale:2,contactNearPairsOnly:1,contactThreads:8,frontalPullMeters:0.2,frontalPullSpeedMps:1,gomanKhrabrovStallAoaDeg:17,lineWholeContact:1,mouthNegativeSlope:3.4,mouthOpenScale:3.35,normalAddedMassScale:0.65,pilotMassKg:88.5,rearChordOwnAttitude:1,riserWebbingAsBuilt:1,spanwiseWind:1,tailChordOwnAttitude:1,tipTwistDeg:6,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=10",
+   "durata": 14.96,
+   "dati": "passate/passata-1.json.gz",
+   "mesh": "passate/passata-1.mesh.gz"
+  },
+  {
+   "id": "passata-2",
+   "file": "chiusura-frontale_frontale-2",
+   "param": {
+    "passata": "2"
+   },
+   "misure": {
+    "pitchMax": -4.111,
+    "pitchMin": -89.559,
+    "pitchSwing": 85.448,
+    "gammaMax": -7.121,
+    "gammaMin": -89.465,
+    "altGain": 0.0,
+    "tasMin": 37.989,
+    "tasMax": 65.799,
+    "vzMin": -18.232,
+    "gMin": 0.29,
+    "gMax": 1.272,
+    "stallMax": 0.993,
+    "rollMax": 179.964,
+    "headingAbs": 1274.953,
+    "collapseMax": 1.0
+   },
+   "config": "wing=school_ena_m.json mass=88.5kg dt=0.0020s (500Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera pilotConfiguration=\"Prova contro il serpeggio\" pilotSettings={bStallPullMeters:1,brakeScoopDragCd:2.25,brakeScoopOnBentAttachedChord:1,brakeStallShiftRad:0.25,cellPressureScale:1.05,collapsedPartDragScale:0.55,collapsedPartPushScale:2,contactNearPairsOnly:1,contactThreads:8,frontalPullMeters:0.2,frontalPullSpeedMps:1,gomanKhrabrovStallAoaDeg:17,lineWholeContact:1,mouthNegativeSlope:3.4,mouthOpenScale:3.35,normalAddedMassScale:0.65,pilotMassKg:88.5,rearChordOwnAttitude:1,riserWebbingAsBuilt:1,spanwiseWind:1,tailChordOwnAttitude:1,tipTwistDeg:6,weightShiftGain:0.95,weightShiftResponseSec:0.3,weightShiftTravelM:0.3} decimation=10",
+   "durata": 14.96,
+   "dati": "passate/passata-2.json.gz",
+   "mesh": "passate/passata-2.mesh.gz"
+  }
+ ],
+ "rapporti": {
+  "frontale_pendolo": "# Chiusura frontale col pulsante: la vela frena, il pilota pendola?\n\n| Valori cambiati | Vela: velocità prima m/s | Vela: minima m/s | a s | Frenata max vela g (0,2 s) | Vela più indietro ° | a s | Più avanti (surge) ° | a s | Pilota: quota max su inizio m | Pilota Vz max m/s | Pilota Vz min m/s | Carico min g | Carico max g | Piega naso max nei primi 1,5 s ° | a s | Chiusa 10 % a s | Chiusa max % | Riaperta (<10 %) s | Rotta finale ° |\n| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| Tenuta=1.5 | 10.4 | 0.0 | 3.95 | 3.30 | -57.3 | 1.50 | 2.3 | 6.00 | -0.07 | -1.3 | -17.6 | 0.34 | 1.22 | 156 | 1.40 | 0.30 | 95 | 15.00 | 320 |\n| Tenuta=1.5;ClothDownPushCut=1 | 10.4 | 1.7 | 0.85 | 2.65 | -49.9 | 1.55 | -0.1 | 6.50 | -0.07 | -1.3 | -20.7 | 0.35 | 1.17 | 91 | 1.30 | 0.30 | 99 | 15.00 | 227 |\n| Tenuta=1.5;FrontalPullMeters=1 | 10.4 | 0.3 | 0.75 | 3.74 | -56.7 | 1.35 | -0.9 | 6.15 | -0.07 | -1.3 | -18.2 | 0.29 | 1.27 | 117 | 1.10 | 0.30 | 97 | 15.00 | 159 |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-30T11:41:33"
+}

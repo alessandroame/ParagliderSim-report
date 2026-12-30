@@ -109,7 +109,7 @@
      "descrizione": "Spirale con freno e peso, poi mani alzate: tendenza a uscire o a restare in spirale, G, tasso di caduta.",
      "variabile": "freno % e peso %", "misure": ["vzMin", "gMax", "headingAbs"]},
     {"id": "wingover", "gruppo": "Discesa rapida", "titolo": "Wingover", "en": "non EN",
-     "descrizione": "Virate alternate con pompata per crescere di inclinazione.",
+     "descrizione": "Virate alternate con pompata per crescere di inclinazione. Indicazione del pilota (24 dic 2026): sono inversioni di rollio più ampie, in cui si usa anche un po' di freno esterno poco prima dell'apice dell'inversione per non provocare la chiusura esterna.",
      "variabile": "numero di virate", "misure": ["rollMax", "gMax"]},
 
     {"id": "gonfiaggio-decollo", "gruppo": "Decollo e atterraggio", "titolo": "Gonfiaggio e decollo (norma)", "en": "4.4.1",
