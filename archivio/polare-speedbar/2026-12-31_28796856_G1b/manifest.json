@@ -1,0 +1,70 @@
+{
+ "manovra": "polare-speedbar",
+ "id": "2026-12-31_28796856_G1b",
+ "versione": {
+  "commit": "28796856",
+  "data": "2026-12-31",
+  "ora": "21:45",
+  "branch": "claude/moustache2",
+  "worktree": "ParagliderSim-moustache",
+  "modifiche": false,
+  "label": "moustache2-22-cordini-punta",
+  "nota": "Prove a gradini, gradino 1: polare ai freni. motore stoffa, vela moustache2_22.json, 82 kg in volo.",
+  "descrizione": "Flare Moustache 2 taglia 22 a 82 kg, polare a mani alte, con le maniglie e con la pedalina. Nel motore i cordini esterni arrivano alla punta (fila A fino a due centine dalla punta, file B e C e ultimo cordino del freno sulla centina di punta, ultimi tre cordini del freno da un punto solo come il freno di stabilo del costruttore) e il moschettone senza cordini non pende piu' sotto la selletta. Da confrontare con dd9d5c1c, dove la punta non aveva cordini. Da guardare: velocita' e caduta quasi uguali, ma con la maniglia al 75% i cassoni di punta non si chiudono piu' (chiusura massima 0,07 contro 0,72).",
+  "lotto": "G1b"
+ },
+ "config": "wing=moustache2_22.json mass=82.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "hybrid": "Hybrid (motore a strisce + stoffa guidata; tolto)",
+    "strisce": "motore a strisce da solo (tolto)",
+    "stoffa": "stoffa libera (la vela di stoffa porta il pilota)"
+   }
+  },
+  {
+   "key": "comando",
+   "label": "Comando",
+   "valori": {
+    "freni": "freni a passi"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-stoffa-comando-freni",
+   "file": "G1b_polare-speedbar_freni_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "comando": "freni"
+   },
+   "misure": {
+    "pitchMax": 15.809,
+    "pitchMin": -0.942,
+    "pitchSwing": 16.752,
+    "gammaMax": 2.045,
+    "gammaMin": -11.379,
+    "altGain": 0.0,
+    "tasMin": 24.101,
+    "tasMax": 45.954,
+    "vzMin": -1.784,
+    "gMin": 0.906,
+    "gMax": 1.244,
+    "stallMax": 0.0,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.075
+   },
+   "config": "wing=moustache2_22.json mass=82.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 71.95,
+   "dati": "passate/motore-stoffa-comando-freni.json.gz"
+  }
+ ],
+ "rapporti": {
+  "G1b_polare-freni": "# G1b — Polare ai freni\n\nGradino 1, prova `G1b_polare-freni`, manovra del catalogo `polare-speedbar`. Motore stoffa, vela moustache2_22.json, 82 kg in volo, aria calma.\n\nGesto: i due freni insieme al 25, 50, 75 % della corsa utile (gioco escluso), uno dopo l'altro nella stessa passata; ogni livello raggiunto in 4 s e tenuto fino a 24 s. Valori a regime: media degli ultimi 8 s (circa un periodo del pendolo di beccheggio, così la media non dipende dal punto dell'oscillazione); l'oscillazione residua, picco-picco nella stessa finestra, dice quanto il regime era fermo.\n\nSono misure, non giudizi: si confrontano con un'altra versione con `python tools/confronta_gradini.py`.\n\n| Passata | Grandezza | Valore | Unità | Nota |\n| :--- | :--- | ---: | :--- | :--- |\n| freni-25 | velocità | 34.45 | km/h |  |\n| freni-25 | caduta | -1.115 | m/s |  |\n| freni-25 | efficienza | 8.487 |  |  |\n| freni-25 | beccheggio | 5.399 | ° |  |\n| freni-25 | carico | 0.998 | g |  |\n| freni-25 | velocità, oscillazione residua | 0.759 | km/h |  |\n| freni-25 | caduta, oscillazione residua | 0.322 | m/s |  |\n| freni-25 | quota di tempo in stallo | 0 |  |  |\n| freni-25 | chiusura massima delle celle | 0 |  |  |\n| freni-25 | tensione media dei freni | 11.607 | N |  |\n| freni-50 | velocità | 28.365 | km/h |  |\n| freni-50 | caduta | -1.015 | m/s |  |\n| freni-50 | efficienza | 7.661 |  |  |\n| freni-50 | beccheggio | 9.043 | ° |  |\n| freni-50 | carico | 0.998 | g |  |\n| freni-50 | velocità, oscillazione residua | 0.655 | km/h |  |\n| freni-50 | caduta, oscillazione residua | 0.247 | m/s |  |\n| freni-50 | quota di tempo in stallo | 0 |  |  |\n| freni-50 | chiusura massima delle celle | 0.026 |  |  |\n| freni-50 | tensione media dei freni | 23.874 | N |  |\n| freni-75 | velocità | 24.582 | km/h |  |\n| freni-75 | caduta | -1.1 | m/s |  |\n| freni-75 | efficienza | 6.111 |  |  |\n| freni-75 | beccheggio | 13.432 | ° |  |\n| freni-75 | carico | 1 | g |  |\n| freni-75 | velocità, oscillazione residua | 0.357 | km/h |  |\n| freni-75 | caduta, oscillazione residua | 0.119 | m/s |  |\n| freni-75 | quota di tempo in stallo | 0 |  |  |\n| freni-75 | chiusura massima delle celle | 0.075 |  |  |\n| freni-75 | tensione media dei freni | 31.76 | N |  |\n| tutta | energia specifica, fine meno inizio | -754.14 | J/kg |  |\n| tutta | energia specifica, risalita massima | 0.029 | J/kg |  |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-31T21:46:29"
+}
