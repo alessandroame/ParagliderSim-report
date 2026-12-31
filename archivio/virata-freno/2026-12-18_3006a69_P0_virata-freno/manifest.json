@@ -45,9 +45,7 @@
     "headingAbs": 105.197
    },
    "config": "wing=school_ena_m.json mass=88.5kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera collapseGesture=on",
-   "durata": 17.96,
-   "dati": "passate/peso-88-5.json.gz",
-   "mesh": "passate/peso-88-5.mesh.gz"
+   "durata": 17.96
   },
   {
    "id": "peso-86",
@@ -72,14 +70,12 @@
     "headingAbs": 103.665
    },
    "config": "wing=school_ena_m.json mass=86.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera collapseGesture=on",
-   "durata": 17.96,
-   "dati": "passate/peso-86.json.gz",
-   "mesh": "passate/peso-86.mesh.gz"
+   "durata": 17.96
   }
  ],
  "rapporti": {
   "P0_virata-freno": "# P0, aria nelle celle: virata-freno\n\nUn file `*_celle.csv` per passata: una riga per cella ogni 0,1 s. Le colonne `kg_*` sono l'aria passata in quell'intervallo.\n\n- 88.5 kg: inizio manovra a t = 14.0 s\n- 86 kg: inizio manovra a t = 14.0 s\n"
  },
- "dati": true,
+ "dati": false,
  "importato": "2026-12-18T10:02:25"
 }
