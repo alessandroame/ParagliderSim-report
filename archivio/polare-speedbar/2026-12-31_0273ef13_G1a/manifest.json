@@ -58,13 +58,12 @@
     "collapseMax": 0.0
    },
    "config": "wing=moustache2_22.json mass=82.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
-   "durata": 19.97,
-   "dati": "passate/motore-stoffa-punto-mani-alte.json.gz"
+   "durata": 19.97
   }
  ],
  "rapporti": {
   "G1a_trim": "# G1a — Trim e simmetria destra/sinistra\n\nGradino 1, prova `G1a_trim`, manovra del catalogo `polare-speedbar`. Motore stoffa, vela moustache2_22.json, 82 kg in volo, aria calma.\n\nGesto: mani alte per 20 s; poi, in due passate separate, un freno al 25 % tenuto 12 s, a destra e a sinistra. Mani alte: media degli ultimi 8 s; con il freno: media degli ultimi 2 s. Errore di specchio: la misura del lotto L2 (rollio, imbardata e rateo di rollio opposti; beccheggio, caduta e velocità uguali), istante per istante.\n\nSono misure, non giudizi: si confrontano con un'altra versione con `python tools/confronta_gradini.py`.\n\n| Passata | Grandezza | Valore | Unità | Nota |\n| :--- | :--- | ---: | :--- | :--- |\n| mani-alte | velocità | 41.605 | km/h |  |\n| mani-alte | caduta | -1.451 | m/s |  |\n| mani-alte | efficienza | 7.903 |  |  |\n| mani-alte | beccheggio | -3.316 | ° |  |\n| mani-alte | carico | 1 | g |  |\n| mani-alte | velocità, oscillazione residua | 0.062 | km/h |  |\n| mani-alte | caduta, oscillazione residua | 0.021 | m/s |  |\n| mani-alte | quota di tempo in stallo | 0 |  |  |\n| mani-alte | chiusura massima delle celle | 0 |  |  |\n| mani-alte | tensione ai moschettoni su peso | 0.905 |  |  |\n| mani-alte | tensione moschettoni, destra meno sinistra | 0 | N |  |\n| mani-alte | rollio massimo (valore assoluto) | 0 | ° |  |\n| mani-alte | imbardata massima (valore assoluto) | 0 | °/s |  |\n| mani-alte | deriva di rotta | 0 | ° |  |\n| mani-alte | energia specifica, fine meno inizio | -284.51 | J/kg |  |\n| mani-alte | energia specifica, risalita massima | 0 | J/kg |  |\n| freno-dx | rotta girata | 220.999 | ° |  |\n| freno-dx | rollio a regime | 14.36 | ° |  |\n| freno-dx | velocità a regime | 38.389 | km/h |  |\n| freno-dx | energia specifica, fine meno inizio | -192.643 | J/kg |  |\n| freno-dx | energia specifica, risalita massima | 0 | J/kg |  |\n| freno-sx | rotta girata | -220.999 | ° |  |\n| freno-sx | rollio a regime | -14.36 | ° |  |\n| freno-sx | velocità a regime | 38.389 | km/h |  |\n| freno-sx | energia specifica, fine meno inizio | -192.643 | J/kg |  |\n| freno-sx | energia specifica, risalita massima | 0 | J/kg |  |\n| specchio | errore di specchio massimo | 0 | misto (°, °/s, m/s, km/h) |  |\n| specchio | rotta girata, destra più sinistra | 0 | ° |  |\n| specchio | rollio a regime, destra più sinistra | 0 | ° |  |\n"
  },
- "dati": true,
+ "dati": false,
  "importato": "2026-12-31T19:54:27"
 }

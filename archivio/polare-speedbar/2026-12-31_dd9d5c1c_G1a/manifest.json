@@ -1,0 +1,70 @@
+{
+ "manovra": "polare-speedbar",
+ "id": "2026-12-31_dd9d5c1c_G1a",
+ "versione": {
+  "commit": "dd9d5c1c",
+  "data": "2026-12-31",
+  "ora": "21:11",
+  "branch": "claude/moustache2",
+  "worktree": "ParagliderSim-moustache",
+  "modifiche": false,
+  "label": "moustache2-22-pianta-fascio",
+  "nota": "Prove a gradini, gradino 1: trim. motore stoffa, vela moustache2_22.json, 82 kg in volo.",
+  "descrizione": "Flare Moustache 2 taglia 22, 82 kg: prima volta costruita come se stessa e non come una Pluto con le sue misure. Nel motore ora ha 52 cassoni, la pianta più piena data dalla corda massima del costruttore (2,34 m) e il fascio funicolare a tre file A, B, C senza D, con tre cordini principali per fila come nella tabella dei cordini; su quale centina va ogni cordino alto è una stima. Da confrontare con la versione 3ee8f37f, stessa vela e stesso profilo reflex ma con 44 cassoni, pianta e fascio della Pluto. Da guardare: a mani alte 45,5 km/h a 1,89 m/s (prima 46,7 e 1,93); maniglia al 25% 34,4 km/h a 1,11 m/s; al 75% 24,2 km/h senza stallo, ma con alcuni cassoni di punta che si chiudono; pedalina al 100% 55,1 km/h senza chiusure.",
+  "lotto": "G1a"
+ },
+ "config": "wing=moustache2_22.json mass=82.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "hybrid": "Hybrid (motore a strisce + stoffa guidata; tolto)",
+    "strisce": "motore a strisce da solo (tolto)",
+    "stoffa": "stoffa libera (la vela di stoffa porta il pilota)"
+   }
+  },
+  {
+   "key": "punto",
+   "label": "Punto",
+   "valori": {
+    "mani-alte": "mani alte"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-stoffa-punto-mani-alte",
+   "file": "G1a_polare-speedbar_mani-alte_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "punto": "mani-alte"
+   },
+   "misure": {
+    "pitchMax": -0.991,
+    "pitchMin": -1.499,
+    "pitchSwing": 0.508,
+    "gammaMax": -8.358,
+    "gammaMin": -8.88,
+    "altGain": 0.0,
+    "tasMin": 45.376,
+    "tasMax": 45.605,
+    "vzMin": -1.949,
+    "gMin": 0.993,
+    "gMax": 1.004,
+    "stallMax": 0.0,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=moustache2_22.json mass=82.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 19.97,
+   "dati": "passate/motore-stoffa-punto-mani-alte.json.gz"
+  }
+ ],
+ "rapporti": {
+  "G1a_trim": "# G1a — Trim e simmetria destra/sinistra\n\nGradino 1, prova `G1a_trim`, manovra del catalogo `polare-speedbar`. Motore stoffa, vela moustache2_22.json, 82 kg in volo, aria calma.\n\nGesto: mani alte per 20 s; poi, in due passate separate, un freno al 25 % tenuto 12 s, a destra e a sinistra. Mani alte: media degli ultimi 8 s; con il freno: media degli ultimi 2 s. Errore di specchio: la misura del lotto L2 (rollio, imbardata e rateo di rollio opposti; beccheggio, caduta e velocità uguali), istante per istante.\n\nSono misure, non giudizi: si confrontano con un'altra versione con `python tools/confronta_gradini.py`.\n\n| Passata | Grandezza | Valore | Unità | Nota |\n| :--- | :--- | ---: | :--- | :--- |\n| mani-alte | velocità | 45.482 | km/h |  |\n| mani-alte | caduta | -1.891 | m/s |  |\n| mani-alte | efficienza | 6.605 |  |  |\n| mani-alte | beccheggio | -1.23 | ° |  |\n| mani-alte | carico | 1 | g |  |\n| mani-alte | velocità, oscillazione residua | 0.03 | km/h |  |\n| mani-alte | caduta, oscillazione residua | 0.018 | m/s |  |\n| mani-alte | quota di tempo in stallo | 0 |  |  |\n| mani-alte | chiusura massima delle celle | 0 |  |  |\n| mani-alte | tensione ai moschettoni su peso | 0.913 |  |  |\n| mani-alte | tensione moschettoni, destra meno sinistra | -0 | N |  |\n| mani-alte | rollio massimo (valore assoluto) | 0 | ° |  |\n| mani-alte | imbardata massima (valore assoluto) | 0 | °/s |  |\n| mani-alte | deriva di rotta | -0 | ° |  |\n| mani-alte | energia specifica, fine meno inizio | -370.802 | J/kg |  |\n| mani-alte | energia specifica, risalita massima | 0 | J/kg |  |\n| freno-dx | rotta girata | 140.717 | ° |  |\n| freno-dx | rollio a regime | 5.909 | ° |  |\n| freno-dx | velocità a regime | 39.7 | km/h |  |\n| freno-dx | energia specifica, fine meno inizio | -174.905 | J/kg |  |\n| freno-dx | energia specifica, risalita massima | 0 | J/kg |  |\n| freno-sx | rotta girata | -140.717 | ° |  |\n| freno-sx | rollio a regime | -5.909 | ° |  |\n| freno-sx | velocità a regime | 39.7 | km/h |  |\n| freno-sx | energia specifica, fine meno inizio | -174.905 | J/kg |  |\n| freno-sx | energia specifica, risalita massima | 0 | J/kg |  |\n| specchio | errore di specchio massimo | 0 | misto (°, °/s, m/s, km/h) |  |\n| specchio | rotta girata, destra più sinistra | -0 | ° |  |\n| specchio | rollio a regime, destra più sinistra | -0 | ° |  |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-31T21:12:00"
+}
