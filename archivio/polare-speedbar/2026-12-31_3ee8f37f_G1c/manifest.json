@@ -1,0 +1,70 @@
+{
+ "manovra": "polare-speedbar",
+ "id": "2026-12-31_3ee8f37f_G1c",
+ "versione": {
+  "commit": "3ee8f37f",
+  "data": "2026-12-31",
+  "ora": "20:17",
+  "branch": "claude/moustache2",
+  "worktree": "ParagliderSim-moustache",
+  "modifiche": false,
+  "label": "moustache2-22-reflex",
+  "nota": "Prove a gradini, gradino 1: polare con la pedalina. motore stoffa, vela moustache2_22.json, 82 kg in volo.",
+  "descrizione": "Flare Moustache 2 taglia 22, 82 kg: primo volo con il profilo reflex. Nel motore l'angolo di portanza nulla e la coppia propria del profilo sono diventati due valori della vela; la Moustache parte da -0,05 rad e coppia 0 (stime per un profilo reflex, da regolare volando), al posto di -0,115 e -0,0085 del parapendio. Da confrontare con la versione d22f38e9, stessa vela e stesso comando Flare con il profilo del parapendio. Da guardare: a mani alte la vela passa da 41,6 a 46,7 km/h e scende di più (1,93 invece di 1,45 m/s); con la maniglia al 25% fa 35 km/h a 1,10 m/s; al 75% non stalla (25 km/h); con la pedalina al 100% arriva a 54,7 km/h senza chiudere.",
+  "lotto": "G1c"
+ },
+ "config": "wing=moustache2_22.json mass=82.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+ "parametri": [
+  {
+   "key": "motore",
+   "label": "Motore",
+   "valori": {
+    "hybrid": "Hybrid (motore a strisce + stoffa guidata; tolto)",
+    "strisce": "motore a strisce da solo (tolto)",
+    "stoffa": "stoffa libera (la vela di stoffa porta il pilota)"
+   }
+  },
+  {
+   "key": "comando",
+   "label": "Comando",
+   "valori": {
+    "pedalina": "pedalina a passi"
+   }
+  }
+ ],
+ "passate": [
+  {
+   "id": "motore-stoffa-comando-pedalina",
+   "file": "G1c_polare-speedbar_pedalina_stoffa",
+   "param": {
+    "motore": "stoffa",
+    "comando": "pedalina"
+   },
+   "misure": {
+    "pitchMax": -1.774,
+    "pitchMin": -8.511,
+    "pitchSwing": 6.737,
+    "gammaMax": -8.131,
+    "gammaMin": -13.088,
+    "altGain": 0.0,
+    "tasMin": 46.615,
+    "tasMax": 55.753,
+    "vzMin": -3.414,
+    "gMin": 0.963,
+    "gMax": 1.033,
+    "stallMax": 0.0,
+    "rollMax": 0.0,
+    "headingAbs": 0.0,
+    "collapseMax": 0.0
+   },
+   "config": "wing=moustache2_22.json mass=82.0kg dt=0.0080s (125Hz) freePlay=summed (0.080 m of 0.680 m) trimSettle=14.0s stoffaLibera decimation=2",
+   "durata": 47.95,
+   "dati": "passate/motore-stoffa-comando-pedalina.json.gz"
+  }
+ ],
+ "rapporti": {
+  "G1c_polare-pedalina": "# G1c — Polare con la pedalina\n\nGradino 1, prova `G1c_polare-pedalina`, manovra del catalogo `polare-speedbar`. Motore stoffa, vela moustache2_22.json, 82 kg in volo, aria calma.\n\nGesto: mani alte, pedalina al 50 e al 100 % nella stessa passata; ogni livello raggiunto in 4 s e tenuto fino a 24 s. Valori a regime: media degli ultimi 8 s; l'oscillazione residua è il picco-picco nella stessa finestra.\n\nSono misure, non giudizi: si confrontano con un'altra versione con `python tools/confronta_gradini.py`.\n\n| Passata | Grandezza | Valore | Unità | Nota |\n| :--- | :--- | ---: | :--- | :--- |\n| pedalina-50 | velocità | 50.592 | km/h |  |\n| pedalina-50 | caduta | -2.347 | m/s |  |\n| pedalina-50 | efficienza | 5.902 |  |  |\n| pedalina-50 | beccheggio | -4.26 | ° |  |\n| pedalina-50 | carico | 0.999 | g |  |\n| pedalina-50 | velocità, oscillazione residua | 0.134 | km/h |  |\n| pedalina-50 | caduta, oscillazione residua | 0.093 | m/s |  |\n| pedalina-50 | quota di tempo in stallo | 0 |  |  |\n| pedalina-50 | chiusura massima delle celle | 0 |  |  |\n| pedalina-100 | velocità | 54.675 | km/h |  |\n| pedalina-100 | caduta | -2.866 | m/s |  |\n| pedalina-100 | efficienza | 5.203 |  |  |\n| pedalina-100 | beccheggio | -6.37 | ° |  |\n| pedalina-100 | carico | 1 | g |  |\n| pedalina-100 | velocità, oscillazione residua | 0.193 | km/h |  |\n| pedalina-100 | caduta, oscillazione residua | 0.065 | m/s |  |\n| pedalina-100 | quota di tempo in stallo | 0 |  |  |\n| pedalina-100 | chiusura massima delle celle | 0 |  |  |\n| tutta | energia specifica, fine meno inizio | -1205.097 | J/kg |  |\n| tutta | energia specifica, risalita massima | 0 | J/kg |  |\n"
+ },
+ "dati": true,
+ "importato": "2026-12-31T20:17:49"
+}
